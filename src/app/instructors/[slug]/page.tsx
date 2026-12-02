@@ -26,19 +26,19 @@ export default async function InstructorProfilePage({
   if (!instructor) notFound();
 
   return (
-    <div className="py-12 bg-slate-50">
+    <div className="py-12 bg-[#0B0D11]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-10 shadow-soft flex flex-col md:flex-row items-start gap-8">
+        <div className="rounded-3xl border border-[#242936] bg-[#12151C] p-6 sm:p-10 shadow-soft flex flex-col md:flex-row items-start gap-8">
           <div className="flex h-24 w-24 items-center justify-center rounded-3xl bg-brand-600 text-white font-heading text-3xl font-extrabold shrink-0">
             {instructor.name.slice(0, 2).toUpperCase()}
           </div>
           <div className="space-y-3 flex-1">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-500/15 px-3 py-1 text-xs font-semibold text-brand-400">
               Verified Lead Mentor
             </span>
-            <h1 className="font-heading text-3xl font-bold text-slate-900">{instructor.name}</h1>
-            <p className="text-sm font-semibold text-brand-700">{instructor.title}</p>
-            <p className="text-sm sm:text-base text-slate-600 max-w-3xl leading-relaxed">
+            <h1 className="font-heading text-3xl font-bold text-slate-50">{instructor.name}</h1>
+            <p className="text-sm font-semibold text-brand-400">{instructor.title}</p>
+            <p className="text-sm sm:text-base text-slate-400 max-w-3xl leading-relaxed">
               {instructor.bio}
             </p>
 
@@ -46,14 +46,14 @@ export default async function InstructorProfilePage({
               {instructor.expertise.map((skill) => (
                 <span
                   key={skill}
-                  className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-700"
+                  className="rounded-lg border border-[#242936] bg-[#0B0D11] px-3 py-1 text-xs font-semibold text-slate-300"
                 >
                   {skill}
                 </span>
               ))}
             </div>
 
-            <div className="flex flex-wrap items-center gap-6 pt-3 text-xs font-medium text-slate-600">
+            <div className="flex flex-wrap items-center gap-6 pt-3 text-xs font-medium text-slate-400">
               <span className="inline-flex items-center gap-1.5">
                 <Briefcase className="h-4 w-4 text-brand-600" />
                 {instructor.experienceYears}+ Years Industry Experience
@@ -78,7 +78,7 @@ export default async function InstructorProfilePage({
                   href={instructor.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#242936] px-3 py-1.5 text-xs font-semibold text-slate-300 hover:bg-[#0B0D11]"
                 >
                   LinkedIn <ExternalLink className="h-3 w-3" />
                 </a>
@@ -88,7 +88,7 @@ export default async function InstructorProfilePage({
                   href={instructor.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#242936] px-3 py-1.5 text-xs font-semibold text-slate-300 hover:bg-[#0B0D11]"
                 >
                   GitHub <ExternalLink className="h-3 w-3" />
                 </a>
@@ -98,7 +98,7 @@ export default async function InstructorProfilePage({
         </div>
 
         <div>
-          <h2 className="font-heading text-2xl font-bold text-slate-900 mb-6">
+          <h2 className="font-heading text-2xl font-bold text-slate-50 mb-6">
             Internships &amp; Courses by {instructor.name}
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

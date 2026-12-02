@@ -36,13 +36,13 @@ export function FaqAccordion() {
         return (
           <div
             key={item.q}
-            className="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-soft"
+            className="rounded-2xl border border-[#242936] bg-[#12151C] overflow-hidden shadow-soft"
           >
             <button
               type="button"
               aria-expanded={isOpen}
               onClick={() => setOpenIdx(isOpen ? null : idx)}
-              className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-heading text-sm sm:text-base font-semibold text-slate-900 hover:bg-slate-50"
+              className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-heading text-sm sm:text-base font-semibold text-slate-50 hover:bg-[#0B0D11]"
             >
               <span>{item.q}</span>
               <ChevronDown
@@ -52,7 +52,7 @@ export function FaqAccordion() {
               />
             </button>
             {isOpen && (
-              <div className="px-5 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+              <div className="px-5 pb-4 text-sm text-slate-400 leading-relaxed border-t border-[#1E2330] pt-3">
                 {item.a}
               </div>
             )}

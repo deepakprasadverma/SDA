@@ -12,7 +12,7 @@ export function FeaturedInternshipsGrid({ courses }: { courses: CourseCardData[]
   const current = courses.slice((page - 1) * pageSize, page * pageSize);
 
   return (
-    <section aria-labelledby="featured-internships-heading" className="py-16 bg-white">
+    <section aria-labelledby="featured-internships-heading" className="py-16 bg-[#12151C]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
@@ -21,17 +21,17 @@ export function FeaturedInternshipsGrid({ courses }: { courses: CourseCardData[]
             </span>
             <h2
               id="featured-internships-heading"
-              className="font-heading text-2xl sm:text-3xl font-bold text-slate-900 mt-1"
+              className="font-heading text-2xl sm:text-3xl font-bold text-slate-50 mt-1"
             >
               Featured Internships &amp; Training Tracks
             </h2>
-            <p className="text-sm text-slate-600 mt-1">
+            <p className="text-sm text-slate-400 mt-1">
               Mentor-guided tracks with live project reviews and verifiable certificates.
             </p>
           </div>
           <Link
             href="/internships"
-            className="inline-flex items-center justify-center rounded-xl border border-brand-200 bg-brand-50 px-4 py-2 text-xs font-semibold text-brand-700 hover:bg-brand-100"
+            className="inline-flex items-center justify-center rounded-xl border border-brand-500/30 bg-brand-500/15 px-4 py-2 text-xs font-semibold text-brand-400 hover:bg-brand-500/25"
           >
             Explore All ~50 Tracks →
           </Link>
@@ -49,7 +49,7 @@ export function FeaturedInternshipsGrid({ courses }: { courses: CourseCardData[]
               type="button"
               disabled={page === 1}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
-              className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 disabled:opacity-40 hover:bg-slate-50"
+              className="inline-flex items-center gap-1 rounded-xl border border-[#242936] px-3 py-2 text-xs font-semibold text-slate-300 disabled:opacity-40 hover:bg-[#0B0D11]"
             >
               <ChevronLeft className="h-4 w-4" /> Prev
             </button>
@@ -61,7 +61,7 @@ export function FeaturedInternshipsGrid({ courses }: { courses: CourseCardData[]
                 className={`h-8 w-8 rounded-lg text-xs font-semibold ${
                   page === idx + 1
                     ? "bg-brand-600 text-white"
-                    : "border border-slate-200 text-slate-700 hover:bg-slate-50"
+                    : "border border-[#242936] text-slate-300 hover:bg-[#0B0D11]"
                 }`}
               >
                 {idx + 1}
@@ -71,7 +71,7 @@ export function FeaturedInternshipsGrid({ courses }: { courses: CourseCardData[]
               type="button"
               disabled={page === totalPages}
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 disabled:opacity-40 hover:bg-slate-50"
+              className="inline-flex items-center gap-1 rounded-xl border border-[#242936] px-3 py-2 text-xs font-semibold text-slate-300 disabled:opacity-40 hover:bg-[#0B0D11]"
             >
               Next <ChevronRight className="h-4 w-4" />
             </button>

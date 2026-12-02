@@ -39,7 +39,7 @@ export function EnrollButton({
       <button
         type="button"
         onClick={() => addItem(course)}
-        className="w-full rounded-xl border border-slate-200 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+        className="w-full rounded-xl border border-[#242936] py-2.5 text-xs font-semibold text-slate-300 hover:bg-[#0B0D11]"
       >
         {inCart ? "Added to Cart" : "Add to Cart & Continue Browsing"}
       </button>
@@ -75,8 +75,8 @@ export function CourseReviewForm({ slug }: { slug: string }) {
   };
 
   return (
-    <form onSubmit={submit} className="rounded-2xl border border-slate-200 bg-slate-50 p-5 space-y-3">
-      <h3 className="font-heading text-sm font-bold text-slate-900">Write a Student Review</h3>
+    <form onSubmit={submit} className="rounded-2xl border border-[#242936] bg-[#0B0D11] p-5 space-y-3">
+      <h3 className="font-heading text-sm font-bold text-slate-50">Write a Student Review</h3>
       <div className="flex items-center gap-1.5">
         {[1, 2, 3, 4, 5].map((n) => (
           <button
@@ -100,13 +100,13 @@ export function CourseReviewForm({ slug }: { slug: string }) {
         value={comment}
         onChange={(e) => setComment(e.target.value)}
         placeholder="Share your experience with the curriculum and mentor reviews..."
-        className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm"
+        className="w-full rounded-xl border border-[#242936] bg-[#12151C] px-3.5 py-2.5 text-sm"
       />
-      {status && <p className="text-xs font-medium text-brand-700">{status}</p>}
+      {status && <p className="text-xs font-medium text-brand-400">{status}</p>}
       <button
         type="submit"
         disabled={loading}
-        className="rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-50"
+        className="rounded-xl bg-[#1E2432] border border-[#2F374A] px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-50"
       >
         {loading ? "Submitting..." : "Submit Review"}
       </button>

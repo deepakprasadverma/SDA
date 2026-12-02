@@ -29,44 +29,44 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="py-14 bg-slate-50">
+    <div className="py-14 bg-[#0B0D11]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="max-w-2xl">
           <span className="text-xs font-semibold uppercase tracking-wider text-brand-600">
             Get in Touch
           </span>
-          <h1 className="font-heading text-3xl sm:text-4xl font-bold text-slate-900 mt-1">
+          <h1 className="font-heading text-3xl sm:text-4xl font-bold text-slate-50 mt-1">
             Contact {BRAND_CONFIG.name}
           </h1>
-          <p className="text-sm sm:text-base text-slate-600 mt-2">
+          <p className="text-sm sm:text-base text-slate-400 mt-2">
             Reach our student support, college partnership, or placement desks anytime.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div className="lg:col-span-6 rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-card">
+          <div className="lg:col-span-6 rounded-3xl border border-[#242936] bg-[#12151C] p-6 sm:p-8 shadow-card">
             {submitted ? (
               <div className="py-8 space-y-3">
                 <CheckCircle2 className="h-12 w-12 text-emerald-600" />
-                <h2 className="font-heading text-xl font-bold text-slate-900">
+                <h2 className="font-heading text-xl font-bold text-slate-50">
                   Message Received!
                 </h2>
-                <p className="text-sm text-slate-600">
+                <p className="text-sm text-slate-400">
                   Our support team will get back to you at <strong>{form.email}</strong> shortly.
                 </p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
-                <h2 className="font-heading text-xl font-bold text-slate-900">Send Us a Message</h2>
+                <h2 className="font-heading text-xl font-bold text-slate-50">Send Us a Message</h2>
                 {error && (
-                  <p className="rounded-xl bg-red-50 px-3 py-2 text-xs text-red-700">{error}</p>
+                  <p className="rounded-xl bg-red-500/15 px-3 py-2 text-xs text-red-300">{error}</p>
                 )}
                 <input
                   required
                   placeholder="Full Name"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
+                  className="w-full rounded-xl border border-[#242936] px-3.5 py-2.5 text-sm"
                 />
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <input
@@ -75,13 +75,13 @@ export default function ContactPage() {
                     placeholder="Email Address"
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    className="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
+                    className="rounded-xl border border-[#242936] px-3.5 py-2.5 text-sm"
                   />
                   <input
                     placeholder="Phone / WhatsApp"
                     value={form.phone}
                     onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                    className="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
+                    className="rounded-xl border border-[#242936] px-3.5 py-2.5 text-sm"
                   />
                 </div>
                 <textarea
@@ -90,7 +90,7 @@ export default function ContactPage() {
                   placeholder="How can we help you?"
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
-                  className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
+                  className="w-full rounded-xl border border-[#242936] px-3.5 py-2.5 text-sm"
                 />
                 <div className="flex flex-wrap gap-3">
                   <button
@@ -118,16 +118,16 @@ export default function ContactPage() {
               {BRAND_CONFIG.offices.map((office) => (
                 <div
                   key={office.label}
-                  className="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft space-y-1.5"
+                  className="rounded-2xl border border-[#242936] bg-[#12151C] p-5 shadow-soft space-y-1.5"
                 >
-                  <h3 className="font-heading text-sm font-bold text-slate-900">
+                  <h3 className="font-heading text-sm font-bold text-slate-50">
                     {office.label} — {office.city}
                   </h3>
-                  <p className="flex items-start gap-2 text-xs text-slate-600">
+                  <p className="flex items-start gap-2 text-xs text-slate-400">
                     <MapPin className="h-4 w-4 text-brand-600 shrink-0 mt-0.5" />
                     {office.addressLine1}, {office.addressLine2}
                   </p>
-                  <div className="flex flex-wrap gap-4 text-xs text-slate-600 pt-1">
+                  <div className="flex flex-wrap gap-4 text-xs text-slate-400 pt-1">
                     <span className="inline-flex items-center gap-1">
                       <Phone className="h-3.5 w-3.5 text-brand-600" /> {office.phone}
                     </span>
@@ -139,11 +139,11 @@ export default function ContactPage() {
               ))}
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-soft">
+            <div className="rounded-2xl border border-[#242936] bg-[#12151C] overflow-hidden shadow-soft">
               <iframe
-                title="Headquarters Location Map"
-                src="https://www.openstreetmap.org/export/embed.html?bbox=77.65%2C12.91%2C77.70%2C12.95&layer=mapnik"
-                className="w-full h-56 border-0"
+                title="Headquarters Location Map — Hazaribag, Jharkhand"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=85.34%2C23.98%2C85.40%2C24.03&layer=mapnik"
+                className="w-full h-56 border-0 invert-[.9] hue-rotate-180"
                 loading="lazy"
               />
             </div>

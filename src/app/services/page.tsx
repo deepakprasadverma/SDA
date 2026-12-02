@@ -58,16 +58,16 @@ const SERVICES = [
 
 export default function ServicesPage() {
   return (
-    <div className="py-14 bg-slate-50">
+    <div className="py-14 bg-[#0B0D11]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="max-w-3xl">
           <span className="text-xs font-semibold uppercase tracking-wider text-brand-600">
             What We Offer
           </span>
-          <h1 className="font-heading text-3xl sm:text-4xl font-bold text-slate-900 mt-1">
+          <h1 className="font-heading text-3xl sm:text-4xl font-bold text-slate-50 mt-1">
             Practical Training, Internships &amp; Career Services
           </h1>
-          <p className="mt-3 text-base text-slate-600 leading-relaxed">
+          <p className="mt-3 text-base text-slate-400 leading-relaxed">
             Every program at {BRAND_CONFIG.name} is designed to take students from foundational
             concepts to deployed projects and placement readiness.
           </p>
@@ -77,14 +77,14 @@ export default function ServicesPage() {
           {SERVICES.map((s) => (
             <div
               key={s.title}
-              className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft flex flex-col justify-between"
+              className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft flex flex-col justify-between"
             >
               <div>
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-600 mb-4">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500/15 text-brand-600 mb-4">
                   <s.icon className="h-5 w-5" />
                 </div>
-                <h2 className="font-heading text-lg font-bold text-slate-900">{s.title}</h2>
-                <p className="mt-2 text-sm text-slate-600 leading-relaxed">{s.desc}</p>
+                <h2 className="font-heading text-lg font-bold text-slate-50">{s.title}</h2>
+                <p className="mt-2 text-sm text-slate-400 leading-relaxed">{s.desc}</p>
               </div>
               <Link
                 href={s.cta.href}
@@ -98,7 +98,7 @@ export default function ServicesPage() {
 
         <div className="rounded-3xl bg-brand-700 text-white p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="flex items-start gap-4">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15 shrink-0">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#12151C]/15 shrink-0">
               <Award className="h-6 w-6" />
             </div>
             <div>
@@ -112,7 +112,7 @@ export default function ServicesPage() {
           </div>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-brand-700 hover:bg-brand-50 shrink-0"
+            className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-brand-400 hover:bg-brand-500/15 shrink-0"
           >
             <Headphones className="h-4 w-4" /> Talk to Academic Desk
           </Link>

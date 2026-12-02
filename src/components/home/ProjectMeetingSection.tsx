@@ -40,7 +40,7 @@ export function ProjectMeetingSection() {
   };
 
   return (
-    <section className="py-10 bg-slate-50">
+    <section className="py-10 bg-[#0B0D11]">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="rounded-2xl bg-gradient-to-r from-brand-700 to-brand-600 p-6 sm:p-8 text-white shadow-card flex flex-col md:flex-row items-center justify-between gap-6">
           <div>
@@ -54,7 +54,7 @@ export function ProjectMeetingSection() {
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <Link
               href="/placements"
-              className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-brand-700 hover:bg-brand-50 transition-colors"
+              className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-brand-400 hover:bg-brand-500/15 transition-colors"
             >
               <Briefcase className="h-4 w-4" />
               Placement Drive Registration
@@ -81,16 +81,16 @@ export function ProjectMeetingSection() {
           aria-label="Book Project Submission Meeting"
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4"
         >
-          <div className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl">
+          <div className="w-full max-w-lg rounded-2xl bg-[#12151C] p-6 shadow-2xl">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="font-heading text-lg font-bold text-slate-900">
+              <h3 className="font-heading text-lg font-bold text-slate-50">
                 Book Project Submission Meeting
               </h3>
               <button
                 type="button"
                 aria-label="Close booking dialog"
                 onClick={() => setOpen(false)}
-                className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100"
+                className="rounded-lg p-1.5 text-slate-400 hover:bg-[#1A1E29]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -99,10 +99,10 @@ export function ProjectMeetingSection() {
             {success ? (
               <div className="py-6 text-center space-y-3">
                 <CheckCircle2 className="h-12 w-12 text-emerald-600 mx-auto" />
-                <h4 className="font-heading text-lg font-bold text-slate-900">
+                <h4 className="font-heading text-lg font-bold text-slate-50">
                   Meeting Slot Requested!
                 </h4>
-                <p className="text-sm text-slate-600">
+                <p className="text-sm text-slate-400">
                   Our mentor desk has recorded your project evaluation slot for{" "}
                   <span className="font-semibold">{form.preferredDate || "your chosen date"}</span>.
                 </p>
@@ -117,7 +117,7 @@ export function ProjectMeetingSection() {
             ) : (
               <form onSubmit={handleBook} className="space-y-3.5">
                 {error && (
-                  <p className="rounded-xl bg-red-50 px-3 py-2 text-xs text-red-700">{error}</p>
+                  <p className="rounded-xl bg-red-500/15 px-3 py-2 text-xs text-red-300">{error}</p>
                 )}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <input
@@ -125,7 +125,7 @@ export function ProjectMeetingSection() {
                     placeholder="Full Name"
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    className="rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                    className="rounded-xl border border-[#242936] px-3 py-2 text-sm"
                   />
                   <input
                     required
@@ -133,7 +133,7 @@ export function ProjectMeetingSection() {
                     placeholder="Email Address"
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    className="rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                    className="rounded-xl border border-[#242936] px-3 py-2 text-sm"
                   />
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -142,13 +142,13 @@ export function ProjectMeetingSection() {
                     placeholder="WhatsApp / Phone"
                     value={form.phone}
                     onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                    className="rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                    className="rounded-xl border border-[#242936] px-3 py-2 text-sm"
                   />
                   <input
                     placeholder="College / University"
                     value={form.college}
                     onChange={(e) => setForm({ ...form, college: e.target.value })}
-                    className="rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                    className="rounded-xl border border-[#242936] px-3 py-2 text-sm"
                   />
                 </div>
                 <input
@@ -156,7 +156,7 @@ export function ProjectMeetingSection() {
                   placeholder="Capstone Project Title & Domain"
                   value={form.projectTitle}
                   onChange={(e) => setForm({ ...form, projectTitle: e.target.value })}
-                  className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-[#242936] px-3 py-2 text-sm"
                 />
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <input
@@ -164,12 +164,12 @@ export function ProjectMeetingSection() {
                     type="date"
                     value={form.preferredDate}
                     onChange={(e) => setForm({ ...form, preferredDate: e.target.value })}
-                    className="rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                    className="rounded-xl border border-[#242936] px-3 py-2 text-sm"
                   />
                   <select
                     value={form.preferredSlot}
                     onChange={(e) => setForm({ ...form, preferredSlot: e.target.value })}
-                    className="rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                    className="rounded-xl border border-[#242936] px-3 py-2 text-sm"
                   >
                     <option>11:00 AM - 12:00 PM IST</option>
                     <option>03:00 PM - 04:00 PM IST</option>

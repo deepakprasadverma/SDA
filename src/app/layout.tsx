@@ -51,7 +51,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${poppins.variable}`}>
-      <body className="min-h-screen flex flex-col font-sans bg-slate-50 text-slate-900">
+      <body className="min-h-screen flex flex-col font-sans bg-[#0B0D11] text-slate-100">
         <Providers>
           <a
             href="#main-content"

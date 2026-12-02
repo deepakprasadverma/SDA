@@ -22,11 +22,11 @@ export default async function ReferAndEarnPage() {
   }
 
   return (
-    <div className="py-14 bg-slate-50">
+    <div className="py-14 bg-[#0B0D11]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="rounded-3xl bg-gradient-to-br from-brand-700 to-slate-900 p-8 sm:p-12 text-white shadow-card flex flex-col lg:flex-row items-center justify-between gap-8">
           <div className="space-y-4 max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#12151C]/15 px-3 py-1 text-xs font-semibold">
               <Gift className="h-3.5 w-3.5" /> Campus Ambassador &amp; Referral Program
             </span>
             <h1 className="font-heading text-3xl sm:text-4xl font-extrabold">
@@ -40,20 +40,20 @@ export default async function ReferAndEarnPage() {
             <div className="flex flex-wrap gap-3 pt-2">
               <Link
                 href="/dashboard?tab=referrals"
-                className="rounded-xl bg-white px-6 py-3 text-sm font-semibold text-brand-700 hover:bg-brand-50"
+                className="rounded-xl bg-white px-6 py-3 text-sm font-semibold text-brand-400 hover:bg-brand-500/15"
               >
                 Open My Referral Wallet
               </Link>
               <Link
                 href="/register"
-                className="rounded-xl border border-white/30 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10"
+                className="rounded-xl border border-white/30 px-6 py-3 text-sm font-semibold text-white hover:bg-[#12151C]/10"
               >
                 Register to Get Link
               </Link>
             </div>
           </div>
 
-          <div className="rounded-2xl bg-white/10 border border-white/20 p-6 w-full lg:w-80 space-y-3">
+          <div className="rounded-2xl bg-[#12151C]/10 border border-white/20 p-6 w-full lg:w-80 space-y-3">
             <p className="text-xs font-semibold uppercase tracking-wider text-brand-200">
               Reward Rules
             </p>
@@ -92,13 +92,13 @@ export default async function ReferAndEarnPage() {
           ].map((step) => (
             <div
               key={step.title}
-              className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft"
+              className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft"
             >
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-600 mb-4">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500/15 text-brand-600 mb-4">
                 <step.icon className="h-5 w-5" />
               </div>
-              <h2 className="font-heading text-lg font-bold text-slate-900">{step.title}</h2>
-              <p className="mt-2 text-sm text-slate-600">{step.desc}</p>
+              <h2 className="font-heading text-lg font-bold text-slate-50">{step.title}</h2>
+              <p className="mt-2 text-sm text-slate-400">{step.desc}</p>
             </div>
           ))}
         </div>

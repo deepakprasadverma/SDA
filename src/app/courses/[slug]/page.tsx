@@ -57,7 +57,7 @@ export default async function CourseDetailPage({
   });
 
   return (
-    <div className="bg-slate-50 pb-16">
+    <div className="bg-[#0B0D11] pb-16">
       {/* Dark blue hero header */}
       <section className="bg-slate-900 text-white py-12 border-b border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -66,7 +66,7 @@ export default async function CourseDetailPage({
               <Link href="/internships" className="text-brand-300 hover:underline">
                 Internships
               </Link>
-              <span className="text-slate-500">/</span>
+              <span className="text-slate-400">/</span>
               <span className="rounded-full bg-brand-600/30 px-3 py-1 font-semibold text-brand-200">
                 {course.category.name}
               </span>
@@ -110,23 +110,23 @@ export default async function CourseDetailPage({
           </div>
 
           {/* Floating Enrollment Card */}
-          <div className="lg:col-span-4 rounded-2xl border border-slate-200 bg-white text-slate-900 p-6 shadow-card space-y-5">
+          <div className="lg:col-span-4 rounded-2xl border border-[#242936] bg-[#12151C] text-slate-50 p-6 shadow-card space-y-5">
             <div>
               <div className="flex items-baseline gap-3">
-                <span className="font-heading text-3xl font-extrabold text-slate-900">
+                <span className="font-heading text-3xl font-extrabold text-slate-50">
                   {formatINR(course.discountPrice)}
                 </span>
                 <span className="text-sm text-slate-400 line-through">
                   {formatINR(course.strikePrice)}
                 </span>
-                <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-700">
+                <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-400">
                   {Math.round(
                     ((course.strikePrice - course.discountPrice) / course.strikePrice) * 100
                   )}
                   % OFF
                 </span>
               </div>
-              <p className="text-xs text-slate-500 mt-1">+ 18% GST invoice at checkout</p>
+              <p className="text-xs text-slate-400 mt-1">+ 18% GST invoice at checkout</p>
             </div>
 
             <EnrollButton
@@ -142,7 +142,7 @@ export default async function CourseDetailPage({
               }}
             />
 
-            <ul className="space-y-2 text-xs text-slate-600 pt-2 border-t border-slate-100">
+            <ul className="space-y-2 text-xs text-slate-400 pt-2 border-t border-[#1E2330]">
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
                 Instant Student Portal &amp; video lesson access
@@ -164,18 +164,18 @@ export default async function CourseDetailPage({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
         <div className="lg:col-span-8 space-y-8">
           {/* Overview & Outcomes */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft space-y-4">
-            <h2 className="font-heading text-xl font-bold text-slate-900">Program Overview</h2>
-            <p className="text-sm text-slate-700 leading-relaxed">{course.description}</p>
+          <section className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft space-y-4">
+            <h2 className="font-heading text-xl font-bold text-slate-50">Program Overview</h2>
+            <p className="text-sm text-slate-300 leading-relaxed">{course.description}</p>
 
             {course.outcomes.length > 0 && (
-              <div className="pt-4 border-t border-slate-100">
-                <h3 className="font-heading text-sm font-bold text-slate-900 mb-3">
+              <div className="pt-4 border-t border-[#1E2330]">
+                <h3 className="font-heading text-sm font-bold text-slate-50 mb-3">
                   What You Will Build &amp; Achieve
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {course.outcomes.map((o) => (
-                    <div key={o} className="flex items-start gap-2 text-xs text-slate-700">
+                    <div key={o} className="flex items-start gap-2 text-xs text-slate-300">
                       <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
                       <span>{o}</span>
                     </div>
@@ -186,44 +186,44 @@ export default async function CourseDetailPage({
           </section>
 
           {/* Syllabus */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft space-y-4">
+          <section className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="font-heading text-xl font-bold text-slate-900">
+              <h2 className="font-heading text-xl font-bold text-slate-50">
                 Syllabus &amp; Curriculum
               </h2>
-              <span className="text-xs text-slate-500">
+              <span className="text-xs text-slate-400">
                 {course.modules.length} Modules • {course.totalHours} Hours
               </span>
             </div>
 
             {course.modules.length === 0 ? (
-              <p className="text-sm text-slate-600">
+              <p className="text-sm text-slate-400">
                 Full structured curriculum unlocks immediately upon enrollment in the Student Portal.
               </p>
             ) : (
               <div className="space-y-4">
                 {course.modules.map((mod) => (
-                  <div key={mod.id} className="rounded-xl border border-slate-200 overflow-hidden">
-                    <div className="bg-slate-50 px-4 py-3 font-heading text-sm font-bold text-slate-900 flex items-center gap-2">
+                  <div key={mod.id} className="rounded-xl border border-[#242936] overflow-hidden">
+                    <div className="bg-[#0B0D11] px-4 py-3 font-heading text-sm font-bold text-slate-50 flex items-center gap-2">
                       <BookOpen className="h-4 w-4 text-brand-600" />
                       {mod.title}
                     </div>
-                    <ul className="divide-y divide-slate-100 bg-white">
+                    <ul className="divide-y divide-[#1E2330] bg-[#12151C]">
                       {mod.lessons.map((lesson) => (
                         <li
                           key={lesson.id}
                           className="px-4 py-3 flex items-center justify-between gap-3 text-xs"
                         >
-                          <div className="flex items-center gap-2.5 text-slate-800">
+                          <div className="flex items-center gap-2.5 text-slate-200">
                             <PlayCircle className="h-4 w-4 text-brand-500 shrink-0" />
                             <span>{lesson.title}</span>
                             {lesson.isFreePreview && (
-                              <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[10px] font-semibold text-brand-700">
+                              <span className="rounded-full bg-brand-500/15 px-2 py-0.5 text-[10px] font-semibold text-brand-400">
                                 Preview
                               </span>
                             )}
                           </div>
-                          <span className="text-slate-500 shrink-0">
+                          <span className="text-slate-400 shrink-0">
                             {lesson.type} • {lesson.durationMinutes}m
                           </span>
                         </li>
@@ -236,8 +236,8 @@ export default async function CourseDetailPage({
           </section>
 
           {/* Instructor Profile Card */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft">
-            <h2 className="font-heading text-xl font-bold text-slate-900 mb-4">Your Instructor</h2>
+          <section className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft">
+            <h2 className="font-heading text-xl font-bold text-slate-50 mb-4">Your Instructor</h2>
             <div className="flex flex-col sm:flex-row items-start gap-4">
               <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-600 text-white font-heading text-xl font-bold shrink-0">
                 {course.instructor.name.slice(0, 2).toUpperCase()}
@@ -245,13 +245,13 @@ export default async function CourseDetailPage({
               <div className="space-y-1.5">
                 <Link
                   href={`/instructors/${course.instructor.slug}`}
-                  className="font-heading text-lg font-bold text-slate-900 hover:text-brand-600"
+                  className="font-heading text-lg font-bold text-slate-50 hover:text-brand-600"
                 >
                   {course.instructor.name}
                 </Link>
-                <p className="text-xs font-semibold text-brand-700">{course.instructor.title}</p>
-                <p className="text-sm text-slate-600 leading-relaxed">{course.instructor.bio}</p>
-                <div className="pt-1 flex flex-wrap gap-2 text-xs text-slate-500">
+                <p className="text-xs font-semibold text-brand-400">{course.instructor.title}</p>
+                <p className="text-sm text-slate-400 leading-relaxed">{course.instructor.bio}</p>
+                <div className="pt-1 flex flex-wrap gap-2 text-xs text-slate-400">
                   <span>{course.instructor.experienceYears}+ yrs experience</span>
                   <span>•</span>
                   <span>{course.instructor.totalStudents.toLocaleString("en-IN")} students mentored</span>
@@ -261,21 +261,21 @@ export default async function CourseDetailPage({
           </section>
 
           {/* Reviews */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft space-y-5">
-            <h2 className="font-heading text-xl font-bold text-slate-900">
+          <section className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft space-y-5">
+            <h2 className="font-heading text-xl font-bold text-slate-50">
               Reviews &amp; Ratings ({course.reviews.length})
             </h2>
             <CourseReviewForm slug={course.slug} />
             <div className="space-y-3">
               {course.reviews.length === 0 ? (
-                <p className="text-sm text-slate-500">
+                <p className="text-sm text-slate-400">
                   No written reviews yet. Be the first enrolled student to leave feedback!
                 </p>
               ) : (
                 course.reviews.map((rev) => (
-                  <div key={rev.id} className="rounded-xl border border-slate-100 bg-slate-50 p-4">
+                  <div key={rev.id} className="rounded-xl border border-[#1E2330] bg-[#0B0D11] p-4">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-bold text-slate-900">
+                      <span className="font-bold text-slate-50">
                         {rev.user.name} {rev.user.college ? `• ${rev.user.college}` : ""}
                       </span>
                       <span className="text-slate-400">{formatDate(rev.createdAt)}</span>
@@ -285,7 +285,7 @@ export default async function CourseDetailPage({
                         <Star key={i} className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
                       ))}
                     </div>
-                    <p className="text-sm text-slate-700">{rev.comment}</p>
+                    <p className="text-sm text-slate-300">{rev.comment}</p>
                   </div>
                 ))
               )}
@@ -295,9 +295,9 @@ export default async function CourseDetailPage({
 
         {/* Sidebar prerequisites */}
         <aside className="lg:col-span-4 space-y-6">
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft space-y-3">
-            <h3 className="font-heading text-base font-bold text-slate-900">Prerequisites</h3>
-            <ul className="space-y-2 text-xs text-slate-600">
+          <div className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft space-y-3">
+            <h3 className="font-heading text-base font-bold text-slate-50">Prerequisites</h3>
+            <ul className="space-y-2 text-xs text-slate-400">
               {course.prerequisites.map((p) => (
                 <li key={p} className="flex items-start gap-2">
                   <CheckCircle2 className="h-4 w-4 text-brand-600 shrink-0 mt-0.5" />
@@ -312,7 +312,7 @@ export default async function CourseDetailPage({
       {/* Related Courses */}
       {related.length > 0 && (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-14">
-          <h2 className="font-heading text-2xl font-bold text-slate-900 mb-6">
+          <h2 className="font-heading text-2xl font-bold text-slate-50 mb-6">
             Related Programs in {course.category.name}
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

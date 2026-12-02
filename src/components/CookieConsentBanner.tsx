@@ -32,9 +32,9 @@ export function CookieConsentBanner() {
     <div
       role="dialog"
       aria-label="Privacy and cookie preferences"
-      className="fixed bottom-4 left-4 right-4 sm:right-auto sm:max-w-md z-40 rounded-2xl border border-slate-200 bg-white p-4 shadow-card"
+      className="fixed bottom-4 left-4 right-4 sm:right-auto sm:max-w-md z-40 rounded-2xl border border-[#242936] bg-[#12151C] p-4 shadow-card"
     >
-      <p className="text-xs text-slate-700 leading-relaxed">
+      <p className="text-xs text-slate-300 leading-relaxed">
         We use essential cookies for authentication and your cart, plus optional analytics if you
         consent. Read our{" "}
         <Link href="/privacy" className="font-semibold text-brand-600 underline">
@@ -46,7 +46,7 @@ export function CookieConsentBanner() {
         <button
           type="button"
           onClick={() => accept("essential")}
-          className="rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+          className="rounded-xl border border-[#242936] px-3 py-1.5 text-xs font-semibold text-slate-300 hover:bg-[#0B0D11]"
         >
           Essential Only
         </button>

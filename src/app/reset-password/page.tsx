@@ -28,12 +28,12 @@ function ResetForm() {
   };
 
   return (
-    <div className="min-h-[65vh] bg-slate-50 py-14 px-4 flex items-center justify-center">
-      <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-8 shadow-card space-y-5">
-        <h1 className="font-heading text-2xl font-bold text-slate-900">Set New Password</h1>
-        {error && <div className="rounded-xl bg-red-50 px-4 py-2.5 text-xs text-red-700">{error}</div>}
+    <div className="min-h-[65vh] bg-[#0B0D11] py-14 px-4 flex items-center justify-center">
+      <div className="w-full max-w-md rounded-3xl border border-[#242936] bg-[#12151C] p-8 shadow-card space-y-5">
+        <h1 className="font-heading text-2xl font-bold text-slate-50">Set New Password</h1>
+        {error && <div className="rounded-xl bg-red-500/15 px-4 py-2.5 text-xs text-red-300">{error}</div>}
         {message && (
-          <div className="rounded-xl bg-emerald-50 px-4 py-2.5 text-xs text-emerald-700">
+          <div className="rounded-xl bg-emerald-500/15 px-4 py-2.5 text-xs text-emerald-400">
             {message}{" "}
             <Link href="/login" className="font-bold underline">
               Sign in now
@@ -48,7 +48,7 @@ function ResetForm() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="New password (min 6 characters)"
-            className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
+            className="w-full rounded-xl border border-[#242936] px-3.5 py-2.5 text-sm"
           />
           <button
             type="submit"

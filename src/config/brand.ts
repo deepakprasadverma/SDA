@@ -8,10 +8,11 @@ export interface OfficeLocation {
 }
 
 export const BRAND_CONFIG = {
-  name: process.env.NEXT_PUBLIC_BRAND_NAME || "[YOUR BRAND]",
+  name: process.env.NEXT_PUBLIC_BRAND_NAME || "Spark Digital Architecture",
   tagline: "Industry-Ready Online Internships & Practical Tech Training",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
-  supportEmail: process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "support@yourbrand.example",
+  supportEmail:
+    process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "support@sparkdigitalarchitecture.com",
   supportPhone: "+91 98765 43210",
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919876543210",
   defaultReferralRewardInr: Number(process.env.NEXT_PUBLIC_REFERRAL_REWARD_INR || 250),
@@ -32,36 +33,36 @@ export const BRAND_CONFIG = {
   offices: [
     {
       label: "Headquarters (HQ)",
-      city: "Bengaluru, Karnataka",
-      addressLine1: "4th Floor, Tech Park Tower B, Outer Ring Road",
-      addressLine2: "Bellandur, Bengaluru - 560103, India",
-      phone: "+91 80 4000 1001",
-      email: "hq@yourbrand.example",
+      city: "Hazaribag, Jharkhand",
+      addressLine1: "Near Vinoba Bhave University, Hazaribag",
+      addressLine2: "Hazaribag - 825301, Jharkhand, India",
+      phone: "+91 6546 400 101",
+      email: "hq@sparkdigitalarchitecture.com",
     },
     {
       label: "Regional Office — North",
       city: "Noida, Uttar Pradesh",
       addressLine1: "Suite 302, Innovation Hub, Sector 62",
       addressLine2: "Noida - 201309, India",
-      phone: "+91 120 4000 2002",
-      email: "north@yourbrand.example",
+      phone: "+91 120 4000 202",
+      email: "north@sparkdigitalarchitecture.com",
     },
     {
-      label: "Regional Office — West",
-      city: "Pune, Maharashtra",
-      addressLine1: "2nd Floor, Knowledge Square, Hinjewadi Phase 1",
-      addressLine2: "Pune - 411057, India",
-      phone: "+91 20 4000 3003",
-      email: "west@yourbrand.example",
+      label: "Regional Office — East",
+      city: "Ranchi, Jharkhand",
+      addressLine1: "2nd Floor, Tech Plaza, Lalpur",
+      addressLine2: "Ranchi - 834001, Jharkhand, India",
+      phone: "+91 651 4000 303",
+      email: "east@sparkdigitalarchitecture.com",
     },
   ] as OfficeLocation[],
 
   socials: [
-    { name: "LinkedIn", href: "https://www.linkedin.com", handle: "@yourbrand" },
-    { name: "YouTube", href: "https://www.youtube.com", handle: "@yourbrand" },
-    { name: "Instagram", href: "https://www.instagram.com", handle: "@yourbrand" },
-    { name: "GitHub", href: "https://github.com", handle: "yourbrand-edu" },
-    { name: "X / Twitter", href: "https://x.com", handle: "@yourbrand" },
+    { name: "LinkedIn", href: "https://www.linkedin.com", handle: "@sparkdigitalarchitecture" },
+    { name: "YouTube", href: "https://www.youtube.com", handle: "@sparkdigitalarchitecture" },
+    { name: "Instagram", href: "https://www.instagram.com", handle: "@sparkdigitalarchitecture" },
+    { name: "GitHub", href: "https://github.com", handle: "sparkdigitalarchitecture" },
+    { name: "X / Twitter", href: "https://x.com", handle: "@sparkdigitalarch" },
   ],
 };
 

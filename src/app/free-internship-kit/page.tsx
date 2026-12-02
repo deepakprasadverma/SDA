@@ -35,21 +35,21 @@ export default function FreeInternshipKitPage() {
   };
 
   return (
-    <div className="py-14 bg-slate-50">
+    <div className="py-14 bg-[#0B0D11]">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div className="lg:col-span-6 space-y-5">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-500/15 px-3 py-1 text-xs font-semibold text-brand-400">
             <Gift className="h-3.5 w-3.5" /> 100% Free Resource Pack
           </span>
-          <h1 className="font-heading text-3xl sm:text-4xl font-bold text-slate-900">
+          <h1 className="font-heading text-3xl sm:text-4xl font-bold text-slate-50">
             Get Your Free Internship Starter Kit
           </h1>
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+          <p className="text-sm sm:text-base text-slate-400 leading-relaxed">
             Receive our curated beginner roadmap, ATS-ready engineering resume template, capstone
             project ideas across 16 tech domains, and Git/GitHub starter checklist via Email and
             WhatsApp.
           </p>
-          <ul className="space-y-2.5 text-sm text-slate-700">
+          <ul className="space-y-2.5 text-sm text-slate-300">
             {[
               "16-Domain Skill & Internship Roadmap PDF",
               "ATS Resume Template & Portfolio Checklist",
@@ -64,19 +64,19 @@ export default function FreeInternshipKitPage() {
           </ul>
         </div>
 
-        <div className="lg:col-span-6 rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-card">
+        <div className="lg:col-span-6 rounded-3xl border border-[#242936] bg-[#12151C] p-6 sm:p-8 shadow-card">
           {submitted ? (
             <div className="space-y-4 py-4">
               <CheckCircle2 className="h-12 w-12 text-emerald-600" />
-              <h2 className="font-heading text-2xl font-bold text-slate-900">
+              <h2 className="font-heading text-2xl font-bold text-slate-50">
                 Your Free Internship Kit is Dispatched!
               </h2>
-              <p className="text-sm text-slate-600">
+              <p className="text-sm text-slate-400">
                 We have logged Email &amp; WhatsApp delivery for <strong>{form.email}</strong>. You
                 can also access the kit summary immediately below or request it on WhatsApp:
               </p>
-              <div className="rounded-2xl bg-brand-50 border border-brand-200 p-4 space-y-2 text-xs text-slate-700">
-                <p className="font-bold text-brand-900">Included Starter Kit Pack ({form.interest})</p>
+              <div className="rounded-2xl bg-brand-500/15 border border-brand-500/30 p-4 space-y-2 text-xs text-slate-300">
+                <p className="font-bold text-brand-200">Included Starter Kit Pack ({form.interest})</p>
                 <p>• Roadmap &amp; Weekly Milestone Tracker</p>
                 <p>• ATS Resume &amp; GitHub README Blueprint</p>
                 <p>• Sample Capstone Specifications</p>
@@ -100,18 +100,18 @@ export default function FreeInternshipKitPage() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
-              <h2 className="font-heading text-xl font-bold text-slate-900">
+              <h2 className="font-heading text-xl font-bold text-slate-50">
                 Where should we send your kit?
               </h2>
               {error && (
-                <div className="rounded-xl bg-red-50 px-3 py-2 text-xs text-red-700">{error}</div>
+                <div className="rounded-xl bg-red-500/15 px-3 py-2 text-xs text-red-300">{error}</div>
               )}
               <input
                 required
                 placeholder="Full Name"
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
-                className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
+                className="w-full rounded-xl border border-[#242936] px-3.5 py-2.5 text-sm"
               />
               <input
                 required
@@ -119,26 +119,26 @@ export default function FreeInternshipKitPage() {
                 placeholder="Email Address"
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
-                className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
+                className="w-full rounded-xl border border-[#242936] px-3.5 py-2.5 text-sm"
               />
               <input
                 required
                 placeholder="WhatsApp Number"
                 value={form.phone}
                 onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
+                className="w-full rounded-xl border border-[#242936] px-3.5 py-2.5 text-sm"
               />
               <input
                 required
                 placeholder="College / University"
                 value={form.college}
                 onChange={(e) => setForm({ ...form, college: e.target.value })}
-                className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
+                className="w-full rounded-xl border border-[#242936] px-3.5 py-2.5 text-sm"
               />
               <select
                 value={form.interest}
                 onChange={(e) => setForm({ ...form, interest: e.target.value })}
-                className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm bg-white"
+                className="w-full rounded-xl border border-[#242936] px-3.5 py-2.5 text-sm bg-[#12151C]"
               >
                 <option>Full Stack / MERN</option>
                 <option>AI &amp; Data Science</option>

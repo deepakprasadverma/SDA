@@ -143,19 +143,19 @@ export default async function HomePage() {
   return (
     <div>
       {/* 1. HERO */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-brand-50 via-white to-slate-50 py-16 sm:py-22 border-b border-slate-200/70">
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#0F172A] via-[#0B0D11] to-[#0B0D11] py-16 sm:py-22 border-b border-[#242936]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-brand-700 shadow-sm">
-              <Sparkles className="h-3.5 w-3.5 text-brand-600" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-brand-500/30 bg-[#12151C] px-3.5 py-1.5 text-xs font-semibold text-brand-400 shadow-sm">
+              <Sparkles className="h-3.5 w-3.5 text-brand-400" />
               Practical Online Internships • 16+ Engineering &amp; Tech Domains
             </div>
-            <h1 className="font-heading text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
+            <h1 className="font-heading text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-50 leading-tight">
               Launch Your Tech Career with{" "}
-              <span className="text-brand-600">Project-First Internships</span> &amp; Verified
+              <span className="text-brand-400">Project-First Internships</span> &amp; Verified
               Training
             </h1>
-            <p className="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
+            <p className="text-base sm:text-lg text-slate-400 max-w-2xl leading-relaxed">
               {BRAND_CONFIG.name} delivers 1, 2, and 3-month mentored internships across Full Stack,
               AI, Data Science, Cloud, Cyber Security, EV, and VLSI — complete with real capstone
               reviews, college documentation, and QR-verified certificates.
@@ -169,18 +169,18 @@ export default async function HomePage() {
               </Link>
               <Link
                 href="/internships"
-                className="rounded-xl border border-brand-200 bg-white px-6 py-3.5 text-sm font-semibold text-brand-700 hover:bg-brand-50 transition-colors"
+                className="rounded-xl border border-brand-500/30 bg-[#12151C] px-6 py-3.5 text-sm font-semibold text-brand-400 hover:bg-brand-500/15 transition-colors"
               >
                 Internships
               </Link>
               <Link
                 href="/login"
-                className="rounded-xl border border-slate-200 bg-slate-900 px-6 py-3.5 text-sm font-semibold text-white hover:bg-slate-800 transition-colors"
+                className="rounded-xl border border-[#2F374A] bg-[#1E2432] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#262E40] transition-colors"
               >
                 Login
               </Link>
             </div>
-            <div className="flex flex-wrap items-center gap-5 pt-2 text-xs text-slate-600">
+            <div className="flex flex-wrap items-center gap-5 pt-2 text-xs text-slate-400">
               <span className="inline-flex items-center gap-1.5">
                 <CheckCircle2 className="h-4 w-4 text-emerald-600" /> Instant LMS Access
               </span>
@@ -194,38 +194,38 @@ export default async function HomePage() {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="rounded-3xl border border-brand-100 bg-white p-6 shadow-card space-y-5">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+            <div className="rounded-3xl border border-brand-500/20 bg-[#12151C] p-6 shadow-card space-y-5">
+              <div className="flex items-center justify-between border-b border-[#1E2330] pb-4">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-wider text-brand-600">
                     Student Portal Preview
                   </p>
-                  <h2 className="font-heading text-lg font-bold text-slate-900">
+                  <h2 className="font-heading text-lg font-bold text-slate-50">
                     Everything in One Workspace
                   </h2>
                 </div>
                 <GraduationCap className="h-8 w-8 text-brand-600" />
               </div>
               <div className="grid grid-cols-2 gap-3 text-xs">
-                <div className="rounded-2xl bg-brand-50 p-4">
+                <div className="rounded-2xl bg-brand-500/15 p-4">
                   <Video className="h-5 w-5 text-brand-600 mb-2" />
-                  <p className="font-semibold text-slate-900">Guided Video &amp; Labs</p>
-                  <p className="text-slate-600 mt-0.5">Structured weekly tracks</p>
+                  <p className="font-semibold text-slate-50">Guided Video &amp; Labs</p>
+                  <p className="text-slate-400 mt-0.5">Structured weekly tracks</p>
                 </div>
-                <div className="rounded-2xl bg-slate-50 p-4 border border-slate-100">
+                <div className="rounded-2xl bg-[#0B0D11] p-4 border border-[#1E2330]">
                   <FileCheck2 className="h-5 w-5 text-brand-600 mb-2" />
-                  <p className="font-semibold text-slate-900">Project Evaluation</p>
-                  <p className="text-slate-600 mt-0.5">Mentor code &amp; live review</p>
+                  <p className="font-semibold text-slate-50">Project Evaluation</p>
+                  <p className="text-slate-400 mt-0.5">Mentor code &amp; live review</p>
                 </div>
-                <div className="rounded-2xl bg-slate-50 p-4 border border-slate-100">
+                <div className="rounded-2xl bg-[#0B0D11] p-4 border border-[#1E2330]">
                   <QrCode className="h-5 w-5 text-brand-600 mb-2" />
-                  <p className="font-semibold text-slate-900">QR Certificates</p>
-                  <p className="text-slate-600 mt-0.5">Verifiable by employers</p>
+                  <p className="font-semibold text-slate-50">QR Certificates</p>
+                  <p className="text-slate-400 mt-0.5">Verifiable by employers</p>
                 </div>
-                <div className="rounded-2xl bg-emerald-50 p-4">
+                <div className="rounded-2xl bg-emerald-500/15 p-4">
                   <Briefcase className="h-5 w-5 text-emerald-600 mb-2" />
-                  <p className="font-semibold text-slate-900">Placement Support</p>
-                  <p className="text-slate-600 mt-0.5">Drives &amp; resume clinics</p>
+                  <p className="font-semibold text-slate-50">Placement Support</p>
+                  <p className="text-slate-400 mt-0.5">Drives &amp; resume clinics</p>
                 </div>
               </div>
               <Link
@@ -240,13 +240,13 @@ export default async function HomePage() {
       </section>
 
       {/* 2. ABOUT: MISSION, VISION, GLOBAL IMPACT, CERTIFIED PROVIDER */}
-      <section className="py-16 bg-white">
+      <section className="py-16 bg-[#12151C]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <span className="text-xs font-semibold uppercase tracking-wider text-brand-600">
               About {BRAND_CONFIG.name}
             </span>
-            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
+            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-slate-50 mt-1">
               Built for Practical Skill Mastery &amp; Academic Trust
             </h2>
           </div>
@@ -276,13 +276,13 @@ export default async function HomePage() {
             ].map((card) => (
               <div
                 key={card.title}
-                className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 shadow-soft hover:bg-white hover:border-brand-200 transition-all"
+                className="rounded-2xl border border-[#242936] bg-[#161A23] p-6 shadow-soft hover:bg-[#12151C] hover:border-brand-500/30 transition-all"
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-100 text-brand-700 mb-4">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500/15 text-brand-400 mb-4">
                   <card.icon className="h-5 w-5" />
                 </div>
-                <h3 className="font-heading text-base font-bold text-slate-900">{card.title}</h3>
-                <p className="mt-2 text-sm text-slate-600 leading-relaxed">{card.body}</p>
+                <h3 className="font-heading text-base font-bold text-slate-50">{card.title}</h3>
+                <p className="mt-2 text-sm text-slate-400 leading-relaxed">{card.body}</p>
               </div>
             ))}
           </div>
@@ -290,9 +290,9 @@ export default async function HomePage() {
       </section>
 
       {/* 3. PARTNER / NETWORK LOGO SLIDER */}
-      <section aria-label="Ecosystem and Partner Network" className="py-8 bg-slate-50 border-y border-slate-200/80 overflow-hidden">
+      <section aria-label="Ecosystem and Partner Network" className="py-8 bg-[#0B0D11] border-y border-[#242936] overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 mb-4 text-center">
-          <p className="text-xs font-semibold uppercase tracking-widest text-slate-500">
+          <p className="text-xs font-semibold uppercase tracking-widest text-slate-400">
             Academic &amp; Industry Collaboration Network
           </p>
         </div>
@@ -301,7 +301,7 @@ export default async function HomePage() {
             {[...PARTNER_NETWORKS, ...PARTNER_NETWORKS].map((name, idx) => (
               <div
                 key={`${name}-${idx}`}
-                className="mx-2 flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-xs font-semibold text-slate-700 shadow-sm whitespace-nowrap"
+                className="mx-2 flex items-center gap-2 rounded-xl border border-[#242936] bg-[#12151C] px-5 py-3 text-xs font-semibold text-slate-300 shadow-sm whitespace-nowrap"
               >
                 <Building2 className="h-4 w-4 text-brand-600" />
                 {name}
@@ -315,16 +315,16 @@ export default async function HomePage() {
       <ProjectMeetingSection />
 
       {/* 5. APPROVAL BANNER (Honest, verifiable placeholder banner) */}
-      <section aria-label="Approvals and registrations" className="py-6 bg-white border-b border-slate-200">
+      <section aria-label="Approvals and registrations" className="py-6 bg-[#12151C] border-b border-[#242936]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-2xl border border-brand-200 bg-brand-50/70 px-5 py-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div className="rounded-2xl border border-brand-500/30 bg-brand-500/10 px-5 py-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
             <div className="flex items-start gap-3">
-              <ShieldCheck className="h-6 w-6 text-brand-700 shrink-0 mt-0.5" />
+              <ShieldCheck className="h-6 w-6 text-brand-400 shrink-0 mt-0.5" />
               <div>
-                <p className="text-sm font-bold text-slate-900">
+                <p className="text-sm font-bold text-slate-50">
                   Verified Registration &amp; Institutional Compliance
                 </p>
-                <p className="text-xs text-slate-600 mt-0.5">
+                <p className="text-xs text-slate-400 mt-0.5">
                   Approved / Registered Under: {BRAND_CONFIG.accreditation.companyRegistrationId} •{" "}
                   {BRAND_CONFIG.accreditation.approvalId} • {BRAND_CONFIG.accreditation.isoNumber}
                 </p>
@@ -332,7 +332,7 @@ export default async function HomePage() {
             </div>
             <Link
               href="/about#accreditation"
-              className="text-xs font-semibold text-brand-700 hover:underline shrink-0"
+              className="text-xs font-semibold text-brand-400 hover:underline shrink-0"
             >
               View Verification Details →
             </Link>
@@ -344,24 +344,24 @@ export default async function HomePage() {
       <FeaturedInternshipsGrid courses={featuredCourses} />
 
       {/* 7. INLINE SIGN-IN CARD */}
-      <section className="py-14 bg-slate-50">
+      <section className="py-14 bg-[#0B0D11]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <InlineSignInCard />
         </div>
       </section>
 
       {/* 8. TRUST BADGE ROW WITH CAPTIONS */}
-      <section className="py-12 bg-white border-y border-slate-200/80">
+      <section className="py-12 bg-[#12151C] border-y border-[#242936]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {TRUST_BADGES.map((badge) => (
             <div
               key={badge.title}
-              className="flex items-start gap-3 rounded-2xl border border-slate-200 p-4 bg-slate-50/60"
+              className="flex items-start gap-3 rounded-2xl border border-[#242936] p-4 bg-[#161A23]"
             >
               <BadgeCheck className="h-5 w-5 text-brand-600 shrink-0 mt-0.5" />
               <div>
-                <h3 className="font-heading text-sm font-bold text-slate-900">{badge.title}</h3>
-                <p className="text-xs text-slate-600 mt-0.5">{badge.caption}</p>
+                <h3 className="font-heading text-sm font-bold text-slate-50">{badge.title}</h3>
+                <p className="text-xs text-slate-400 mt-0.5">{badge.caption}</p>
               </div>
             </div>
           ))}
@@ -423,13 +423,13 @@ export default async function HomePage() {
       </section>
 
       {/* 11. BENEFITS GRID */}
-      <section className="py-16 bg-slate-50">
+      <section className="py-16 bg-[#0B0D11]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <span className="text-xs font-semibold uppercase tracking-wider text-brand-600">
               Why Choose {BRAND_CONFIG.name}
             </span>
-            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
+            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-slate-50 mt-1">
               Designed Around Student Outcomes
             </h2>
           </div>
@@ -437,13 +437,13 @@ export default async function HomePage() {
             {BENEFITS.map((b) => (
               <div
                 key={b.title}
-                className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft hover:shadow-card transition-shadow"
+                className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft hover:shadow-card transition-shadow"
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-600 mb-4">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500/15 text-brand-600 mb-4">
                   <b.icon className="h-5 w-5" />
                 </div>
-                <h3 className="font-heading text-base font-bold text-slate-900">{b.title}</h3>
-                <p className="mt-2 text-sm text-slate-600 leading-relaxed">{b.desc}</p>
+                <h3 className="font-heading text-base font-bold text-slate-50">{b.title}</h3>
+                <p className="mt-2 text-sm text-slate-400 leading-relaxed">{b.desc}</p>
               </div>
             ))}
           </div>
@@ -451,16 +451,16 @@ export default async function HomePage() {
       </section>
 
       {/* 12. CERTIFICATE SHOWCASE */}
-      <section className="py-16 bg-white border-y border-slate-200/80">
+      <section className="py-16 bg-[#12151C] border-y border-[#242936]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6 space-y-5">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-500/15 px-3 py-1 text-xs font-semibold text-brand-400">
               <Award className="h-3.5 w-3.5" /> Tamper-Evident Credentials
             </span>
-            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-slate-900">
+            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-slate-50">
               QR-Verified Internship &amp; Training Certificates
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+            <p className="text-sm sm:text-base text-slate-400 leading-relaxed">
               Every certificate carries a unique verification ID and scannable QR code linked to our
               public registry so colleges and recruiters can confirm authenticity in seconds.
             </p>
@@ -474,13 +474,13 @@ export default async function HomePage() {
               </Link>
               <Link
                 href="/demo-certificates"
-                className="rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-50"
+                className="rounded-xl border border-[#242936] bg-[#12151C] px-5 py-3 text-sm font-semibold text-slate-200 hover:bg-[#0B0D11]"
               >
                 Demo Certificates
               </Link>
               <Link
                 href="/free-internship-kit"
-                className="rounded-xl border border-brand-200 bg-brand-50 px-5 py-3 text-sm font-semibold text-brand-700 hover:bg-brand-100"
+                className="rounded-xl border border-brand-500/30 bg-brand-500/15 px-5 py-3 text-sm font-semibold text-brand-400 hover:bg-brand-500/25"
               >
                 Free Internship Kit
               </Link>
@@ -488,31 +488,31 @@ export default async function HomePage() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="rounded-2xl border-4 border-brand-600 bg-gradient-to-br from-white to-brand-50/60 p-6 sm:p-8 shadow-card">
-              <div className="flex items-center justify-between border-b border-brand-100 pb-4">
+            <div className="rounded-2xl border-4 border-brand-600 bg-gradient-to-br from-[#12151C] to-[#0F172A] p-6 sm:p-8 shadow-card">
+              <div className="flex items-center justify-between border-b border-brand-500/20 pb-4">
                 <div>
-                  <p className="font-heading text-xs font-bold uppercase tracking-widest text-brand-700">
+                  <p className="font-heading text-xs font-bold uppercase tracking-widest text-brand-400">
                     {BRAND_CONFIG.name}
                   </p>
-                  <p className="text-lg font-heading font-extrabold text-slate-900 mt-0.5">
+                  <p className="text-lg font-heading font-extrabold text-slate-50 mt-0.5">
                     Certificate of Internship Completion
                   </p>
                 </div>
-                <span className="rounded-lg bg-brand-100 px-2.5 py-1 text-[10px] font-bold text-brand-800">
+                <span className="rounded-lg bg-brand-500/20 px-2.5 py-1 text-[10px] font-bold text-brand-300">
                   SAMPLE
                 </span>
               </div>
               <div className="py-5 space-y-2">
-                <p className="text-xs text-slate-500">This certifies that</p>
-                <p className="font-heading text-2xl font-bold text-brand-700">Ananya Verma</p>
-                <p className="text-xs text-slate-600">
+                <p className="text-xs text-slate-400">This certifies that</p>
+                <p className="font-heading text-2xl font-bold text-brand-400">Ananya Verma</p>
+                <p className="text-xs text-slate-400">
                   successfully completed practical training &amp; capstone evaluation in{" "}
-                  <span className="font-semibold text-slate-900">
+                  <span className="font-semibold text-slate-50">
                     Full Stack TypeScript SaaS Internship
                   </span>
                 </p>
               </div>
-              <div className="flex items-center justify-between pt-4 border-t border-brand-100 text-xs text-slate-600">
+              <div className="flex items-center justify-between pt-4 border-t border-brand-500/20 text-xs text-slate-400">
                 <span>ID: CERT-2026-DEMO01</span>
                 <Link
                   href="/verify-certificate?code=CERT-2026-DEMO01"
@@ -527,18 +527,18 @@ export default async function HomePage() {
       </section>
 
       {/* 13. STUDENT HELPLINE CARD + 14. ACCREDITATION CARD */}
-      <section className="py-14 bg-slate-50">
+      <section className="py-14 bg-[#0B0D11]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* 13. Student Helpline */}
-          <div className="rounded-2xl border border-emerald-200 bg-white p-6 sm:p-8 shadow-soft flex flex-col justify-between gap-5">
+          <div className="rounded-2xl border border-emerald-500/30 bg-[#12151C] p-6 sm:p-8 shadow-soft flex flex-col justify-between gap-5">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-400">
                 <MessageCircle className="h-3.5 w-3.5" /> 24/7 Student Helpline
               </span>
-              <h2 className="font-heading text-2xl font-bold text-slate-900 mt-3">
+              <h2 className="font-heading text-2xl font-bold text-slate-50 mt-3">
                 Need Guidance Choosing an Internship?
               </h2>
-              <p className="text-sm text-slate-600 mt-2 leading-relaxed">
+              <p className="text-sm text-slate-400 mt-2 leading-relaxed">
                 Chat directly with our academic counselors on WhatsApp for syllabus guidance,
                 college NOC letters, group enrollments, or technical support.
               </p>
@@ -554,7 +554,7 @@ export default async function HomePage() {
               </a>
               <Link
                 href="/contact"
-                className="rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                className="rounded-xl border border-[#242936] px-5 py-3 text-sm font-semibold text-slate-300 hover:bg-[#0B0D11]"
               >
                 Contact Form
               </Link>
@@ -562,36 +562,36 @@ export default async function HomePage() {
           </div>
 
           {/* 14. Accreditation Card */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-soft flex flex-col justify-between gap-5">
+          <div className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 sm:p-8 shadow-soft flex flex-col justify-between gap-5">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-500/15 px-3 py-1 text-xs font-semibold text-brand-400">
                 <ShieldCheck className="h-3.5 w-3.5" /> Official Accreditation &amp; IDs
               </span>
-              <h2 className="font-heading text-2xl font-bold text-slate-900 mt-3">
+              <h2 className="font-heading text-2xl font-bold text-slate-50 mt-3">
                 Transparent Institutional Credentials
               </h2>
               <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                <div className="rounded-xl bg-slate-50 p-3 border border-slate-100">
-                  <span className="text-slate-500 block">Company ID</span>
-                  <span className="font-semibold text-slate-900">
+                <div className="rounded-xl bg-[#0B0D11] p-3 border border-[#1E2330]">
+                  <span className="text-slate-400 block">Company ID</span>
+                  <span className="font-semibold text-slate-50">
                     {BRAND_CONFIG.accreditation.companyRegistrationId}
                   </span>
                 </div>
-                <div className="rounded-xl bg-slate-50 p-3 border border-slate-100">
-                  <span className="text-slate-500 block">Approval ID</span>
-                  <span className="font-semibold text-slate-900">
+                <div className="rounded-xl bg-[#0B0D11] p-3 border border-[#1E2330]">
+                  <span className="text-slate-400 block">Approval ID</span>
+                  <span className="font-semibold text-slate-50">
                     {BRAND_CONFIG.accreditation.approvalId}
                   </span>
                 </div>
-                <div className="rounded-xl bg-slate-50 p-3 border border-slate-100">
-                  <span className="text-slate-500 block">ISO Certification</span>
-                  <span className="font-semibold text-slate-900">
+                <div className="rounded-xl bg-[#0B0D11] p-3 border border-[#1E2330]">
+                  <span className="text-slate-400 block">ISO Certification</span>
+                  <span className="font-semibold text-slate-50">
                     {BRAND_CONFIG.accreditation.isoNumber}
                   </span>
                 </div>
-                <div className="rounded-xl bg-slate-50 p-3 border border-slate-100">
-                  <span className="text-slate-500 block">Education Partner</span>
-                  <span className="font-semibold text-slate-900">
+                <div className="rounded-xl bg-[#0B0D11] p-3 border border-[#1E2330]">
+                  <span className="text-slate-400 block">Education Partner</span>
+                  <span className="font-semibold text-slate-50">
                     {BRAND_CONFIG.accreditation.educationPartner}
                   </span>
                 </div>
@@ -602,11 +602,11 @@ export default async function HomePage() {
       </section>
 
       {/* 15. REFER & EARN BANNER */}
-      <section className="py-12 bg-white">
+      <section className="py-12 bg-[#12151C]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="rounded-3xl bg-gradient-to-r from-slate-900 via-brand-900 to-brand-700 p-8 sm:p-10 text-white shadow-card flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-brand-100">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#12151C]/15 px-3 py-1 text-xs font-semibold text-brand-100">
                 <Gift className="h-3.5 w-3.5" /> Student Referral Program
               </span>
               <h2 className="font-heading text-2xl sm:text-3xl font-bold">
@@ -619,7 +619,7 @@ export default async function HomePage() {
             </div>
             <Link
               href="/refer-and-earn"
-              className="shrink-0 rounded-xl bg-white px-6 py-3.5 text-sm font-semibold text-brand-700 hover:bg-brand-50 transition-colors"
+              className="shrink-0 rounded-xl bg-white px-6 py-3.5 text-sm font-semibold text-brand-400 hover:bg-brand-500/15 transition-colors"
             >
               Start Referring →
             </Link>
@@ -629,13 +629,13 @@ export default async function HomePage() {
 
       {/* 16. HOW IT WORKS + TESTIMONIALS + FAQ + BLOG */}
       {/* How It Works */}
-      <section className="py-16 bg-slate-50 border-t border-slate-200/80">
+      <section className="py-16 bg-[#0B0D11] border-t border-[#242936]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
             <span className="text-xs font-semibold uppercase tracking-wider text-brand-600">
               Simple 4-Step Journey
             </span>
-            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
+            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-slate-50 mt-1">
               How {BRAND_CONFIG.name} Works
             </h2>
           </div>
@@ -643,15 +643,15 @@ export default async function HomePage() {
             {HOW_IT_WORKS.map((item) => (
               <div
                 key={item.step}
-                className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft"
+                className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft"
               >
                 <span className="font-heading text-2xl font-extrabold text-brand-600">
                   {item.step}
                 </span>
-                <h3 className="font-heading text-lg font-bold text-slate-900 mt-2">
+                <h3 className="font-heading text-lg font-bold text-slate-50 mt-2">
                   {item.title}
                 </h3>
-                <p className="text-sm text-slate-600 mt-1.5">{item.desc}</p>
+                <p className="text-sm text-slate-400 mt-1.5">{item.desc}</p>
               </div>
             ))}
           </div>
@@ -659,13 +659,13 @@ export default async function HomePage() {
       </section>
 
       {/* Testimonials */}
-      <section className="py-16 bg-white">
+      <section className="py-16 bg-[#12151C]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
             <span className="text-xs font-semibold uppercase tracking-wider text-brand-600">
               Learner Stories
             </span>
-            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
+            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-slate-50 mt-1">
               Student Testimonials
             </h2>
           </div>
@@ -673,7 +673,7 @@ export default async function HomePage() {
             {testimonials.map((t) => (
               <div
                 key={t.id}
-                className="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 shadow-soft flex flex-col justify-between"
+                className="rounded-2xl border border-[#242936] bg-[#161A23] p-6 shadow-soft flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center gap-1 text-amber-400 mb-3">
@@ -681,11 +681,11 @@ export default async function HomePage() {
                       <Star key={i} className="h-4 w-4 fill-amber-400" />
                     ))}
                   </div>
-                  <p className="text-sm text-slate-700 leading-relaxed">&ldquo;{t.quote}&rdquo;</p>
+                  <p className="text-sm text-slate-300 leading-relaxed">&ldquo;{t.quote}&rdquo;</p>
                 </div>
-                <div className="mt-5 pt-4 border-t border-slate-200/70">
-                  <p className="font-heading text-sm font-bold text-slate-900">{t.name}</p>
-                  <p className="text-xs text-slate-500">
+                <div className="mt-5 pt-4 border-t border-[#242936]">
+                  <p className="font-heading text-sm font-bold text-slate-50">{t.name}</p>
+                  <p className="text-xs text-slate-400">
                     {t.role} • {t.collegeOrCompany}
                   </p>
                 </div>
@@ -696,13 +696,13 @@ export default async function HomePage() {
       </section>
 
       {/* FAQ */}
-      <section className="py-16 bg-slate-50 border-y border-slate-200/80">
+      <section className="py-16 bg-[#0B0D11] border-y border-[#242936]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
             <span className="text-xs font-semibold uppercase tracking-wider text-brand-600">
               Common Questions
             </span>
-            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
+            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-slate-50 mt-1">
               Frequently Asked Questions
             </h2>
           </div>
@@ -711,14 +711,14 @@ export default async function HomePage() {
       </section>
 
       {/* Blog */}
-      <section className="py-16 bg-white">
+      <section className="py-16 bg-[#12151C]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-end justify-between mb-8">
             <div>
               <span className="text-xs font-semibold uppercase tracking-wider text-brand-600">
                 Career Resources
               </span>
-              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
+              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-slate-50 mt-1">
                 Latest from Our Blog
               </h2>
             </div>
@@ -731,21 +731,21 @@ export default async function HomePage() {
               <Link
                 key={post.id}
                 href={`/blog/${post.slug}`}
-                className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-soft hover:shadow-card hover:border-brand-200 transition-all flex flex-col justify-between"
+                className="group rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft hover:shadow-card hover:border-brand-500/30 transition-all flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between text-xs text-slate-500 mb-3">
-                    <span className="rounded-full bg-brand-50 px-2.5 py-1 font-semibold text-brand-700">
+                  <div className="flex items-center justify-between text-xs text-slate-400 mb-3">
+                    <span className="rounded-full bg-brand-500/15 px-2.5 py-1 font-semibold text-brand-400">
                       {post.category}
                     </span>
                     <span>{post.readTimeMinutes} min read</span>
                   </div>
-                  <h3 className="font-heading text-base font-bold text-slate-900 group-hover:text-brand-600">
+                  <h3 className="font-heading text-base font-bold text-slate-50 group-hover:text-brand-600">
                     {post.title}
                   </h3>
-                  <p className="mt-2 text-xs text-slate-600 line-clamp-3">{post.excerpt}</p>
+                  <p className="mt-2 text-xs text-slate-400 line-clamp-3">{post.excerpt}</p>
                 </div>
-                <p className="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500">
+                <p className="mt-4 pt-3 border-t border-[#1E2330] text-xs text-slate-400">
                   By {post.authorName} • {formatDate(post.publishedAt)}
                 </p>
               </Link>

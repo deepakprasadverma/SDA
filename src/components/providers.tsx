@@ -102,7 +102,7 @@ function CartProvider({ children }: { children: React.ReactNode }) {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-20 right-4 z-50 rounded-xl bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-lg border border-slate-700"
+          className="fixed bottom-20 right-4 z-50 rounded-xl bg-[#1E2432] border border-[#2F374A] px-4 py-3 text-sm font-medium text-white shadow-lg border border-slate-700"
         >
           {toastMessage}
         </div>

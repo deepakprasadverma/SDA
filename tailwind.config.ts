@@ -13,6 +13,14 @@ const config: Config = {
         heading: ["var(--font-poppins)", "system-ui", "sans-serif"],
       },
       colors: {
+        matte: {
+          950: "#0B0D11",
+          900: "#12151C",
+          850: "#151922",
+          800: "#181C25",
+          700: "#242936",
+          600: "#32394A",
+        },
         brand: {
           50: "#eff6ff",
           100: "#dbeafe",
@@ -28,8 +36,8 @@ const config: Config = {
         },
       },
       boxShadow: {
-        soft: "0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 8px -2px rgba(15, 23, 42, 0.04)",
-        card: "0 10px 30px -5px rgba(37, 99, 235, 0.08), 0 4px 12px -4px rgba(15, 23, 42, 0.04)",
+        soft: "0 4px 20px -2px rgba(0, 0, 0, 0.45), 0 2px 8px -2px rgba(0, 0, 0, 0.3)",
+        card: "0 14px 36px -6px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(59, 130, 246, 0.08)",
       },
     },
   },

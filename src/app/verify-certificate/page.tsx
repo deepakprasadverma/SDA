@@ -46,17 +46,17 @@ function VerifyContent() {
   }, [initialCode]);
 
   return (
-    <div className="min-h-[75vh] bg-slate-50 py-14 px-4">
+    <div className="min-h-[75vh] bg-[#0B0D11] py-14 px-4">
       <div className="max-w-2xl mx-auto space-y-8">
         <div className="text-center space-y-2">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-600 text-white">
             <QrCode className="h-6 w-6" />
           </div>
-          <h1 className="font-heading text-3xl font-bold text-slate-900">
+          <h1 className="font-heading text-3xl font-bold text-slate-50">
             Verify Internship Certificate
           </h1>
-          <p className="text-sm text-slate-600">
-            Enter a Certificate ID (try <code className="font-mono text-brand-700">CERT-2026-DEMO01</code>) to verify authenticity in real time.
+          <p className="text-sm text-slate-400">
+            Enter a Certificate ID (try <code className="font-mono text-brand-400">CERT-2026-DEMO01</code>) to verify authenticity in real time.
           </p>
         </div>
 
@@ -65,7 +65,7 @@ function VerifyContent() {
             e.preventDefault();
             verify(code);
           }}
-          className="rounded-2xl border border-slate-200 bg-white p-4 shadow-soft flex flex-col sm:flex-row gap-3"
+          className="rounded-2xl border border-[#242936] bg-[#12151C] p-4 shadow-soft flex flex-col sm:flex-row gap-3"
         >
           <div className="relative flex-1">
             <Search className="h-4 w-4 text-slate-400 absolute left-3.5 top-3.5" />
@@ -74,7 +74,7 @@ function VerifyContent() {
               value={code}
               onChange={(e) => setCode(e.target.value)}
               placeholder="Enter Certificate ID e.g. CERT-2026-DEMO01"
-              className="w-full rounded-xl border border-slate-200 pl-10 pr-3.5 py-2.5 text-sm uppercase font-mono"
+              className="w-full rounded-xl border border-[#242936] pl-10 pr-3.5 py-2.5 text-sm uppercase font-mono"
             />
           </div>
           <button
@@ -87,21 +87,21 @@ function VerifyContent() {
         </form>
 
         {error && (
-          <div className="rounded-2xl border border-red-200 bg-red-50 p-6 flex items-start gap-3">
+          <div className="rounded-2xl border border-red-500/30 bg-red-500/15 p-6 flex items-start gap-3">
             <XCircle className="h-6 w-6 text-red-600 shrink-0" />
             <div>
-              <h2 className="font-heading text-base font-bold text-red-900">
+              <h2 className="font-heading text-base font-bold text-red-200">
                 Verification Failed
               </h2>
-              <p className="text-xs text-red-700 mt-1">{error}</p>
+              <p className="text-xs text-red-300 mt-1">{error}</p>
             </div>
           </div>
         )}
 
         {result && (
-          <div className="rounded-2xl border-2 border-emerald-200 bg-white p-6 sm:p-8 shadow-card space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-4">
-              <div className="flex items-center gap-2.5 text-emerald-700">
+          <div className="rounded-2xl border-2 border-emerald-500/30 bg-[#12151C] p-6 sm:p-8 shadow-card space-y-4">
+            <div className="flex items-center justify-between border-b border-[#1E2330] pb-4">
+              <div className="flex items-center gap-2.5 text-emerald-400">
                 <BadgeCheck className="h-6 w-6" />
                 <span className="font-heading text-lg font-bold">Valid Verified Credential</span>
               </div>
@@ -114,24 +114,24 @@ function VerifyContent() {
 
             <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
               <div>
-                <dt className="text-xs text-slate-500">Certificate ID</dt>
-                <dd className="font-mono font-bold text-slate-900">{result.certificateCode}</dd>
+                <dt className="text-xs text-slate-400">Certificate ID</dt>
+                <dd className="font-mono font-bold text-slate-50">{result.certificateCode}</dd>
               </div>
               <div>
-                <dt className="text-xs text-slate-500">Student Name</dt>
-                <dd className="font-bold text-slate-900">{result.studentName}</dd>
+                <dt className="text-xs text-slate-400">Student Name</dt>
+                <dd className="font-bold text-slate-50">{result.studentName}</dd>
               </div>
               <div className="sm:col-span-2">
-                <dt className="text-xs text-slate-500">Program / Internship</dt>
-                <dd className="font-semibold text-brand-700">{result.courseTitle}</dd>
+                <dt className="text-xs text-slate-400">Program / Internship</dt>
+                <dd className="font-semibold text-brand-400">{result.courseTitle}</dd>
               </div>
               <div>
-                <dt className="text-xs text-slate-500">Duration</dt>
-                <dd className="font-medium text-slate-800">{result.durationText}</dd>
+                <dt className="text-xs text-slate-400">Duration</dt>
+                <dd className="font-medium text-slate-200">{result.durationText}</dd>
               </div>
               <div>
-                <dt className="text-xs text-slate-500">Grade &amp; Issue Date</dt>
-                <dd className="font-medium text-slate-800">
+                <dt className="text-xs text-slate-400">Grade &amp; Issue Date</dt>
+                <dd className="font-medium text-slate-200">
                   {result.grade} • {formatDate(result.issueDate)}
                 </dd>
               </div>

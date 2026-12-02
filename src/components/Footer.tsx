@@ -25,7 +25,7 @@ const FOOTER_COMPANY_LINKS = [
 
 export function Footer() {
   return (
-    <footer className="bg-slate-950 text-slate-300 border-t border-slate-800">
+    <footer className="bg-[#07080B] text-slate-300 border-t border-[#242936]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         {/* Top brand + accreditations + links */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
@@ -40,7 +40,7 @@ export function Footer() {
               Practical online internships, project-first technical training, and placement
               readiness programs built for ambitious college learners.
             </p>
-            <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-3.5 text-xs space-y-1.5">
+            <div className="rounded-xl border border-[#242936] bg-[#12151C] p-3.5 text-xs space-y-1.5">
               <div className="flex items-center gap-1.5 font-semibold text-brand-400">
                 <ShieldCheck className="h-4 w-4" />
                 Registration &amp; Compliance IDs
@@ -56,7 +56,7 @@ export function Footer() {
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-lg border border-slate-800 bg-slate-900 px-2.5 py-1.5 text-xs font-medium text-slate-300 hover:border-brand-500 hover:text-white transition-colors"
+                  className="rounded-lg border border-[#242936] bg-[#12151C] px-2.5 py-1.5 text-xs font-medium text-slate-300 hover:border-brand-500 hover:text-white transition-colors"
                 >
                   {s.name}
                 </a>
@@ -123,7 +123,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div className="mt-12 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <p>
             © {new Date().getFullYear()} {BRAND_CONFIG.name}. All rights reserved.
           </p>

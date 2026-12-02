@@ -232,14 +232,14 @@ export default function AdminPanelPage() {
 
   if (loading || !data) {
     return (
-      <div className="min-h-[70vh] flex items-center justify-center text-sm text-slate-600">
+      <div className="min-h-[70vh] flex items-center justify-center text-sm text-slate-400">
         Loading Admin Control Center...
       </div>
     );
   }
 
   return (
-    <div className="min-h-[85vh] bg-slate-50 py-8">
+    <div className="min-h-[85vh] bg-[#0B0D11] py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <div className="rounded-2xl bg-slate-900 text-white p-6 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
@@ -276,7 +276,7 @@ export default function AdminPanelPage() {
               className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold ${
                 tab === t.id
                   ? "bg-brand-600 text-white"
-                  : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-100"
+                  : "border border-[#242936] bg-[#12151C] text-slate-300 hover:bg-[#1A1E29]"
               }`}
             >
               <t.icon className="h-3.5 w-3.5" />
@@ -286,7 +286,7 @@ export default function AdminPanelPage() {
         </div>
 
         {notice && (
-          <div className="rounded-xl border border-brand-200 bg-brand-50 px-4 py-3 text-xs font-semibold text-brand-800">
+          <div className="rounded-xl border border-brand-500/30 bg-brand-500/15 px-4 py-3 text-xs font-semibold text-brand-300">
             {notice}
           </div>
         )}
@@ -304,9 +304,9 @@ export default function AdminPanelPage() {
               { label: "Total Leads Captured", value: data.analytics.totalLeads },
               { label: "Valid Certificates", value: data.analytics.totalCertificates },
             ].map((card) => (
-              <div key={card.label} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft">
-                <p className="text-xs text-slate-500">{card.label}</p>
-                <p className="font-heading text-2xl font-extrabold text-slate-900 mt-1">{card.value}</p>
+              <div key={card.label} className="rounded-2xl border border-[#242936] bg-[#12151C] p-5 shadow-soft">
+                <p className="text-xs text-slate-400">{card.label}</p>
+                <p className="font-heading text-2xl font-extrabold text-slate-50 mt-1">{card.value}</p>
               </div>
             ))}
           </div>
@@ -321,7 +321,7 @@ export default function AdminPanelPage() {
                   e.preventDefault();
                   runAdminAction("CREATE_COURSE", courseForm, "Course created!");
                 }}
-                className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft space-y-3"
+                className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft space-y-3"
               >
                 <h2 className="font-heading text-base font-bold">Add New Course / Internship</h2>
                 <input
@@ -329,20 +329,20 @@ export default function AdminPanelPage() {
                   placeholder="Course Title"
                   value={courseForm.title}
                   onChange={(e) => setCourseForm({ ...courseForm, title: e.target.value })}
-                  className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-[#242936] px-3 py-2 text-sm"
                 />
                 <input
                   required
                   placeholder="Short Description"
                   value={courseForm.shortDescription}
                   onChange={(e) => setCourseForm({ ...courseForm, shortDescription: e.target.value })}
-                  className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-[#242936] px-3 py-2 text-sm"
                 />
                 <div className="grid grid-cols-2 gap-3">
                   <select
                     value={courseForm.categoryId}
                     onChange={(e) => setCourseForm({ ...courseForm, categoryId: e.target.value })}
-                    className="rounded-xl border border-slate-200 px-3 py-2 text-sm bg-white"
+                    className="rounded-xl border border-[#242936] px-3 py-2 text-sm bg-[#12151C]"
                   >
                     {data.categories.map((c) => (
                       <option key={c.id} value={c.id}>{c.name}</option>
@@ -351,7 +351,7 @@ export default function AdminPanelPage() {
                   <select
                     value={courseForm.instructorId}
                     onChange={(e) => setCourseForm({ ...courseForm, instructorId: e.target.value })}
-                    className="rounded-xl border border-slate-200 px-3 py-2 text-sm bg-white"
+                    className="rounded-xl border border-[#242936] px-3 py-2 text-sm bg-[#12151C]"
                   >
                     {data.instructors.map((i) => (
                       <option key={i.id} value={i.id}>{i.name}</option>
@@ -362,14 +362,14 @@ export default function AdminPanelPage() {
                     placeholder="Duration (Months)"
                     value={courseForm.durationMonths}
                     onChange={(e) => setCourseForm({ ...courseForm, durationMonths: e.target.value })}
-                    className="rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                    className="rounded-xl border border-[#242936] px-3 py-2 text-sm"
                   />
                   <input
                     type="number"
                     placeholder="Discount Price (INR)"
                     value={courseForm.discountPrice}
                     onChange={(e) => setCourseForm({ ...courseForm, discountPrice: e.target.value })}
-                    className="rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                    className="rounded-xl border border-[#242936] px-3 py-2 text-sm"
                   />
                 </div>
                 <button type="submit" className="rounded-xl bg-brand-600 px-5 py-2 text-xs font-semibold text-white">
@@ -384,16 +384,16 @@ export default function AdminPanelPage() {
                     runAdminAction("CREATE_CATEGORY", { name: categoryName }, "Category added!");
                     setCategoryName("");
                   }}
-                  className="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft flex gap-2"
+                  className="rounded-2xl border border-[#242936] bg-[#12151C] p-5 shadow-soft flex gap-2"
                 >
                   <input
                     required
                     placeholder="New Category Name"
                     value={categoryName}
                     onChange={(e) => setCategoryName(e.target.value)}
-                    className="flex-1 rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                    className="flex-1 rounded-xl border border-[#242936] px-3 py-2 text-sm"
                   />
-                  <button type="submit" className="rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white">
+                  <button type="submit" className="rounded-xl bg-[#1E2432] border border-[#2F374A] px-4 py-2 text-xs font-semibold text-white">
                     Add Category
                   </button>
                 </form>
@@ -404,7 +404,7 @@ export default function AdminPanelPage() {
                     runAdminAction("CREATE_INSTRUCTOR", instructorForm, "Instructor added!");
                     setInstructorForm({ name: "", title: "", bio: "", expertise: "" });
                   }}
-                  className="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft space-y-2.5"
+                  className="rounded-2xl border border-[#242936] bg-[#12151C] p-5 shadow-soft space-y-2.5"
                 >
                   <h3 className="font-heading text-sm font-bold">Add Instructor</h3>
                   <div className="grid grid-cols-2 gap-2">
@@ -413,14 +413,14 @@ export default function AdminPanelPage() {
                       placeholder="Name"
                       value={instructorForm.name}
                       onChange={(e) => setInstructorForm({ ...instructorForm, name: e.target.value })}
-                      className="rounded-xl border border-slate-200 px-3 py-2 text-xs"
+                      className="rounded-xl border border-[#242936] px-3 py-2 text-xs"
                     />
                     <input
                       required
                       placeholder="Title"
                       value={instructorForm.title}
                       onChange={(e) => setInstructorForm({ ...instructorForm, title: e.target.value })}
-                      className="rounded-xl border border-slate-200 px-3 py-2 text-xs"
+                      className="rounded-xl border border-[#242936] px-3 py-2 text-xs"
                     />
                   </div>
                   <input
@@ -428,19 +428,19 @@ export default function AdminPanelPage() {
                     placeholder="Bio"
                     value={instructorForm.bio}
                     onChange={(e) => setInstructorForm({ ...instructorForm, bio: e.target.value })}
-                    className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs"
+                    className="w-full rounded-xl border border-[#242936] px-3 py-2 text-xs"
                   />
-                  <button type="submit" className="rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white">
+                  <button type="submit" className="rounded-xl bg-[#1E2432] border border-[#2F374A] px-4 py-2 text-xs font-semibold text-white">
                     Add Instructor
                   </button>
                 </form>
               </div>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft overflow-x-auto">
+            <div className="rounded-2xl border border-[#242936] bg-[#12151C] p-5 shadow-soft overflow-x-auto">
               <h3 className="font-heading text-base font-bold mb-3">All Courses ({data.courses.length})</h3>
               <table className="w-full text-left text-xs">
-                <thead className="border-b border-slate-200 text-slate-500">
+                <thead className="border-b border-[#242936] text-slate-400">
                   <tr>
                     <th className="py-2">Title</th>
                     <th className="py-2">Category</th>
@@ -450,7 +450,7 @@ export default function AdminPanelPage() {
                     <th className="py-2">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-[#1E2330]">
                   {data.courses.map((c) => (
                     <tr key={c.id}>
                       <td className="py-2.5 font-semibold">{c.title}</td>
@@ -477,10 +477,10 @@ export default function AdminPanelPage() {
 
         {/* STUDENTS & ROLES */}
         {tab === "students" && (
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft overflow-x-auto">
+          <div className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft overflow-x-auto">
             <h2 className="font-heading text-lg font-bold mb-4">Users &amp; Role Management</h2>
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-slate-200 text-slate-500">
+              <thead className="border-b border-[#242936] text-slate-400">
                 <tr>
                   <th className="py-2">Name</th>
                   <th className="py-2">Email</th>
@@ -490,7 +490,7 @@ export default function AdminPanelPage() {
                   <th className="py-2">Role</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#1E2330]">
                 {data.users.map((u) => (
                   <tr key={u.id}>
                     <td className="py-3 font-semibold">{u.name}</td>
@@ -504,7 +504,7 @@ export default function AdminPanelPage() {
                         onChange={(e) =>
                           runAdminAction("UPDATE_USER_ROLE", { id: u.id, role: e.target.value }, "Role updated")
                         }
-                        className="rounded-lg border border-slate-200 px-2 py-1 text-xs bg-white"
+                        className="rounded-lg border border-[#242936] px-2 py-1 text-xs bg-[#12151C]"
                       >
                         <option value="STUDENT">STUDENT</option>
                         <option value="INSTRUCTOR">INSTRUCTOR</option>
@@ -529,7 +529,7 @@ export default function AdminPanelPage() {
                   e.preventDefault();
                   runAdminAction("CREATE_COUPON", couponForm, "Coupon created!");
                 }}
-                className="lg:col-span-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-soft space-y-3"
+                className="lg:col-span-5 rounded-2xl border border-[#242936] bg-[#12151C] p-5 shadow-soft space-y-3"
               >
                 <h2 className="font-heading text-base font-bold">Create Coupon</h2>
                 <input
@@ -537,13 +537,13 @@ export default function AdminPanelPage() {
                   placeholder="Code (e.g. FEST25)"
                   value={couponForm.code}
                   onChange={(e) => setCouponForm({ ...couponForm, code: e.target.value })}
-                  className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm uppercase"
+                  className="w-full rounded-xl border border-[#242936] px-3 py-2 text-sm uppercase"
                 />
                 <div className="grid grid-cols-2 gap-2">
                   <select
                     value={couponForm.discountType}
                     onChange={(e) => setCouponForm({ ...couponForm, discountType: e.target.value })}
-                    className="rounded-xl border border-slate-200 px-3 py-2 text-sm bg-white"
+                    className="rounded-xl border border-[#242936] px-3 py-2 text-sm bg-[#12151C]"
                   >
                     <option value="PERCENT">Percent (%)</option>
                     <option value="FIXED">Fixed (INR)</option>
@@ -553,7 +553,7 @@ export default function AdminPanelPage() {
                     required
                     value={couponForm.discountValue}
                     onChange={(e) => setCouponForm({ ...couponForm, discountValue: e.target.value })}
-                    className="rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                    className="rounded-xl border border-[#242936] px-3 py-2 text-sm"
                   />
                 </div>
                 <button type="submit" className="rounded-xl bg-brand-600 px-4 py-2 text-xs font-semibold text-white">
@@ -561,17 +561,17 @@ export default function AdminPanelPage() {
                 </button>
               </form>
 
-              <div className="lg:col-span-7 rounded-2xl border border-slate-200 bg-white p-5 shadow-soft space-y-2">
+              <div className="lg:col-span-7 rounded-2xl border border-[#242936] bg-[#12151C] p-5 shadow-soft space-y-2">
                 <h2 className="font-heading text-base font-bold">Active Coupons</h2>
                 {data.coupons.map((cp) => (
-                  <div key={cp.id} className="flex items-center justify-between rounded-xl bg-slate-50 p-3 text-xs">
+                  <div key={cp.id} className="flex items-center justify-between rounded-xl bg-[#0B0D11] p-3 text-xs">
                     <div>
                       <strong className="font-mono">{cp.code}</strong> ({cp.discountType} {cp.discountValue}) • Used: {cp.usedCount}
                     </div>
                     <button
                       type="button"
                       onClick={() => runAdminAction("TOGGLE_COUPON", { id: cp.id, isActive: !cp.isActive })}
-                      className={`rounded-lg px-3 py-1 font-semibold ${cp.isActive ? "bg-emerald-100 text-emerald-700" : "bg-slate-200 text-slate-600"}`}
+                      className={`rounded-lg px-3 py-1 font-semibold ${cp.isActive ? "bg-emerald-100 text-emerald-400" : "bg-slate-200 text-slate-400"}`}
                     >
                       {cp.isActive ? "Active" : "Paused"}
                     </button>
@@ -580,10 +580,10 @@ export default function AdminPanelPage() {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft overflow-x-auto">
+            <div className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft overflow-x-auto">
               <h2 className="font-heading text-lg font-bold mb-3">Recent Orders</h2>
               <table className="w-full text-left text-xs">
-                <thead className="border-b border-slate-200 text-slate-500">
+                <thead className="border-b border-[#242936] text-slate-400">
                   <tr>
                     <th className="py-2">Order</th>
                     <th className="py-2">Student</th>
@@ -593,7 +593,7 @@ export default function AdminPanelPage() {
                     <th className="py-2">Date</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-[#1E2330]">
                   {data.orders.map((o) => (
                     <tr key={o.id}>
                       <td className="py-2.5 font-mono font-bold">{o.orderNumber}</td>
@@ -613,22 +613,22 @@ export default function AdminPanelPage() {
         {/* REFUNDS & PAYOUTS */}
         {tab === "refunds" && (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft space-y-3">
+            <div className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft space-y-3">
               <h2 className="font-heading text-lg font-bold">Refund Requests</h2>
               {data.refunds.map((r) => (
-                <div key={r.id} className="rounded-xl border border-slate-200 p-4 text-xs space-y-2">
+                <div key={r.id} className="rounded-xl border border-[#242936] p-4 text-xs space-y-2">
                   <div className="flex justify-between font-bold">
                     <span>{r.orderNumber} • {formatINR(r.amount)}</span>
-                    <span className="text-brand-700">{r.status}</span>
+                    <span className="text-brand-400">{r.status}</span>
                   </div>
-                  <p className="text-slate-600">{r.email} ({r.refundMethod}) — {r.reason}</p>
+                  <p className="text-slate-400">{r.email} ({r.refundMethod}) — {r.reason}</p>
                   <div className="flex gap-2">
                     {["APPROVED", "PROCESSED", "REJECTED"].map((st) => (
                       <button
                         key={st}
                         type="button"
                         onClick={() => runAdminAction("UPDATE_REFUND", { id: r.id, status: st }, `Refund ${st}`)}
-                        className="rounded-lg border border-slate-200 px-2.5 py-1 font-semibold hover:bg-slate-100"
+                        className="rounded-lg border border-[#242936] px-2.5 py-1 font-semibold hover:bg-[#1A1E29]"
                       >
                         {st}
                       </button>
@@ -638,22 +638,22 @@ export default function AdminPanelPage() {
               ))}
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft space-y-3">
+            <div className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft space-y-3">
               <h2 className="font-heading text-lg font-bold">Referral Payouts</h2>
               {data.payouts.map((p) => (
-                <div key={p.id} className="rounded-xl border border-slate-200 p-4 text-xs space-y-2">
+                <div key={p.id} className="rounded-xl border border-[#242936] p-4 text-xs space-y-2">
                   <div className="flex justify-between font-bold">
                     <span>{p.user.name} • {formatINR(p.amount)}</span>
-                    <span className="text-brand-700">{p.status}</span>
+                    <span className="text-brand-400">{p.status}</span>
                   </div>
-                  <p className="text-slate-600">{p.payoutMethod} {p.upiId || ""}</p>
+                  <p className="text-slate-400">{p.payoutMethod} {p.upiId || ""}</p>
                   <div className="flex gap-2">
                     {["APPROVED", "PAID", "REJECTED"].map((st) => (
                       <button
                         key={st}
                         type="button"
                         onClick={() => runAdminAction("UPDATE_PAYOUT", { id: p.id, status: st }, `Payout ${st}`)}
-                        className="rounded-lg border border-slate-200 px-2.5 py-1 font-semibold hover:bg-slate-100"
+                        className="rounded-lg border border-[#242936] px-2.5 py-1 font-semibold hover:bg-[#1A1E29]"
                       >
                         {st}
                       </button>
@@ -674,7 +674,7 @@ export default function AdminPanelPage() {
                 runAdminAction("ISSUE_CERTIFICATE", certForm, "Certificate issued with QR code!");
                 setCertForm({ studentName: "", email: "", courseTitle: "", durationText: "2 Months", grade: "A+", isDemo: false });
               }}
-              className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft space-y-3"
+              className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft space-y-3"
             >
               <h2 className="font-heading text-lg font-bold">Issue New Verified Certificate</h2>
               <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
@@ -683,27 +683,27 @@ export default function AdminPanelPage() {
                   placeholder="Student Name"
                   value={certForm.studentName}
                   onChange={(e) => setCertForm({ ...certForm, studentName: e.target.value })}
-                  className="rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                  className="rounded-xl border border-[#242936] px-3 py-2 text-sm"
                 />
                 <input
                   placeholder="Student Email (optional)"
                   value={certForm.email}
                   onChange={(e) => setCertForm({ ...certForm, email: e.target.value })}
-                  className="rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                  className="rounded-xl border border-[#242936] px-3 py-2 text-sm"
                 />
                 <input
                   required
                   placeholder="Course / Internship Title"
                   value={certForm.courseTitle}
                   onChange={(e) => setCertForm({ ...certForm, courseTitle: e.target.value })}
-                  className="rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                  className="rounded-xl border border-[#242936] px-3 py-2 text-sm"
                 />
                 <input
                   required
                   placeholder="Duration e.g. 2 Months"
                   value={certForm.durationText}
                   onChange={(e) => setCertForm({ ...certForm, durationText: e.target.value })}
-                  className="rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                  className="rounded-xl border border-[#242936] px-3 py-2 text-sm"
                 />
               </div>
               <button type="submit" className="rounded-xl bg-brand-600 px-5 py-2 text-xs font-semibold text-white">
@@ -712,12 +712,12 @@ export default function AdminPanelPage() {
             </form>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft space-y-3">
+              <div className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft space-y-3">
                 <h3 className="font-heading text-base font-bold">Issued Certificates</h3>
                 {data.certificates.map((c) => (
-                  <div key={c.id} className="rounded-xl bg-slate-50 p-3 text-xs flex justify-between items-center gap-2">
+                  <div key={c.id} className="rounded-xl bg-[#0B0D11] p-3 text-xs flex justify-between items-center gap-2">
                     <div>
-                      <p className="font-mono font-bold text-brand-700">{c.certificateCode}</p>
+                      <p className="font-mono font-bold text-brand-400">{c.certificateCode}</p>
                       <p className="font-semibold">{c.studentName} — {c.courseTitle}</p>
                     </div>
                     <div className="flex items-center gap-2">
@@ -736,15 +736,15 @@ export default function AdminPanelPage() {
                 ))}
               </div>
 
-              <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft space-y-3">
+              <div className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft space-y-3">
                 <h3 className="font-heading text-base font-bold">Project Submissions</h3>
                 {data.submissions.map((s) => (
-                  <div key={s.id} className="rounded-xl bg-slate-50 p-3 text-xs space-y-2">
+                  <div key={s.id} className="rounded-xl bg-[#0B0D11] p-3 text-xs space-y-2">
                     <div className="flex justify-between font-bold">
                       <span>{s.title} ({s.user.name})</span>
-                      <span className="text-brand-700">{s.status}</span>
+                      <span className="text-brand-400">{s.status}</span>
                     </div>
-                    <p className="text-slate-500">{s.course.title}</p>
+                    <p className="text-slate-400">{s.course.title}</p>
                     <div className="flex gap-2">
                       <button
                         type="button"
@@ -784,28 +784,28 @@ export default function AdminPanelPage() {
         {/* LEADS & PLACEMENTS */}
         {tab === "leads" && (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft space-y-3">
+            <div className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft space-y-3">
               <h2 className="font-heading text-lg font-bold">Free Kit &amp; Contact Leads</h2>
               {data.leads.map((l) => (
-                <div key={l.id} className="rounded-xl bg-slate-50 p-3 text-xs">
+                <div key={l.id} className="rounded-xl bg-[#0B0D11] p-3 text-xs">
                   <div className="flex justify-between font-bold">
                     <span>{l.name} ({l.type})</span>
-                    <span className="text-slate-500">{formatDate(l.createdAt)}</span>
+                    <span className="text-slate-400">{formatDate(l.createdAt)}</span>
                   </div>
-                  <p className="text-slate-600">{l.email} • {l.phone || "No phone"} • {l.interest || ""}</p>
+                  <p className="text-slate-400">{l.email} • {l.phone || "No phone"} • {l.interest || ""}</p>
                 </div>
               ))}
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft space-y-3">
+            <div className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft space-y-3">
               <h2 className="font-heading text-lg font-bold">Placement, Hackathon &amp; Meetings</h2>
               {data.registrations.map((r) => (
-                <div key={r.id} className="rounded-xl bg-slate-50 p-3 text-xs space-y-1.5">
+                <div key={r.id} className="rounded-xl bg-[#0B0D11] p-3 text-xs space-y-1.5">
                   <div className="flex justify-between font-bold">
                     <span>{r.name} ({r.type})</span>
-                    <span className="text-brand-700">{r.status}</span>
+                    <span className="text-brand-400">{r.status}</span>
                   </div>
-                  <p className="text-slate-600">
+                  <p className="text-slate-400">
                     {r.email} • {r.phone} • {r.projectTitle || r.domain || ""} {r.preferredDate || ""}
                   </p>
                   <button
@@ -824,12 +824,12 @@ export default function AdminPanelPage() {
         {/* METRICS, BLOG & TESTIMONIALS */}
         {tab === "content" && (
           <div className="space-y-6">
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft space-y-4">
+            <div className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft space-y-4">
               <h2 className="font-heading text-lg font-bold">Site Resource Counters &amp; Config</h2>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 {data.metrics.map((m) => (
-                  <div key={m.id} className="rounded-xl border border-slate-200 p-3 space-y-2 text-xs">
-                    <p className="font-bold text-slate-800">{m.label}</p>
+                  <div key={m.id} className="rounded-xl border border-[#242936] p-3 space-y-2 text-xs">
+                    <p className="font-bold text-slate-200">{m.label}</p>
                     <div className="flex gap-2">
                       <input
                         type="number"
@@ -841,7 +841,7 @@ export default function AdminPanelPage() {
                             value: Number(e.target.value),
                           }, `Updated ${m.key}`)
                         }
-                        className="w-24 rounded-lg border border-slate-200 px-2 py-1"
+                        className="w-24 rounded-lg border border-[#242936] px-2 py-1"
                       />
                       <span className="text-slate-400 self-center">blur to save</span>
                     </div>
@@ -857,7 +857,7 @@ export default function AdminPanelPage() {
                   runAdminAction("CREATE_BLOG", blogForm, "Blog post published!");
                   setBlogForm({ title: "", category: "Career Advice", excerpt: "", content: "" });
                 }}
-                className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft space-y-3"
+                className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft space-y-3"
               >
                 <h3 className="font-heading text-base font-bold">Publish Blog Article</h3>
                 <input
@@ -865,14 +865,14 @@ export default function AdminPanelPage() {
                   placeholder="Article Title"
                   value={blogForm.title}
                   onChange={(e) => setBlogForm({ ...blogForm, title: e.target.value })}
-                  className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-[#242936] px-3 py-2 text-sm"
                 />
                 <input
                   required
                   placeholder="Excerpt"
                   value={blogForm.excerpt}
                   onChange={(e) => setBlogForm({ ...blogForm, excerpt: e.target.value })}
-                  className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-[#242936] px-3 py-2 text-sm"
                 />
                 <textarea
                   required
@@ -880,7 +880,7 @@ export default function AdminPanelPage() {
                   placeholder="Full Article Content"
                   value={blogForm.content}
                   onChange={(e) => setBlogForm({ ...blogForm, content: e.target.value })}
-                  className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-[#242936] px-3 py-2 text-sm"
                 />
                 <button type="submit" className="rounded-xl bg-brand-600 px-4 py-2 text-xs font-semibold text-white">
                   Publish Post
@@ -893,7 +893,7 @@ export default function AdminPanelPage() {
                   runAdminAction("CREATE_TESTIMONIAL", testimonialForm, "Testimonial added!");
                   setTestimonialForm({ name: "", role: "Student", collegeOrCompany: "", quote: "" });
                 }}
-                className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft space-y-3"
+                className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft space-y-3"
               >
                 <h3 className="font-heading text-base font-bold">Add Student Testimonial</h3>
                 <input
@@ -901,14 +901,14 @@ export default function AdminPanelPage() {
                   placeholder="Student Name"
                   value={testimonialForm.name}
                   onChange={(e) => setTestimonialForm({ ...testimonialForm, name: e.target.value })}
-                  className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-[#242936] px-3 py-2 text-sm"
                 />
                 <input
                   required
                   placeholder="College / Company"
                   value={testimonialForm.collegeOrCompany}
                   onChange={(e) => setTestimonialForm({ ...testimonialForm, collegeOrCompany: e.target.value })}
-                  className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-[#242936] px-3 py-2 text-sm"
                 />
                 <textarea
                   required
@@ -916,9 +916,9 @@ export default function AdminPanelPage() {
                   placeholder="Quote"
                   value={testimonialForm.quote}
                   onChange={(e) => setTestimonialForm({ ...testimonialForm, quote: e.target.value })}
-                  className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-[#242936] px-3 py-2 text-sm"
                 />
-                <button type="submit" className="rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white">
+                <button type="submit" className="rounded-xl bg-[#1E2432] border border-[#2F374A] px-4 py-2 text-xs font-semibold text-white">
                   Save Testimonial
                 </button>
               </form>
@@ -931,12 +931,12 @@ export default function AdminPanelPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div className="space-y-4">
               {data.templates.map((tpl) => (
-                <div key={tpl.id} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft space-y-2 text-xs">
+                <div key={tpl.id} className="rounded-2xl border border-[#242936] bg-[#12151C] p-5 shadow-soft space-y-2 text-xs">
                   <div className="flex justify-between font-bold">
                     <span>{tpl.name}</span>
-                    <span className="rounded bg-brand-50 px-2 py-0.5 text-brand-700">{tpl.channel}</span>
+                    <span className="rounded bg-brand-500/15 px-2 py-0.5 text-brand-400">{tpl.channel}</span>
                   </div>
-                  {tpl.subject && <p className="text-slate-700">Subject: {tpl.subject}</p>}
+                  {tpl.subject && <p className="text-slate-300">Subject: {tpl.subject}</p>}
                   <textarea
                     rows={3}
                     defaultValue={tpl.body}
@@ -948,24 +948,24 @@ export default function AdminPanelPage() {
                         isActive: tpl.isActive,
                       }, "Template saved!")
                     }
-                    className="w-full rounded-xl border border-slate-200 p-2.5 text-xs"
+                    className="w-full rounded-xl border border-[#242936] p-2.5 text-xs"
                   />
                 </div>
               ))}
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft space-y-3">
+            <div className="rounded-2xl border border-[#242936] bg-[#12151C] p-5 shadow-soft space-y-3">
               <h2 className="font-heading text-base font-bold flex items-center gap-2">
                 <RefreshCw className="h-4 w-4 text-brand-600" /> Recent Email &amp; WhatsApp Logs
               </h2>
               <div className="space-y-2 text-xs max-h-96 overflow-y-auto">
                 {data.notificationLogs.map((log) => (
-                  <div key={log.id} className="rounded-xl bg-slate-50 p-3 border border-slate-100">
+                  <div key={log.id} className="rounded-xl bg-[#0B0D11] p-3 border border-[#1E2330]">
                     <div className="flex justify-between font-bold">
                       <span>{log.channel} → {log.recipient}</span>
-                      <span className="text-brand-700">{log.status}</span>
+                      <span className="text-brand-400">{log.status}</span>
                     </div>
-                    <p className="text-slate-500">{log.templateKey} • {formatDate(log.createdAt)}</p>
+                    <p className="text-slate-400">{log.templateKey} • {formatDate(log.createdAt)}</p>
                   </div>
                 ))}
               </div>

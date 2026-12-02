@@ -50,7 +50,7 @@ export function Header() {
     session?.user?.role === "ADMIN" || session?.user?.role === "SUPER_ADMIN";
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
+    <header className="sticky top-0 z-40 w-full border-b border-[#242936] bg-[#0E1015]/95 backdrop-blur-md">
       {/* Top utility announcement bar */}
       <div className="bg-brand-700 text-white text-xs py-1.5 px-4">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
@@ -82,7 +82,7 @@ export function Header() {
               <GraduationCap className="h-5 w-5" />
             </div>
             <div className="leading-tight">
-              <span className="font-heading text-base font-bold text-slate-900 tracking-tight block">
+              <span className="font-heading text-base font-bold text-slate-50 tracking-tight block">
                 {BRAND_CONFIG.name}
               </span>
               <span className="text-[10px] font-medium text-brand-600 uppercase tracking-wider block">
@@ -101,8 +101,8 @@ export function Header() {
                   href={item.href}
                   className={`px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${
                     active
-                      ? "bg-brand-50 text-brand-700 font-semibold"
-                      : "text-slate-700 hover:bg-slate-100 hover:text-brand-700"
+                      ? "bg-brand-500/15 text-brand-400 font-semibold"
+                      : "text-slate-300 hover:bg-[#1A1E29] hover:text-brand-400"
                   }`}
                 >
                   {item.label}
@@ -120,19 +120,19 @@ export function Header() {
                 type="button"
                 aria-expanded={moreOpen}
                 onClick={() => setMoreOpen((v) => !v)}
-                className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-100 hover:text-brand-700 transition-colors"
+                className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:bg-[#1A1E29] hover:text-brand-400 transition-colors"
               >
                 More
                 <ChevronDown className="h-3.5 w-3.5" />
               </button>
               {moreOpen && (
-                <div className="absolute right-0 mt-1 w-52 rounded-xl border border-slate-200 bg-white p-1.5 shadow-card">
+                <div className="absolute right-0 mt-1 w-52 rounded-xl border border-[#242936] bg-[#12151C] p-1.5 shadow-card">
                   {MORE_LINKS.map((m) => (
                     <Link
                       key={m.href}
                       href={m.href}
                       onClick={() => setMoreOpen(false)}
-                      className="block rounded-lg px-3 py-2 text-xs font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700"
+                      className="block rounded-lg px-3 py-2 text-xs font-medium text-slate-300 hover:bg-brand-500/15 hover:text-brand-400"
                     >
                       {m.label}
                     </Link>
@@ -147,7 +147,7 @@ export function Header() {
             {!session && (
               <Link
                 href="/register"
-                className="hidden md:inline-flex items-center gap-1.5 rounded-xl border border-brand-200 bg-brand-50 px-3 py-2 text-xs font-semibold text-brand-700 hover:bg-brand-100 transition-colors"
+                className="hidden md:inline-flex items-center gap-1.5 rounded-xl border border-brand-500/30 bg-brand-500/15 px-3 py-2 text-xs font-semibold text-brand-400 hover:bg-brand-500/25 transition-colors"
               >
                 <UserPlus className="h-3.5 w-3.5" />
                 Student Registration
@@ -157,7 +157,7 @@ export function Header() {
             <Link
               href="/checkout"
               aria-label={`Shopping cart with ${count} items`}
-              className="relative inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white p-2 text-slate-700 hover:border-brand-300 hover:text-brand-600 transition-colors"
+              className="relative inline-flex items-center justify-center rounded-xl border border-[#242936] bg-[#12151C] p-2 text-slate-300 hover:border-brand-300 hover:text-brand-600 transition-colors"
             >
               <ShoppingCart className="h-4 w-4" />
               {count > 0 && (
@@ -179,7 +179,7 @@ export function Header() {
                 {isAdmin && (
                   <Link
                     href="/admin"
-                    className="inline-flex items-center rounded-xl bg-slate-900 px-3 py-2 text-xs font-semibold text-white hover:bg-slate-800 transition-colors"
+                    className="inline-flex items-center rounded-xl bg-[#1E2432] border border-[#2F374A] px-3 py-2 text-xs font-semibold text-white hover:bg-slate-800 transition-colors"
                   >
                     Admin
                   </Link>
@@ -200,7 +200,7 @@ export function Header() {
               aria-label="Toggle navigation menu"
               aria-expanded={mobileOpen}
               onClick={() => setMobileOpen((v) => !v)}
-              className="xl:hidden inline-flex items-center justify-center rounded-xl border border-slate-200 p-2 text-slate-700 hover:bg-slate-100"
+              className="xl:hidden inline-flex items-center justify-center rounded-xl border border-[#242936] p-2 text-slate-300 hover:bg-[#1A1E29]"
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -210,7 +210,7 @@ export function Header() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="xl:hidden border-t border-slate-200 bg-white px-4 py-4 shadow-lg">
+        <div className="xl:hidden border-t border-[#242936] bg-[#12151C] px-4 py-4 shadow-lg">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
             {[...PRIMARY_LINKS, ...MORE_LINKS].map((item) => (
               <Link
@@ -219,8 +219,8 @@ export function Header() {
                 onClick={() => setMobileOpen(false)}
                 className={`rounded-lg px-3 py-2 text-sm font-medium ${
                   pathname === item.href
-                    ? "bg-brand-50 text-brand-700 font-semibold"
-                    : "text-slate-700 hover:bg-slate-100"
+                    ? "bg-brand-500/15 text-brand-400 font-semibold"
+                    : "text-slate-300 hover:bg-[#1A1E29]"
                 }`}
               >
                 {item.label}

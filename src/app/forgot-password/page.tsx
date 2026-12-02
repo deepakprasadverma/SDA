@@ -22,14 +22,14 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="min-h-[65vh] bg-slate-50 py-14 px-4 flex items-center justify-center">
-      <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-8 shadow-card space-y-5">
-        <h1 className="font-heading text-2xl font-bold text-slate-900">Forgot Password</h1>
-        <p className="text-xs text-slate-600">
+    <div className="min-h-[65vh] bg-[#0B0D11] py-14 px-4 flex items-center justify-center">
+      <div className="w-full max-w-md rounded-3xl border border-[#242936] bg-[#12151C] p-8 shadow-card space-y-5">
+        <h1 className="font-heading text-2xl font-bold text-slate-50">Forgot Password</h1>
+        <p className="text-xs text-slate-400">
           Enter your registered email address to receive a password reset link.
         </p>
         {message && (
-          <div className="rounded-xl bg-brand-50 border border-brand-200 px-4 py-3 text-xs text-brand-800">
+          <div className="rounded-xl bg-brand-500/15 border border-brand-500/30 px-4 py-3 text-xs text-brand-300">
             {message}
           </div>
         )}
@@ -40,7 +40,7 @@ export default function ForgotPasswordPage() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@college.edu"
-            className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
+            className="w-full rounded-xl border border-[#242936] px-3.5 py-2.5 text-sm"
           />
           <button
             type="submit"

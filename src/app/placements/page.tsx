@@ -47,16 +47,16 @@ export default function PlacementsPage() {
   };
 
   return (
-    <div className="py-14 bg-slate-50">
+    <div className="py-14 bg-[#0B0D11]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="max-w-3xl">
           <span className="text-xs font-semibold uppercase tracking-wider text-brand-600">
             Placements, Hackathons &amp; Careers
           </span>
-          <h1 className="font-heading text-3xl sm:text-4xl font-bold text-slate-900 mt-1">
+          <h1 className="font-heading text-3xl sm:text-4xl font-bold text-slate-50 mt-1">
             Launch Into Hiring Drives, Hackathons &amp; Project Reviews
           </h1>
-          <p className="text-sm sm:text-base text-slate-600 mt-2">
+          <p className="text-sm sm:text-base text-slate-400 mt-2">
             Register for upcoming placement drives, sign up your team for national hackathons,
             book a 1-on-1 project submission evaluation, or apply for open roles.
           </p>
@@ -95,33 +95,33 @@ export default function PlacementsPage() {
                 }}
                 className={`w-full text-left rounded-2xl border p-5 transition-all ${
                   mode === item.id
-                    ? "border-brand-600 bg-brand-50 shadow-soft"
-                    : "border-slate-200 bg-white hover:border-brand-200"
+                    ? "border-brand-600 bg-brand-500/15 shadow-soft"
+                    : "border-[#242936] bg-[#12151C] hover:border-brand-500/30"
                 }`}
               >
                 <div className="flex items-center gap-3">
                   <item.icon className="h-5 w-5 text-brand-600" />
-                  <h2 className="font-heading text-base font-bold text-slate-900">{item.title}</h2>
+                  <h2 className="font-heading text-base font-bold text-slate-50">{item.title}</h2>
                 </div>
-                <p className="text-xs text-slate-600 mt-1.5">{item.desc}</p>
+                <p className="text-xs text-slate-400 mt-1.5">{item.desc}</p>
               </button>
             ))}
           </div>
 
-          <div className="lg:col-span-8 rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-card">
-            <h2 className="font-heading text-xl font-bold text-slate-900 mb-4">
+          <div className="lg:col-span-8 rounded-3xl border border-[#242936] bg-[#12151C] p-6 sm:p-8 shadow-card">
+            <h2 className="font-heading text-xl font-bold text-slate-50 mb-4">
               {mode === "PLACEMENT_DRIVE" && "Placement Drive Application Form"}
               {mode === "HACKATHON" && "Hackathon Team Registration"}
               {mode === "PROJECT_MEETING" && "Schedule Project Submission Meeting"}
             </h2>
 
             {error && (
-              <div className="mb-4 rounded-xl bg-red-50 px-4 py-2.5 text-xs text-red-700">
+              <div className="mb-4 rounded-xl bg-red-500/15 px-4 py-2.5 text-xs text-red-300">
                 {error}
               </div>
             )}
             {success && (
-              <div className="mb-4 rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-xs text-emerald-800 flex items-center gap-2">
+              <div className="mb-4 rounded-xl bg-emerald-500/15 border border-emerald-500/30 px-4 py-3 text-xs text-emerald-300 flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 shrink-0" />
                 {success}
               </div>
@@ -134,7 +134,7 @@ export default function PlacementsPage() {
                   placeholder="Full Name"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
+                  className="rounded-xl border border-[#242936] px-3.5 py-2.5 text-sm"
                 />
                 <input
                   required
@@ -142,33 +142,33 @@ export default function PlacementsPage() {
                   placeholder="Email Address"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  className="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
+                  className="rounded-xl border border-[#242936] px-3.5 py-2.5 text-sm"
                 />
                 <input
                   required
                   placeholder="Phone / WhatsApp"
                   value={form.phone}
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                  className="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
+                  className="rounded-xl border border-[#242936] px-3.5 py-2.5 text-sm"
                 />
                 <input
                   required
                   placeholder="College / University"
                   value={form.college}
                   onChange={(e) => setForm({ ...form, college: e.target.value })}
-                  className="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
+                  className="rounded-xl border border-[#242936] px-3.5 py-2.5 text-sm"
                 />
                 <input
                   placeholder="Branch (e.g. CSE, ECE)"
                   value={form.branch}
                   onChange={(e) => setForm({ ...form, branch: e.target.value })}
-                  className="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
+                  className="rounded-xl border border-[#242936] px-3.5 py-2.5 text-sm"
                 />
                 <input
                   placeholder="Target Domain (e.g. Full Stack, AI)"
                   value={form.domain}
                   onChange={(e) => setForm({ ...form, domain: e.target.value })}
-                  className="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
+                  className="rounded-xl border border-[#242936] px-3.5 py-2.5 text-sm"
                 />
               </div>
 
@@ -178,7 +178,7 @@ export default function PlacementsPage() {
                   placeholder="Team Name (or Solo)"
                   value={form.teamName}
                   onChange={(e) => setForm({ ...form, teamName: e.target.value })}
-                  className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
+                  className="w-full rounded-xl border border-[#242936] px-3.5 py-2.5 text-sm"
                 />
               )}
 
@@ -189,19 +189,19 @@ export default function PlacementsPage() {
                     placeholder="Project Title"
                     value={form.projectTitle}
                     onChange={(e) => setForm({ ...form, projectTitle: e.target.value })}
-                    className="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
+                    className="rounded-xl border border-[#242936] px-3.5 py-2.5 text-sm"
                   />
                   <input
                     required
                     type="date"
                     value={form.preferredDate}
                     onChange={(e) => setForm({ ...form, preferredDate: e.target.value })}
-                    className="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
+                    className="rounded-xl border border-[#242936] px-3.5 py-2.5 text-sm"
                   />
                   <select
                     value={form.preferredSlot}
                     onChange={(e) => setForm({ ...form, preferredSlot: e.target.value })}
-                    className="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm bg-white"
+                    className="rounded-xl border border-[#242936] px-3.5 py-2.5 text-sm bg-[#12151C]"
                   >
                     <option>11:00 AM - 12:00 PM IST</option>
                     <option>03:00 PM - 04:00 PM IST</option>
@@ -214,7 +214,7 @@ export default function PlacementsPage() {
                 placeholder="Resume / GitHub Portfolio URL (Optional)"
                 value={form.resumeUrl}
                 onChange={(e) => setForm({ ...form, resumeUrl: e.target.value })}
-                className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
+                className="w-full rounded-xl border border-[#242936] px-3.5 py-2.5 text-sm"
               />
 
               <button
@@ -229,14 +229,14 @@ export default function PlacementsPage() {
         </div>
 
         {/* Careers & Openings */}
-        <section id="careers" className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-soft space-y-6">
+        <section id="careers" className="rounded-3xl border border-[#242936] bg-[#12151C] p-6 sm:p-8 shadow-soft space-y-6">
           <div className="flex items-center gap-3">
             <Users className="h-6 w-6 text-brand-600" />
             <div>
-              <h2 className="font-heading text-2xl font-bold text-slate-900">
+              <h2 className="font-heading text-2xl font-bold text-slate-50">
                 Careers &amp; Open Roles
               </h2>
-              <p className="text-xs text-slate-600">
+              <p className="text-xs text-slate-400">
                 Join our academic mentorship, engineering, and student placement teams.
               </p>
             </div>
@@ -254,10 +254,10 @@ export default function PlacementsPage() {
                 desc: "Coordinate hiring drives, mock interview panels, and college T&P partnerships.",
               },
             ].map((job) => (
-              <div key={job.title} className="rounded-2xl border border-slate-200 bg-slate-50 p-5 space-y-2">
-                <h3 className="font-heading text-base font-bold text-slate-900">{job.title}</h3>
-                <p className="text-xs font-semibold text-brand-700">{job.meta}</p>
-                <p className="text-xs text-slate-600">{job.desc}</p>
+              <div key={job.title} className="rounded-2xl border border-[#242936] bg-[#0B0D11] p-5 space-y-2">
+                <h3 className="font-heading text-base font-bold text-slate-50">{job.title}</h3>
+                <p className="text-xs font-semibold text-brand-400">{job.meta}</p>
+                <p className="text-xs text-slate-400">{job.desc}</p>
                 <a
                   href="/contact"
                   className="inline-block pt-1 text-xs font-semibold text-brand-600 hover:underline"

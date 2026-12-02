@@ -36,29 +36,29 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-[75vh] bg-slate-50 py-14 px-4 flex items-center justify-center">
-      <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-8 shadow-card space-y-6">
+    <div className="min-h-[75vh] bg-[#0B0D11] py-14 px-4 flex items-center justify-center">
+      <div className="w-full max-w-md rounded-3xl border border-[#242936] bg-[#12151C] p-8 shadow-card space-y-6">
         <div className="text-center space-y-2">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-600 text-white">
             <Lock className="h-6 w-6" />
           </div>
-          <h1 className="font-heading text-2xl font-bold text-slate-900">
+          <h1 className="font-heading text-2xl font-bold text-slate-50">
             Sign in to {BRAND_CONFIG.name}
           </h1>
-          <p className="text-xs text-slate-600">
+          <p className="text-xs text-slate-400">
             Student LMS, Referral Wallet &amp; Admin Portal
           </p>
         </div>
 
         {error && (
-          <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-700">
+          <div className="rounded-xl border border-red-500/30 bg-red-500/15 px-4 py-3 text-xs font-medium text-red-300">
             {error}
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label htmlFor="identifier" className="block text-xs font-semibold text-slate-700 mb-1.5">
+            <label htmlFor="identifier" className="block text-xs font-semibold text-slate-300 mb-1.5">
               Email or Username
             </label>
             <input
@@ -67,13 +67,13 @@ export default function LoginPage() {
               required
               value={identifier}
               onChange={(e) => setIdentifier(e.target.value)}
-              placeholder="student@yourbrand.example"
-              className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
+              placeholder="student@sparkdigitalarchitecture.com"
+              className="w-full rounded-xl border border-[#242936] px-3.5 py-2.5 text-sm"
             />
           </div>
 
           <div>
-            <label htmlFor="password" className="block text-xs font-semibold text-slate-700 mb-1.5">
+            <label htmlFor="password" className="block text-xs font-semibold text-slate-300 mb-1.5">
               Password
             </label>
             <input
@@ -83,12 +83,12 @@ export default function LoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
+              className="w-full rounded-xl border border-[#242936] px-3.5 py-2.5 text-sm"
             />
           </div>
 
           <div className="flex items-center justify-between text-xs">
-            <label className="inline-flex items-center gap-2 text-slate-600 cursor-pointer">
+            <label className="inline-flex items-center gap-2 text-slate-400 cursor-pointer">
               <input
                 type="checkbox"
                 checked={rememberMe}
@@ -112,7 +112,7 @@ export default function LoginPage() {
           </button>
         </form>
 
-        <p className="text-center text-xs text-slate-600">
+        <p className="text-center text-xs text-slate-400">
           Don&apos;t have a student account?{" "}
           <Link href="/register" className="font-semibold text-brand-600 hover:underline">
             Register here

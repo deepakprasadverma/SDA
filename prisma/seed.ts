@@ -266,19 +266,19 @@ function slugify(input: string): string {
 }
 
 async function main() {
-  console.log("Seeding database for [YOUR BRAND]...");
+  console.log("Seeding database for Spark Digital Architecture...");
 
   // 1. Users (Admin + Demo Student + Mentor)
   const adminPasswordHash = await bcrypt.hash("Admin@12345", 10);
   const studentPasswordHash = await bcrypt.hash("Student@123", 10);
 
   const adminUser = await prisma.user.upsert({
-    where: { email: "admin@yourbrand.example" },
+    where: { email: "admin@sparkdigitalarchitecture.com" },
     update: {},
     create: {
       name: "Platform Administrator",
       username: "admin",
-      email: "admin@yourbrand.example",
+      email: "admin@sparkdigitalarchitecture.com",
       passwordHash: adminPasswordHash,
       role: UserRole.SUPER_ADMIN,
       phone: "+919876543210",
@@ -288,16 +288,16 @@ async function main() {
   });
 
   const demoStudent = await prisma.user.upsert({
-    where: { email: "student@yourbrand.example" },
+    where: { email: "student@sparkdigitalarchitecture.com" },
     update: {},
     create: {
       name: "Ananya Verma",
       username: "ananya_verma",
-      email: "student@yourbrand.example",
+      email: "student@sparkdigitalarchitecture.com",
       passwordHash: studentPasswordHash,
       role: UserRole.STUDENT,
       phone: "+919811223344",
-      college: "National Institute of Technology",
+      college: "Vinoba Bhave University, Hazaribag",
       year: "3rd Year",
       branch: "Computer Science & Engineering",
       referralCode: "ANANYA250",
@@ -308,12 +308,12 @@ async function main() {
   });
 
   const referredStudent = await prisma.user.upsert({
-    where: { email: "rahul.demo@yourbrand.example" },
+    where: { email: "rahul.demo@sparkdigitalarchitecture.com" },
     update: {},
     create: {
       name: "Rahul Nair",
       username: "rahul_nair",
-      email: "rahul.demo@yourbrand.example",
+      email: "rahul.demo@sparkdigitalarchitecture.com",
       passwordHash: studentPasswordHash,
       role: UserRole.STUDENT,
       phone: "+919822334455",
@@ -902,7 +902,7 @@ async function main() {
       key: "ORDER_CONFIRMATION_EMAIL",
       channel: NotificationChannel.EMAIL,
       name: "Order Confirmation & Course Access",
-      subject: "Enrollment Confirmed — Order {{orderNumber}} | [YOUR BRAND]",
+      subject: "Enrollment Confirmed — Order {{orderNumber}} | Spark Digital Architecture",
       body: "Hi {{name}}, your order {{orderNumber}} (₹{{amount}}) is confirmed. Your courses are now unlocked in your Student Dashboard. Invoice: {{invoiceNumber}}.",
       variables: ["name", "orderNumber", "amount", "invoiceNumber"],
     },
@@ -910,7 +910,7 @@ async function main() {
       key: "FREE_KIT_DELIVERY_EMAIL",
       channel: NotificationChannel.EMAIL,
       name: "Free Internship Kit Delivery (Email)",
-      subject: "Your Free Internship Starter Kit is Ready | [YOUR BRAND]",
+      subject: "Your Free Internship Starter Kit is Ready | Spark Digital Architecture",
       body: "Hi {{name}}, thank you for requesting the Free Internship Kit ({{interest}}). Access your starter roadmap, resume templates, and project checklist from the portal.",
       variables: ["name", "interest"],
     },
@@ -919,7 +919,7 @@ async function main() {
       channel: NotificationChannel.WHATSAPP,
       name: "Free Internship Kit Delivery (WhatsApp)",
       subject: null,
-      body: "Hi {{name}}, your Free Internship Kit for {{interest}} from [YOUR BRAND] is ready! Check your email or visit our Free Internship Kit page to download.",
+      body: "Hi {{name}}, your Free Internship Kit for {{interest}} from Spark Digital Architecture is ready! Check your email or visit our Free Internship Kit page to download.",
       variables: ["name", "interest"],
     },
     {

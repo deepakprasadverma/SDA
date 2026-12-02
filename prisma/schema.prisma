@@ -402,7 +402,7 @@ model Certificate {
   grade           String   @default("A+")
   isDemo          Boolean  @default(false)
   isValid         Boolean  @default(true)
-  issuedBy        String   @default("[YOUR BRAND]")
+  issuedBy        String   @default("Spark Digital Architecture")
   createdAt       DateTime @default(now())
 }
 

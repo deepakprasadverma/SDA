@@ -10,16 +10,16 @@ export const metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="py-14 bg-slate-50">
+    <div className="py-14 bg-[#0B0D11]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="max-w-3xl space-y-3">
           <span className="text-xs font-semibold uppercase tracking-wider text-brand-600">
             About {BRAND_CONFIG.name}
           </span>
-          <h1 className="font-heading text-3xl sm:text-4xl font-bold text-slate-900">
+          <h1 className="font-heading text-3xl sm:text-4xl font-bold text-slate-50">
             Empowering Students with Practical, Verifiable Engineering Experience
           </h1>
-          <p className="text-base text-slate-600 leading-relaxed">
+          <p className="text-base text-slate-400 leading-relaxed">
             {BRAND_CONFIG.name} partners with industry practitioners to offer structured 1, 2, and
             3-month online internships, capstone code reviews, and placement preparation across 16+
             core and software domains.
@@ -33,42 +33,42 @@ export default function AboutPage() {
             { icon: Globe2, title: "Global Impact", desc: "Remote cohorts across universities and engineering branches." },
             { icon: BadgeCheck, title: "Verified Outcomes", desc: "Every certificate is backed by a public QR registry." },
           ].map((c) => (
-            <div key={c.title} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft">
+            <div key={c.title} className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft">
               <c.icon className="h-6 w-6 text-brand-600 mb-3" />
-              <h2 className="font-heading text-base font-bold text-slate-900">{c.title}</h2>
-              <p className="text-xs text-slate-600 mt-1.5">{c.desc}</p>
+              <h2 className="font-heading text-base font-bold text-slate-50">{c.title}</h2>
+              <p className="text-xs text-slate-400 mt-1.5">{c.desc}</p>
             </div>
           ))}
         </div>
 
         <section
           id="accreditation"
-          className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-card space-y-4"
+          className="rounded-3xl border border-[#242936] bg-[#12151C] p-6 sm:p-8 shadow-card space-y-4"
         >
           <div className="flex items-center gap-2.5">
             <ShieldCheck className="h-6 w-6 text-brand-600" />
-            <h2 className="font-heading text-2xl font-bold text-slate-900">
+            <h2 className="font-heading text-2xl font-bold text-slate-50">
               Registration &amp; Accreditation Details
             </h2>
           </div>
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-slate-400">
             {BRAND_CONFIG.accreditation.approvalsSummary}
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-            <div className="rounded-xl bg-slate-50 p-4 border border-slate-100">
-              <strong className="block text-xs text-slate-500">Company Registration</strong>
+            <div className="rounded-xl bg-[#0B0D11] p-4 border border-[#1E2330]">
+              <strong className="block text-xs text-slate-400">Company Registration</strong>
               {BRAND_CONFIG.accreditation.companyRegistrationId}
             </div>
-            <div className="rounded-xl bg-slate-50 p-4 border border-slate-100">
-              <strong className="block text-xs text-slate-500">Approval ID</strong>
+            <div className="rounded-xl bg-[#0B0D11] p-4 border border-[#1E2330]">
+              <strong className="block text-xs text-slate-400">Approval ID</strong>
               {BRAND_CONFIG.accreditation.approvalId}
             </div>
-            <div className="rounded-xl bg-slate-50 p-4 border border-slate-100">
-              <strong className="block text-xs text-slate-500">ISO Certificate</strong>
+            <div className="rounded-xl bg-[#0B0D11] p-4 border border-[#1E2330]">
+              <strong className="block text-xs text-slate-400">ISO Certificate</strong>
               {BRAND_CONFIG.accreditation.isoNumber}
             </div>
-            <div className="rounded-xl bg-slate-50 p-4 border border-slate-100">
-              <strong className="block text-xs text-slate-500">Education Partner</strong>
+            <div className="rounded-xl bg-[#0B0D11] p-4 border border-[#1E2330]">
+              <strong className="block text-xs text-slate-400">Education Partner</strong>
               {BRAND_CONFIG.accreditation.educationPartner}
             </div>
           </div>

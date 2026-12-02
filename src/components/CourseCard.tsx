@@ -41,32 +41,32 @@ export function CourseCard({ course }: { course: CourseCardData }) {
   };
 
   return (
-    <article className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-soft hover:shadow-card hover:border-brand-200 transition-all">
+    <article className="group flex flex-col justify-between rounded-2xl border border-[#242936] bg-[#12151C] p-5 shadow-soft hover:shadow-card hover:border-brand-500/30 transition-all">
       <div>
         <div className="flex items-center justify-between gap-2 mb-3">
-          <span className="inline-flex items-center rounded-full bg-brand-50 px-2.5 py-1 text-[11px] font-semibold text-brand-700">
+          <span className="inline-flex items-center rounded-full bg-brand-500/15 px-2.5 py-1 text-[11px] font-semibold text-brand-400">
             {course.category.name}
           </span>
-          <span className="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-700 uppercase">
+          <span className="inline-flex items-center rounded-full bg-[#1A1E29] px-2.5 py-1 text-[11px] font-semibold text-slate-300 uppercase">
             {course.level}
           </span>
         </div>
 
         <Link href={`/courses/${course.slug}`} className="block">
-          <h3 className="font-heading text-base font-bold text-slate-900 group-hover:text-brand-600 transition-colors line-clamp-2 min-h-[48px]">
+          <h3 className="font-heading text-base font-bold text-slate-50 group-hover:text-brand-600 transition-colors line-clamp-2 min-h-[48px]">
             {course.title}
           </h3>
         </Link>
 
-        <p className="mt-2 text-xs text-slate-600 line-clamp-2 min-h-[32px]">
+        <p className="mt-2 text-xs text-slate-400 line-clamp-2 min-h-[32px]">
           {course.shortDescription}
         </p>
 
-        <div className="mt-3 flex flex-wrap items-center gap-3 text-xs text-slate-600">
+        <div className="mt-3 flex flex-wrap items-center gap-3 text-xs text-slate-400">
           <span className="inline-flex items-center gap-1 font-semibold text-amber-600">
             <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
             {course.rating.toFixed(1)}
-            <span className="font-normal text-slate-500">({course.reviewCount})</span>
+            <span className="font-normal text-slate-400">({course.reviewCount})</span>
           </span>
           <span className="inline-flex items-center gap-1">
             <Users className="h-3.5 w-3.5 text-brand-500" />
@@ -78,23 +78,23 @@ export function CourseCard({ course }: { course: CourseCardData }) {
           </span>
         </div>
 
-        <p className="mt-2.5 text-xs text-slate-500">
+        <p className="mt-2.5 text-xs text-slate-400">
           Mentor:{" "}
           <Link
             href={`/instructors/${course.instructor.slug}`}
-            className="font-medium text-slate-800 hover:text-brand-600 underline decoration-slate-300"
+            className="font-medium text-slate-200 hover:text-brand-600 underline decoration-slate-300"
           >
             {course.instructor.name}
           </Link>
         </p>
       </div>
 
-      <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+      <div className="mt-5 pt-4 border-t border-[#1E2330] flex items-center justify-between gap-3">
         <div>
           <span className="text-xs text-slate-400 line-through block">
             {formatINR(course.strikePrice)}
           </span>
-          <span className="font-heading text-lg font-bold text-slate-900">
+          <span className="font-heading text-lg font-bold text-slate-50">
             {formatINR(course.discountPrice)}
           </span>
         </div>
@@ -102,7 +102,7 @@ export function CourseCard({ course }: { course: CourseCardData }) {
         <div className="flex items-center gap-2">
           <Link
             href={`/courses/${course.slug}`}
-            className="rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+            className="rounded-xl border border-[#242936] px-3 py-2 text-xs font-semibold text-slate-300 hover:bg-[#0B0D11]"
           >
             Syllabus
           </Link>

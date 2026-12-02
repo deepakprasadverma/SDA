@@ -1,6 +1,8 @@
-# [YOUR BRAND] — Online Internship & Training Platform
+# Spark Digital Architecture — Online Internship & Training Platform
 
 A production-ready full-stack web application built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **PostgreSQL (Prisma)**, **NextAuth**, **Razorpay / Stripe**, and **pdf-lib + QRCode**.
+
+Headquarters: **Hazaribag, Jharkhand (Near Vinoba Bhave University, Hazaribag)**.
 
 ## Tech Stack
 
@@ -96,8 +98,8 @@ internship-training-platform/
 
 ## Demo Accounts (Created by `npm run db:seed`)
 
-- **Admin Panel (`/admin`):** `admin@yourbrand.example` / `Admin@12345`
-- **Student Portal (`/dashboard`):** `student@yourbrand.example` / `Student@123`
+- **Admin Panel (`/admin`):** `admin@sparkdigitalarchitecture.com` / `Admin@12345`
+- **Student Portal (`/dashboard`):** `student@sparkdigitalarchitecture.com` / `Student@123`
 - **Sample Coupons:** `WELCOME20` (20% off), `CAMPUS200` (₹200 off)
 - **Sample Certificate ID (`/verify-certificate`):** `CERT-2026-DEMO01`
 
