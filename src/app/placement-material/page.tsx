@@ -60,14 +60,24 @@ export default async function PlacementMaterialPage() {
             </div>
             <div>
               <div className="flex items-baseline gap-3">
-                <span className="font-heading text-3xl font-extrabold text-slate-50">
-                  {formatINR(bundle?.discountPrice ?? 499)}
-                </span>
+                {bundle?.discountPrice === 0 ? (
+                  <span className="font-heading text-3xl font-extrabold text-emerald-400">
+                    FREE <span className="text-sm font-normal text-slate-400">(₹0)</span>
+                  </span>
+                ) : (
+                  <span className="font-heading text-3xl font-extrabold text-slate-50">
+                    {formatINR(bundle?.discountPrice ?? 0)}
+                  </span>
+                )}
                 <span className="text-sm text-slate-400 line-through">
                   {formatINR(bundle?.strikePrice ?? 1999)}
                 </span>
               </div>
-              <p className="text-xs text-slate-400 mt-1">One-time access • GST invoice included</p>
+              <p className="text-xs text-slate-400 mt-1">
+                {bundle?.discountPrice === 0
+                  ? "100% Free Instant Access in Student Portal"
+                  : "One-time access • GST invoice included"}
+              </p>
             </div>
             {bundle ? (
               <EnrollButton

@@ -610,6 +610,11 @@ async function main() {
   });
   createdCourses.push(promptCourse);
 
+  // Make all courses free (₹0) for now while preserving strikePrice MRP
+  await prisma.course.updateMany({
+    data: { discountPrice: 0 },
+  });
+
   // 5. Coupons
   await prisma.coupon.upsert({
     where: { code: "WELCOME20" },

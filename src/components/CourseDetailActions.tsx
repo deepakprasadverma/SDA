@@ -2,7 +2,8 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Check, ShoppingCart, Star } from "lucide-react";
+import { useSession } from "next-auth/react";
+import { Check, ShoppingCart, Sparkles, Star } from "lucide-react";
 import { useCart } from "@/components/providers";
 
 export function EnrollButton({
@@ -19,22 +20,74 @@ export function EnrollButton({
     instructorName: string;
   };
 }) {
+  const { data: session } = useSession();
   const { addItem, isInCart } = useCart();
   const router = useRouter();
+  const [enrolling, setEnrolling] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const inCart = isInCart(course.id);
+  const isFree = course.discountPrice === 0;
+
+  const handlePrimaryClick = async () => {
+    setError(null);
+    if (isFree) {
+      if (session?.user) {
+        setEnrolling(true);
+        const res = await fetch("/api/enroll/free", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ courseId: course.id }),
+        });
+        const json = await res.json();
+        setEnrolling(false);
+        if (!res.ok) {
+          setError(json.error || "Could not enroll");
+          return;
+        }
+        router.push("/dashboard");
+        router.refresh();
+        return;
+      }
+      addItem(course);
+      router.push("/login");
+      return;
+    }
+
+    addItem(course);
+    router.push("/checkout");
+  };
 
   return (
     <div className="space-y-2.5">
+      {error && (
+        <p className="rounded-xl bg-red-500/15 px-3 py-2 text-xs text-red-300">{error}</p>
+      )}
       <button
         type="button"
-        onClick={() => {
-          addItem(course);
-          router.push("/checkout");
-        }}
-        className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600 py-3.5 text-sm font-semibold text-white hover:bg-brand-700 transition-colors"
+        disabled={enrolling}
+        onClick={handlePrimaryClick}
+        className={`w-full inline-flex items-center justify-center gap-2 rounded-xl py-3.5 text-sm font-semibold text-white transition-colors disabled:opacity-60 ${
+          isFree
+            ? "bg-emerald-600 hover:bg-emerald-500"
+            : "bg-brand-600 hover:bg-brand-700"
+        }`}
       >
-        {inCart ? <Check className="h-4 w-4" /> : <ShoppingCart className="h-4 w-4" />}
-        {inCart ? "Go to Checkout" : "Enroll Now"}
+        {isFree ? (
+          <Sparkles className="h-4 w-4" />
+        ) : inCart ? (
+          <Check className="h-4 w-4" />
+        ) : (
+          <ShoppingCart className="h-4 w-4" />
+        )}
+        {enrolling
+          ? "Unlocking Course & Offer Letter..."
+          : isFree
+          ? session?.user
+            ? "Enroll Free & Unlock Offer Letter"
+            : "Sign In to Enroll Free"
+          : inCart
+          ? "Go to Checkout"
+          : "Enroll Now"}
       </button>
       <button
         type="button"

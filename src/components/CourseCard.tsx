@@ -1,8 +1,10 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
-import { Clock, Code2, ShoppingCart, Star, Users, Check } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useSession } from "next-auth/react";
+import { Clock, Code2, ShoppingCart, Sparkles, Star, Users, Check } from "lucide-react";
 import { useCart } from "@/components/providers";
 import { formatINR } from "@/lib/format";
 
@@ -24,10 +26,43 @@ export interface CourseCardData {
 }
 
 export function CourseCard({ course }: { course: CourseCardData }) {
+  const { data: session } = useSession();
   const { addItem, isInCart } = useCart();
+  const router = useRouter();
+  const [enrolling, setEnrolling] = useState(false);
   const inCart = isInCart(course.id);
+  const isFree = course.discountPrice === 0;
 
-  const handleEnroll = () => {
+  const handleEnroll = async () => {
+    if (isFree) {
+      if (session?.user) {
+        setEnrolling(true);
+        const res = await fetch("/api/enroll/free", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ courseId: course.id }),
+        });
+        setEnrolling(false);
+        if (res.ok) {
+          router.push("/dashboard");
+          router.refresh();
+          return;
+        }
+      }
+      addItem({
+        id: course.id,
+        slug: course.slug,
+        title: course.title,
+        categoryName: course.category.name,
+        durationMonths: course.durationMonths,
+        strikePrice: course.strikePrice,
+        discountPrice: course.discountPrice,
+        instructorName: course.instructor.name,
+      });
+      router.push(session?.user ? "/checkout" : "/login");
+      return;
+    }
+
     addItem({
       id: course.id,
       slug: course.slug,
@@ -43,14 +78,21 @@ export function CourseCard({ course }: { course: CourseCardData }) {
   return (
     <article className="group flex flex-col justify-between rounded-2xl border border-[#242936] bg-[#12151C] overflow-hidden shadow-soft hover:shadow-card hover:border-brand-500/40 transition-all">
       <div>
-        {/* 16:9 Matte visual thumbnail header with level pill overlay */}
+        {/* 16:9 Matte visual thumbnail header with level & FREE pills */}
         <Link
           href={`/courses/${course.slug}`}
           className="relative block aspect-[16/9] bg-gradient-to-br from-[#172138] via-[#121726] to-[#0B0D11] p-5 border-b border-[#242936]"
         >
-          <span className="inline-flex items-center rounded-lg bg-brand-600 px-2.5 py-1 text-[10px] font-bold text-white uppercase tracking-wide shadow-sm">
-            {course.level}
-          </span>
+          <div className="flex items-center justify-between gap-2">
+            <span className="inline-flex items-center rounded-lg bg-brand-600 px-2.5 py-1 text-[10px] font-bold text-white uppercase tracking-wide shadow-sm">
+              {course.level}
+            </span>
+            {isFree && (
+              <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-2.5 py-1 text-[10px] font-bold text-white uppercase tracking-wide">
+                <Sparkles className="h-3 w-3" /> 100% FREE
+              </span>
+            )}
+          </div>
           <div className="mt-4 flex items-center gap-3">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500/20 border border-brand-400/30 text-brand-300 shrink-0">
               <Code2 className="h-5 w-5" />
@@ -115,22 +157,41 @@ export function CourseCard({ course }: { course: CourseCardData }) {
           <span className="text-xs text-slate-500 line-through block">
             {formatINR(course.strikePrice)}
           </span>
-          <span className="font-heading text-lg font-bold text-slate-50">
-            {formatINR(course.discountPrice)}
-          </span>
+          {isFree ? (
+            <span className="font-heading text-lg font-extrabold text-emerald-400">
+              FREE <span className="text-xs font-normal text-slate-400">(₹0)</span>
+            </span>
+          ) : (
+            <span className="font-heading text-lg font-bold text-slate-50">
+              {formatINR(course.discountPrice)}
+            </span>
+          )}
         </div>
 
         <button
           type="button"
+          disabled={enrolling}
           onClick={handleEnroll}
-          className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-semibold transition-colors ${
-            inCart
+          className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-semibold transition-colors disabled:opacity-60 ${
+            isFree
+              ? "bg-emerald-600 text-white hover:bg-emerald-500"
+              : inCart
               ? "bg-emerald-600 text-white hover:bg-emerald-700"
               : "border border-brand-500/60 bg-brand-600/15 text-brand-300 hover:bg-brand-600 hover:text-white"
           }`}
         >
-          {inCart ? <Check className="h-3.5 w-3.5" /> : <ShoppingCart className="h-3.5 w-3.5" />}
-          {inCart ? "In Cart" : "Enroll Now"}
+          {inCart && !isFree ? (
+            <Check className="h-3.5 w-3.5" />
+          ) : (
+            <ShoppingCart className="h-3.5 w-3.5" />
+          )}
+          {enrolling
+            ? "Unlocking..."
+            : isFree
+            ? "Enroll Free"
+            : inCart
+            ? "In Cart"
+            : "Enroll Now"}
         </button>
       </div>
     </article>

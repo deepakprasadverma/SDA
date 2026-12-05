@@ -113,20 +113,31 @@ export default async function CourseDetailPage({
           <div className="lg:col-span-4 rounded-2xl border border-[#242936] bg-[#12151C] text-slate-50 p-6 shadow-card space-y-5">
             <div>
               <div className="flex items-baseline gap-3">
-                <span className="font-heading text-3xl font-extrabold text-slate-50">
-                  {formatINR(course.discountPrice)}
-                </span>
+                {course.discountPrice === 0 ? (
+                  <span className="font-heading text-3xl font-extrabold text-emerald-400">
+                    FREE <span className="text-sm font-normal text-slate-400">(₹0)</span>
+                  </span>
+                ) : (
+                  <span className="font-heading text-3xl font-extrabold text-slate-50">
+                    {formatINR(course.discountPrice)}
+                  </span>
+                )}
                 <span className="text-sm text-slate-400 line-through">
                   {formatINR(course.strikePrice)}
                 </span>
-                <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-400">
-                  {Math.round(
-                    ((course.strikePrice - course.discountPrice) / course.strikePrice) * 100
-                  )}
-                  % OFF
+                <span className="rounded-full bg-emerald-500/20 border border-emerald-500/30 px-2.5 py-0.5 text-xs font-bold text-emerald-400">
+                  {course.discountPrice === 0
+                    ? "100% FREE"
+                    : `${Math.round(
+                        ((course.strikePrice - course.discountPrice) / course.strikePrice) * 100
+                      )}% OFF`}
                 </span>
               </div>
-              <p className="text-xs text-slate-400 mt-1">+ 18% GST invoice at checkout</p>
+              <p className="text-xs text-slate-400 mt-1">
+                {course.discountPrice === 0
+                  ? "Limited-time free enrollment • Instant Offer Letter & Tasks"
+                  : "+ 18% GST invoice at checkout"}
+              </p>
             </div>
 
             <EnrollButton

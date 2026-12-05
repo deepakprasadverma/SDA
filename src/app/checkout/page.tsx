@@ -372,7 +372,11 @@ export default function CheckoutPage() {
                   className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600 py-3.5 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-60"
                 >
                   <CreditCard className="h-4 w-4" />
-                  {loading ? "Processing..." : `Pay ${formatINR(totalAmount)} & Unlock Courses`}
+                  {loading
+                    ? "Processing..."
+                    : totalAmount === 0
+                    ? "Complete Free Enrollment (₹0)"
+                    : `Pay ${formatINR(totalAmount)} & Unlock Courses`}
                 </button>
 
                 <p className="flex items-center justify-center gap-1.5 text-[11px] text-slate-400">

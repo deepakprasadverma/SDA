@@ -82,7 +82,9 @@ export async function POST(req: NextRequest) {
     let effectiveGateway: PaymentGateway = PaymentGateway.DEMO;
     let clientPayload: Record<string, unknown> = {};
 
-    if (
+    if (totalAmount === 0) {
+      effectiveGateway = PaymentGateway.DEMO;
+    } else if (
       data.paymentGateway === "RAZORPAY" &&
       process.env.RAZORPAY_KEY_ID &&
       process.env.RAZORPAY_KEY_SECRET
