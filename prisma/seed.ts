@@ -1,5 +1,6 @@
 import { PrismaClient, CourseLevel, LessonType, UserRole, DiscountType, NotificationChannel } from "@prisma/client";
 import bcrypt from "bcryptjs";
+import { ensureTasksForCourse } from "../src/lib/tasks";
 
 const prisma = new PrismaClient();
 
@@ -675,25 +676,64 @@ async function main() {
 
     await prisma.enrollment.upsert({
       where: { userId_courseId: { userId: demoStudent.id, courseId: firstCourse.id } },
-      update: {},
+      update: { offerLetterCode: "OFR-2026-DEMO01" },
       create: {
         userId: demoStudent.id,
         courseId: firstCourse.id,
         orderId: order.id,
-        progressPercent: 50,
+        offerLetterCode: "OFR-2026-DEMO01",
+        progressPercent: 25,
         completedLessonIds: [],
         status: "ACTIVE",
       },
     });
   }
 
+  // Ensure sequential tasks exist for all seeded courses
+  for (const c of createdCourses) {
+    await ensureTasksForCourse(c.id, c.title, c.durationMonths);
+  }
+
+  // Seed Task 1 submission for demoStudent on firstCourse so Task 2 is unlocked and Tasks 3 & 4 remain locked
+  if (firstCourse) {
+    const firstCourseTask1 = await prisma.internshipTask.findUnique({
+      where: { courseId_taskNumber: { courseId: firstCourse.id, taskNumber: 1 } },
+    });
+    if (firstCourseTask1) {
+      const existingSub = await prisma.taskSubmission.findFirst({
+        where: { userId: demoStudent.id, taskId: firstCourseTask1.id },
+      });
+      if (!existingSub) {
+        await prisma.taskSubmission.create({
+          data: {
+            userId: demoStudent.id,
+            courseId: firstCourse.id,
+            taskId: firstCourseTask1.id,
+            subtaskCode: "1A",
+            submissionUrl: "https://github.com/sparkdigitalarchitecture/starter-lab",
+            notes: "Initialized repository and setup architecture blueprint.",
+            marksAwarded: 48,
+            maxMarks: 50,
+            bonusPoints: 15,
+            penaltyApplied: "No penalty (Early/On-time)",
+            status: "APPROVED",
+            isBest: true,
+            feedback: "Clean folder structure and documentation! Task 2 unlocked.",
+          },
+        });
+      }
+    }
+  }
+
   if (secondCourse) {
     await prisma.enrollment.upsert({
       where: { userId_courseId: { userId: demoStudent.id, courseId: secondCourse.id } },
-      update: {},
+      update: { offerLetterCode: "OFR-2026-DEMO02", lorCode: "LOR-2026-DEMO02" },
       create: {
         userId: demoStudent.id,
         courseId: secondCourse.id,
+        offerLetterCode: "OFR-2026-DEMO02",
+        lorCode: "LOR-2026-DEMO02",
         progressPercent: 100,
         status: "COMPLETED",
         completedAt: new Date(),

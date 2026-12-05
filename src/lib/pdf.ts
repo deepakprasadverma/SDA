@@ -336,3 +336,374 @@ export async function generateInvoicePdf(input: InvoicePdfInput): Promise<Uint8A
 
   return doc.save();
 }
+
+export interface OfferLetterPdfInput {
+  offerLetterCode: string;
+  studentName: string;
+  college?: string | null;
+  branch?: string | null;
+  courseTitle: string;
+  durationMonths: number;
+  totalHours: number;
+  enrolledAt: Date;
+}
+
+export async function generateOfferLetterPdf(
+  input: OfferLetterPdfInput
+): Promise<Uint8Array> {
+  const doc = await PDFDocument.create();
+  const page = doc.addPage([595.28, 841.89]);
+  const { width, height } = page.getSize();
+  const fontBold = await doc.embedFont(StandardFonts.HelveticaBold);
+  const fontRegular = await doc.embedFont(StandardFonts.Helvetica);
+
+  // Header band
+  page.drawRectangle({
+    x: 0,
+    y: height - 110,
+    width,
+    height: 110,
+    color: rgb(0.07, 0.09, 0.14),
+  });
+  page.drawRectangle({
+    x: 0,
+    y: height - 114,
+    width,
+    height: 4,
+    color: rgb(0.15, 0.39, 0.92),
+  });
+
+  page.drawText(BRAND_CONFIG.name.toUpperCase(), {
+    x: 44,
+    y: height - 48,
+    size: 18,
+    font: fontBold,
+    color: rgb(1, 1, 1),
+  });
+  page.drawText(
+    "HQ: Near Vinoba Bhave University, Hazaribag - 825301, Jharkhand, India",
+    {
+      x: 44,
+      y: height - 68,
+      size: 9.5,
+      font: fontRegular,
+      color: rgb(0.75, 0.82, 0.95),
+    }
+  );
+  page.drawText(`Email: ${BRAND_CONFIG.supportEmail} | Web: ${BRAND_CONFIG.siteUrl}`, {
+    x: 44,
+    y: height - 84,
+    size: 9,
+    font: fontRegular,
+    color: rgb(0.65, 0.72, 0.85),
+  });
+
+  let y = height - 155;
+  page.drawText("INTERNSHIP OFFER LETTER", {
+    x: 44,
+    y,
+    size: 18,
+    font: fontBold,
+    color: rgb(0.11, 0.31, 0.85),
+  });
+
+  y -= 24;
+  page.drawText(`Offer Reference ID: ${input.offerLetterCode}`, {
+    x: 44,
+    y,
+    size: 10,
+    font: fontBold,
+    color: rgb(0.15, 0.2, 0.3),
+  });
+  page.drawText(
+    `Issue Date: ${input.enrolledAt.toLocaleDateString("en-IN", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    })}`,
+    {
+      x: 380,
+      y,
+      size: 10,
+      font: fontRegular,
+      color: rgb(0.25, 0.3, 0.4),
+    }
+  );
+
+  y -= 32;
+  page.drawText(`Dear ${input.studentName},`, {
+    x: 44,
+    y,
+    size: 12,
+    font: fontBold,
+    color: rgb(0.08, 0.1, 0.16),
+  });
+
+  if (input.college || input.branch) {
+    y -= 18;
+    page.drawText(
+      `${input.branch ? `${input.branch}, ` : ""}${input.college || ""}`,
+      {
+        x: 44,
+        y,
+        size: 10,
+        font: fontRegular,
+        color: rgb(0.35, 0.4, 0.5),
+      }
+    );
+  }
+
+  y -= 28;
+  const body1 = `Congratulations! On behalf of ${BRAND_CONFIG.name}, we are pleased to offer you an online technical internship position for the "${input.courseTitle}" program.`;
+  page.drawText(body1, {
+    x: 44,
+    y,
+    size: 10.5,
+    font: fontRegular,
+    color: rgb(0.15, 0.2, 0.28),
+    maxWidth: width - 88,
+    lineHeight: 15,
+  });
+
+  y -= 50;
+  page.drawRectangle({
+    x: 44,
+    y: y - 78,
+    width: width - 88,
+    height: 92,
+    color: rgb(0.96, 0.97, 1),
+    borderColor: rgb(0.82, 0.88, 0.98),
+    borderWidth: 1,
+  });
+
+  page.drawText("Internship Program Details", {
+    x: 58,
+    y: y - 4,
+    size: 11,
+    font: fontBold,
+    color: rgb(0.11, 0.31, 0.85),
+  });
+  page.drawText(`Program Track: ${input.courseTitle}`, {
+    x: 58,
+    y: y - 24,
+    size: 10,
+    font: fontRegular,
+  });
+  page.drawText(
+    `Duration & Effort: ${input.durationMonths} Month(s) (${input.totalHours} Guided Hours)`,
+    { x: 58, y: y - 42, size: 10, font: fontRegular }
+  );
+  page.drawText("Mode: Online Self-Paced + Sequential Tasks & 1-on-1 Mentor Reviews", {
+    x: 58,
+    y: y - 60,
+    size: 10,
+    font: fontRegular,
+  });
+
+  y -= 114;
+  const body2 =
+    "During this internship, you will unlock sequential practical tasks inside your Student Portal. Upon completing every task sequentially and passing project evaluation, you will become eligible to download your Letter of Recommendation (LOR) and QR-Verified Completion Certificate.";
+  page.drawText(body2, {
+    x: 44,
+    y,
+    size: 10.5,
+    font: fontRegular,
+    color: rgb(0.15, 0.2, 0.28),
+    maxWidth: width - 88,
+    lineHeight: 15,
+  });
+
+  // Signature + QR
+  const qrDataUrl = await QRCode.toDataURL(
+    `${BRAND_CONFIG.siteUrl}/verify-certificate`,
+    { width: 120, margin: 1 }
+  );
+  const qrImg = await doc.embedPng(Buffer.from(qrDataUrl.split(",")[1], "base64"));
+  page.drawImage(qrImg, { x: width - 135, y: 80, width: 85, height: 85 });
+
+  page.drawLine({
+    start: { x: 44, y: 120 },
+    end: { x: 220, y: 120 },
+    thickness: 1,
+    color: rgb(0.5, 0.56, 0.65),
+  });
+  page.drawText("Authorized Signatory", {
+    x: 44,
+    y: 104,
+    size: 10.5,
+    font: fontBold,
+  });
+  page.drawText(`Program Director, ${BRAND_CONFIG.name}`, {
+    x: 44,
+    y: 88,
+    size: 9.5,
+    font: fontRegular,
+    color: rgb(0.35, 0.4, 0.5),
+  });
+
+  return doc.save();
+}
+
+export interface LorPdfInput {
+  lorCode: string;
+  studentName: string;
+  college?: string | null;
+  branch?: string | null;
+  courseTitle: string;
+  durationMonths: number;
+  averageScorePercent: number;
+  completedAt: Date;
+}
+
+export async function generateLorPdf(input: LorPdfInput): Promise<Uint8Array> {
+  const doc = await PDFDocument.create();
+  const page = doc.addPage([595.28, 841.89]);
+  const { width, height } = page.getSize();
+  const fontBold = await doc.embedFont(StandardFonts.HelveticaBold);
+  const fontRegular = await doc.embedFont(StandardFonts.Helvetica);
+
+  page.drawRectangle({
+    x: 0,
+    y: height - 110,
+    width,
+    height: 110,
+    color: rgb(0.07, 0.09, 0.14),
+  });
+  page.drawRectangle({
+    x: 0,
+    y: height - 114,
+    width,
+    height: 4,
+    color: rgb(0.92, 0.55, 0.08),
+  });
+
+  page.drawText(BRAND_CONFIG.name.toUpperCase(), {
+    x: 44,
+    y: height - 48,
+    size: 18,
+    font: fontBold,
+    color: rgb(1, 1, 1),
+  });
+  page.drawText(
+    "HQ: Near Vinoba Bhave University, Hazaribag - 825301, Jharkhand, India",
+    {
+      x: 44,
+      y: height - 68,
+      size: 9.5,
+      font: fontRegular,
+      color: rgb(0.75, 0.82, 0.95),
+    }
+  );
+  page.drawText(`Email: ${BRAND_CONFIG.supportEmail} | Web: ${BRAND_CONFIG.siteUrl}`, {
+    x: 44,
+    y: height - 84,
+    size: 9,
+    font: fontRegular,
+    color: rgb(0.65, 0.72, 0.85),
+  });
+
+  let y = height - 155;
+  page.drawText("LETTER OF RECOMMENDATION (LOR)", {
+    x: 44,
+    y,
+    size: 18,
+    font: fontBold,
+    color: rgb(0.11, 0.31, 0.85),
+  });
+
+  y -= 24;
+  page.drawText(`LOR Reference ID: ${input.lorCode}`, {
+    x: 44,
+    y,
+    size: 10,
+    font: fontBold,
+  });
+  page.drawText(
+    `Date: ${input.completedAt.toLocaleDateString("en-IN", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    })}`,
+    { x: 400, y, size: 10, font: fontRegular }
+  );
+
+  y -= 34;
+  page.drawText("TO WHOMSOEVER IT MAY CONCERN", {
+    x: 44,
+    y,
+    size: 11.5,
+    font: fontBold,
+    color: rgb(0.08, 0.1, 0.16),
+  });
+
+  y -= 26;
+  const para1 = `We take immense pleasure in recommending ${input.studentName}${
+    input.college ? ` (${input.branch ? `${input.branch}, ` : ""}${input.college})` : ""
+  } who successfully completed a ${input.durationMonths}-month online internship in "${
+    input.courseTitle
+  }" with ${BRAND_CONFIG.name}.`;
+  page.drawText(para1, {
+    x: 44,
+    y,
+    size: 10.5,
+    font: fontRegular,
+    color: rgb(0.15, 0.2, 0.28),
+    maxWidth: width - 88,
+    lineHeight: 16,
+  });
+
+  y -= 66;
+  const para2 = `Throughout the program, ${input.studentName} demonstrated strong technical discipline, timely execution across all sequential project milestones, and achieved an overall task evaluation score of ${input.averageScorePercent.toFixed(
+    1
+  )}%. Their practical deliverables, code organization, and documentation met industry standards.`;
+  page.drawText(para2, {
+    x: 44,
+    y,
+    size: 10.5,
+    font: fontRegular,
+    color: rgb(0.15, 0.2, 0.28),
+    maxWidth: width - 88,
+    lineHeight: 16,
+  });
+
+  y -= 72;
+  const para3 = `We strongly endorse ${input.studentName} for engineering internships, full-time technical roles, and higher academic pursuits, and wish them continued success.`;
+  page.drawText(para3, {
+    x: 44,
+    y,
+    size: 10.5,
+    font: fontRegular,
+    color: rgb(0.15, 0.2, 0.28),
+    maxWidth: width - 88,
+    lineHeight: 16,
+  });
+
+  const qrDataUrl = await QRCode.toDataURL(
+    `${BRAND_CONFIG.siteUrl}/verify-certificate`,
+    { width: 120, margin: 1 }
+  );
+  const qrImg = await doc.embedPng(Buffer.from(qrDataUrl.split(",")[1], "base64"));
+  page.drawImage(qrImg, { x: width - 135, y: 80, width: 85, height: 85 });
+
+  page.drawLine({
+    start: { x: 44, y: 120 },
+    end: { x: 220, y: 120 },
+    thickness: 1,
+    color: rgb(0.5, 0.56, 0.65),
+  });
+  page.drawText("Mentor & Program Director", {
+    x: 44,
+    y: 104,
+    size: 10.5,
+    font: fontBold,
+  });
+  page.drawText(BRAND_CONFIG.name, {
+    x: 44,
+    y: 88,
+    size: 9.5,
+    font: fontRegular,
+    color: rgb(0.35, 0.4, 0.5),
+  });
+
+  return doc.save();
+}

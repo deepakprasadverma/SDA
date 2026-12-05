@@ -27,6 +27,7 @@ export async function GET() {
     blogs,
     templates,
     notificationLogs,
+    taskSubmissions,
     revenueAgg,
   ] = await Promise.all([
     prisma.course.findMany({
@@ -81,6 +82,15 @@ export async function GET() {
     prisma.blogPost.findMany({ orderBy: { createdAt: "desc" } }),
     prisma.notificationTemplate.findMany({ orderBy: { key: "asc" } }),
     prisma.notificationLog.findMany({ orderBy: { createdAt: "desc" }, take: 50 }),
+    prisma.taskSubmission.findMany({
+      orderBy: { submittedAt: "desc" },
+      take: 60,
+      include: {
+        user: { select: { name: true, email: true } },
+        course: { select: { title: true } },
+        task: { select: { taskNumber: true, title: true } },
+      },
+    }),
     prisma.order.aggregate({
       where: { status: "PAID" },
       _sum: { totalAmount: true },
@@ -117,5 +127,6 @@ export async function GET() {
     blogs,
     templates,
     notificationLogs,
+    taskSubmissions,
   });
 }

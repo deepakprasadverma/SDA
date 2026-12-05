@@ -283,6 +283,21 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ registration });
       }
 
+      case "REVIEW_TASK_SUBMISSION": {
+        const taskSubmission = await prisma.taskSubmission.update({
+          where: { id: payload.id },
+          data: {
+            status: payload.status,
+            marksAwarded:
+              payload.marksAwarded !== undefined
+                ? Number(payload.marksAwarded)
+                : undefined,
+            feedback: payload.feedback ?? undefined,
+          },
+        });
+        return NextResponse.json({ taskSubmission });
+      }
+
       default:
         return NextResponse.json({ error: "Unsupported admin action" }, { status: 400 });
     }

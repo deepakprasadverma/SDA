@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { getAuthSession } from "@/lib/auth";
 import { sendTemplatedNotification } from "@/lib/notifications";
 import { BRAND_CONFIG } from "@/config/brand";
+import { generateCode } from "@/lib/format";
 
 export async function POST(req: NextRequest) {
   try {
@@ -88,6 +89,7 @@ export async function POST(req: NextRequest) {
             userId: order.userId,
             courseId: item.courseId,
             orderId: order.id,
+            offerLetterCode: generateCode("OFR-2026", 6),
             status: "ACTIVE",
           },
         });

@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getAuthSession } from "@/lib/auth";
+import { ensureTasksForCourse } from "@/lib/tasks";
+import { generateCode } from "@/lib/format";
 
 export async function GET() {
   const session = await getAuthSession();
@@ -12,11 +14,12 @@ export async function GET() {
 
   const [
     user,
-    enrollments,
+    rawEnrollments,
     orders,
     certificates,
     submissions,
     quizAttempts,
+    taskSubmissions,
     referralCredits,
     payoutRequests,
     supportTickets,
@@ -48,6 +51,7 @@ export async function GET() {
           include: {
             category: true,
             instructor: true,
+            tasks: { orderBy: { taskNumber: "asc" } },
             modules: {
               orderBy: { sortOrder: "asc" },
               include: {
@@ -87,6 +91,10 @@ export async function GET() {
       where: { userId },
       orderBy: { createdAt: "desc" },
     }),
+    prisma.taskSubmission.findMany({
+      where: { userId },
+      orderBy: { submittedAt: "desc" },
+    }),
     prisma.referralTransaction.findMany({
       where: { referrerId: userId },
       orderBy: { createdAt: "desc" },
@@ -105,6 +113,38 @@ export async function GET() {
     prisma.user.count({ where: { referredById: userId } }),
   ]);
 
+  // Ensure every enrolled course has offerLetterCode & sequential tasks
+  const enrollments = await Promise.all(
+    rawEnrollments.map(async (enr) => {
+      let offerLetterCode = enr.offerLetterCode;
+      if (!offerLetterCode) {
+        offerLetterCode = generateCode("OFR-2026", 6);
+        await prisma.enrollment.update({
+          where: { id: enr.id },
+          data: { offerLetterCode },
+        });
+      }
+
+      const tasks =
+        enr.course.tasks.length > 0
+          ? enr.course.tasks
+          : await ensureTasksForCourse(
+              enr.courseId,
+              enr.course.title,
+              enr.course.durationMonths
+            );
+
+      return {
+        ...enr,
+        offerLetterCode,
+        course: {
+          ...enr.course,
+          tasks,
+        },
+      };
+    })
+  );
+
   return NextResponse.json({
     user,
     enrollments,
@@ -112,6 +152,7 @@ export async function GET() {
     certificates,
     submissions,
     quizAttempts,
+    taskSubmissions,
     referrals: {
       referredCount,
       credits: referralCredits,

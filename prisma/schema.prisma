@@ -136,6 +136,7 @@ model User {
   reviews              Review[]
   quizAttempts         QuizAttempt[]
   submissions          AssignmentSubmission[]
+  taskSubmissions      TaskSubmission[]
   referralCredits      ReferralTransaction[] @relation("ReferrerTransactions")
   referralOrigins      ReferralTransaction[] @relation("ReferredUserTransactions")
   payoutRequests       PayoutRequest[]
@@ -200,12 +201,14 @@ model Course {
   createdAt        DateTime     @default(now())
   updatedAt        DateTime     @updatedAt
 
-  modules      Module[]
-  enrollments  Enrollment[]
-  reviews      Review[]
-  orderItems   OrderItem[]
-  certificates Certificate[]
-  submissions  AssignmentSubmission[]
+  modules         Module[]
+  tasks           InternshipTask[]
+  taskSubmissions TaskSubmission[]
+  enrollments     Enrollment[]
+  reviews         Review[]
+  orderItems      OrderItem[]
+  certificates    Certificate[]
+  submissions     AssignmentSubmission[]
 
   @@index([categoryId])
   @@index([status, isFeatured])
@@ -257,6 +260,8 @@ model Enrollment {
   courseId           String
   course             Course           @relation(fields: [courseId], references: [id], onDelete: Cascade)
   orderId            String?
+  offerLetterCode    String?          @unique
+  lorCode            String?          @unique
   progressPercent    Int              @default(0)
   completedLessonIds String[]
   status             EnrollmentStatus @default(ACTIVE)
@@ -264,6 +269,53 @@ model Enrollment {
   completedAt        DateTime?
 
   @@unique([userId, courseId])
+}
+
+model InternshipTask {
+  id               String           @id @default(cuid())
+  courseId         String
+  course           Course           @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  taskNumber       Int
+  title            String
+  description      String
+  guideTitle       String?
+  guideUrl         String?
+  subtasks         Json
+  softDeadlineDays Int              @default(7)
+  hardDeadlineDays Int              @default(14)
+  maxMarks         Int              @default(100)
+  bonusPoints      Int              @default(15)
+  createdAt        DateTime         @default(now())
+  submissions      TaskSubmission[]
+
+  @@unique([courseId, taskNumber])
+  @@index([courseId])
+}
+
+model TaskSubmission {
+  id             String         @id @default(cuid())
+  userId         String
+  user           User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  courseId       String
+  course         Course         @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  taskId         String
+  task           InternshipTask @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  subtaskCode    String         @default("A")
+  submissionUrl  String
+  liveUrl        String?
+  notes          String?
+  marksAwarded   Float          @default(85)
+  maxMarks       Float          @default(100)
+  bonusPoints    Int            @default(10)
+  penaltyApplied String         @default("No penalty")
+  status         String         @default("APPROVED")
+  isBest         Boolean        @default(true)
+  feedback       String?
+  submittedAt    DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  @@index([userId, courseId])
+  @@index([taskId])
 }
 
 model QuizAttempt {

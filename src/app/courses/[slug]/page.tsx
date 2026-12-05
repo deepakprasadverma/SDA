@@ -144,16 +144,16 @@ export default async function CourseDetailPage({
 
             <ul className="space-y-2 text-xs text-slate-400 pt-2 border-t border-[#1E2330]">
               <li className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
-                Instant Student Portal &amp; video lesson access
+                <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" />
+                1. Instant course unlock + Offer Letter PDF download
               </li>
               <li className="flex items-center gap-2">
-                <Award className="h-4 w-4 text-brand-600 shrink-0" />
-                QR-Verified Internship Completion Certificate
+                <FileCheck2 className="h-4 w-4 text-brand-400 shrink-0" />
+                2. Sequential Tasks (Task 1 → 2 → 3 → 4)
               </li>
               <li className="flex items-center gap-2">
-                <FileCheck2 className="h-4 w-4 text-brand-600 shrink-0" />
-                1-on-1 Capstone Project Review &amp; Grade
+                <Award className="h-4 w-4 text-amber-400 shrink-0" />
+                3. LOR PDF &amp; QR-Verified Completion Certificate
               </li>
             </ul>
           </div>
@@ -183,6 +183,33 @@ export default async function CourseDetailPage({
                 </div>
               </div>
             )}
+          </section>
+
+          {/* Sequential Internship Task Journey */}
+          <section className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft space-y-4">
+            <h2 className="font-heading text-xl font-bold text-slate-50">
+              Sequential Internship Workflow
+            </h2>
+            <p className="text-xs text-slate-400">
+              Tasks unlock strictly in order inside your Student Portal — complete each task to
+              unlock the next milestone.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
+              {[
+                { step: "Step 1", title: "Enroll & Offer Letter", desc: "Course unlocks + Offer Letter PDF opens immediately." },
+                { step: "Step 2", title: "Task 1 & Task 2", desc: "Setup, architecture & core module labs." },
+                { step: "Step 3", title: "Task 3 & Task 4", desc: "Capstone integration, deployment & report." },
+                { step: "Step 4", title: "LOR & Certificate", desc: "Download official LOR + QR-verified Certificate." },
+              ].map((s) => (
+                <div key={s.step} className="rounded-xl border border-[#242936] bg-[#161922] p-3.5">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-brand-400">
+                    {s.step}
+                  </span>
+                  <p className="font-heading font-bold text-slate-100 mt-1">{s.title}</p>
+                  <p className="text-slate-400 mt-1">{s.desc}</p>
+                </div>
+              ))}
+            </div>
           </section>
 
           {/* Syllabus */}

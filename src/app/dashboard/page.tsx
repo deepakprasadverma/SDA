@@ -15,11 +15,17 @@ import {
   LogOut,
   PlayCircle,
   Receipt,
+  Rocket,
   Send,
   User as UserIcon,
 } from "lucide-react";
 import { formatDate, formatINR } from "@/lib/format";
 import { BRAND_CONFIG } from "@/config/brand";
+import {
+  InternshipTasksSection,
+  TaskItem,
+  TaskSubmissionItem,
+} from "@/components/dashboard/InternshipTasksSection";
 
 interface Lesson {
   id: string;
@@ -34,6 +40,9 @@ interface Lesson {
 interface Enrollment {
   id: string;
   courseId: string;
+  offerLetterCode: string | null;
+  lorCode: string | null;
+  enrolledAt: string;
   progressPercent: number;
   completedLessonIds: string[];
   status: string;
@@ -44,6 +53,7 @@ interface Enrollment {
     durationMonths: number;
     category: { name: string };
     instructor: { name: string };
+    tasks: TaskItem[];
     modules: { id: string; title: string; lessons: Lesson[] }[];
   };
 }
@@ -74,12 +84,14 @@ interface DashboardPayload {
   }[];
   certificates: {
     id: string;
+    courseId: string | null;
     certificateCode: string;
     courseTitle: string;
     durationText: string;
     grade: string;
     issueDate: string;
   }[];
+  taskSubmissions: TaskSubmissionItem[];
   submissions: {
     id: string;
     title: string;
@@ -105,7 +117,7 @@ interface DashboardPayload {
   }[];
 }
 
-type Tab = "courses" | "certificates" | "referrals" | "orders" | "support" | "profile";
+type Tab = "courses" | "tasks" | "certificates" | "referrals" | "orders" | "support" | "profile";
 
 export default function StudentDashboardPage() {
   const { status } = useSession();
@@ -219,6 +231,7 @@ export default function StudentDashboardPage() {
         <div className="flex flex-wrap gap-2">
           {[
             { id: "courses" as const, label: "My Courses & LMS", icon: BookOpen },
+            { id: "tasks" as const, label: "Internship Tasks & Offer / LOR", icon: Rocket },
             { id: "certificates" as const, label: "Certificates", icon: Award },
             { id: "referrals" as const, label: "Refer & Earn", icon: Gift },
             { id: "orders" as const, label: "Orders & Invoices", icon: Receipt },
@@ -289,7 +302,7 @@ export default function StudentDashboardPage() {
                         <p className="text-xs font-bold text-slate-50 line-clamp-1">
                           {enr.course.title}
                         </p>
-                        <div className="mt-2 h-2 w-full rounded-full bg-slate-200 overflow-hidden">
+                        <div className="mt-2 h-2 w-full rounded-full bg-[#242936] overflow-hidden">
                           <div
                             className="h-full bg-brand-600"
                             style={{ width: `${enr.progressPercent}%` }}
@@ -300,6 +313,23 @@ export default function StudentDashboardPage() {
                         </p>
                       </button>
                     ))}
+                    {activeEnrollment && (
+                      <div className="pt-2 border-t border-[#1E2330] flex flex-wrap gap-2">
+                        <a
+                          href={`/api/documents/offer-letter/${activeEnrollment.id}`}
+                          className="flex-1 text-center rounded-lg bg-brand-600 px-3 py-2 text-[11px] font-semibold text-white hover:bg-brand-700"
+                        >
+                          Offer Letter PDF
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => setTab("tasks")}
+                          className="flex-1 text-center rounded-lg border border-brand-500/40 bg-brand-500/15 px-3 py-2 text-[11px] font-semibold text-brand-300 hover:bg-brand-500/25"
+                        >
+                          Open Tasks →
+                        </button>
+                      </div>
+                    )}
                   </div>
 
                   {activeEnrollment && (
@@ -529,6 +559,67 @@ export default function StudentDashboardPage() {
                   )}
                 </div>
               </div>
+            )}
+          </div>
+        )}
+
+        {/* TAB: INTERNSHIP TASKS & OFFER / LOR */}
+        {tab === "tasks" && (
+          <div className="space-y-6">
+            {data.enrollments.length === 0 ? (
+              <div className="rounded-2xl border border-[#242936] bg-[#12151C] p-10 text-center space-y-3">
+                <h2 className="font-heading text-lg font-bold text-slate-50">
+                  Enroll in an Internship to Unlock Offer Letter &amp; Sequential Tasks
+                </h2>
+                <Link
+                  href="/internships"
+                  className="inline-block rounded-xl bg-brand-600 px-5 py-2.5 text-xs font-semibold text-white"
+                >
+                  Browse Internships
+                </Link>
+              </div>
+            ) : (
+              <>
+                {data.enrollments.length > 1 && (
+                  <div className="flex flex-wrap gap-2">
+                    {data.enrollments.map((enr) => (
+                      <button
+                        key={enr.id}
+                        type="button"
+                        onClick={() => setActiveEnrollmentId(enr.id)}
+                        className={`rounded-xl border px-3.5 py-2 text-xs font-semibold ${
+                          enr.id === activeEnrollment?.id
+                            ? "border-brand-500 bg-brand-500/15 text-brand-300"
+                            : "border-[#242936] bg-[#12151C] text-slate-300"
+                        }`}
+                      >
+                        {enr.course.title}
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {activeEnrollment && (
+                  <InternshipTasksSection
+                    enrollmentId={activeEnrollment.id}
+                    courseId={activeEnrollment.courseId}
+                    courseTitle={activeEnrollment.course.title}
+                    enrolledAt={activeEnrollment.enrolledAt}
+                    offerLetterCode={activeEnrollment.offerLetterCode}
+                    lorCode={activeEnrollment.lorCode}
+                    studentName={data.user.name}
+                    tasks={activeEnrollment.course.tasks || []}
+                    submissions={(data.taskSubmissions || []).filter(
+                      (s) => s.taskId && activeEnrollment.course.tasks?.some((t) => t.id === s.taskId)
+                    )}
+                    certificateCode={
+                      data.certificates.find((c) => c.courseId === activeEnrollment.courseId)
+                        ?.certificateCode || null
+                    }
+                    onSubmitted={loadDashboard}
+                  />
+                )}
+              </>
             )}
           </div>
         )}

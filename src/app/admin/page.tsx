@@ -135,6 +135,17 @@ interface AdminOverviewData {
     user: { name: string };
     course: { title: string };
   }[];
+  taskSubmissions: {
+    id: string;
+    subtaskCode: string;
+    submissionUrl: string;
+    marksAwarded: number;
+    maxMarks: number;
+    status: string;
+    user: { name: string; email: string };
+    course: { title: string };
+    task: { taskNumber: number; title: string };
+  }[];
   metrics: { id: string; key: string; label: string; value: number }[];
   blogs: { id: string; title: string; category: string; authorName: string; publishedAt: string }[];
   testimonials: { id: string; name: string; collegeOrCompany: string; quote: string; rating: number }[];
@@ -734,6 +745,72 @@ export default function AdminPanelPage() {
                     </div>
                   </div>
                 ))}
+              </div>
+
+              <div className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft space-y-3">
+                <h3 className="font-heading text-base font-bold">Sequential Task Submissions</h3>
+                {(data.taskSubmissions || []).length === 0 ? (
+                  <p className="text-xs text-slate-400">No sequential task submissions yet.</p>
+                ) : (
+                  (data.taskSubmissions || []).map((ts) => (
+                    <div key={ts.id} className="rounded-xl bg-[#0B0D11] p-3 text-xs space-y-2">
+                      <div className="flex justify-between font-bold gap-2">
+                        <span>
+                          Task {ts.task.taskNumber} ({ts.subtaskCode}) — {ts.user.name}
+                        </span>
+                        <span className="text-brand-400">
+                          {ts.status} ({ts.marksAwarded}/{ts.maxMarks})
+                        </span>
+                      </div>
+                      <p className="text-slate-400">{ts.course.title}</p>
+                      <a
+                        href={ts.submissionUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-brand-400 underline block truncate"
+                      >
+                        {ts.submissionUrl}
+                      </a>
+                      <div className="flex gap-2">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            runAdminAction(
+                              "REVIEW_TASK_SUBMISSION",
+                              {
+                                id: ts.id,
+                                status: "APPROVED",
+                                marksAwarded: ts.maxMarks,
+                                feedback: "Verified and awarded full marks!",
+                              },
+                              "Task submission approved!"
+                            )
+                          }
+                          className="rounded-lg bg-emerald-600 px-2.5 py-1 text-white font-semibold"
+                        >
+                          Approve (Full Marks)
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            runAdminAction(
+                              "REVIEW_TASK_SUBMISSION",
+                              {
+                                id: ts.id,
+                                status: "REVISION_NEEDED",
+                                feedback: "Please update repository README and resubmit.",
+                              },
+                              "Marked as revision needed."
+                            )
+                          }
+                          className="rounded-lg border border-[#242936] px-2.5 py-1 font-semibold text-slate-300"
+                        >
+                          Request Revision
+                        </button>
+                      </div>
+                    </div>
+                  ))
+                )}
               </div>
 
               <div className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft space-y-3">
