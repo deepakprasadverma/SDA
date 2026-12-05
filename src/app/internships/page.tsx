@@ -10,7 +10,12 @@ export const metadata = {
     "Browse 50+ mentored online internships across Web Dev, Python, Java, AI, Data Science, Cloud, Cyber Security, MERN, EV, VLSI, Robotics, and Design.",
 };
 
-export default async function InternshipsPage() {
+export default async function InternshipsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string }>;
+}) {
+  const { q } = await searchParams;
   let courses: Awaited<ReturnType<typeof prisma.course.findMany<{ include: { category: true; instructor: true } }>>> = [];
   let categories: Awaited<ReturnType<typeof prisma.category.findMany>> = [];
 
@@ -32,6 +37,7 @@ export default async function InternshipsPage() {
     <CatalogExplorer
       courses={courses}
       categories={categories}
+      initialQuery={q || ""}
       heading="Online Internships Across 16+ Domains"
       subheading="Filter by 1, 2, or 3-month duration, skill level, category, and student budget."
     />

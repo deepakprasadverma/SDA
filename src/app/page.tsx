@@ -4,26 +4,25 @@ import {
   Award,
   BadgeCheck,
   BookOpen,
+  Box,
   Briefcase,
   Building2,
   CheckCircle2,
+  ChevronRight,
   Clock,
   Compass,
   FileCheck2,
   Gift,
   Globe2,
-  GraduationCap,
   Headphones,
   Layers,
   MessageCircle,
   QrCode,
   Rocket,
   ShieldCheck,
-  Sparkles,
   Star,
   Target,
   Users,
-  Video,
 } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { BRAND_CONFIG, getWhatsAppUrl } from "@/config/brand";
@@ -34,70 +33,102 @@ import { FeaturedInternshipsGrid } from "@/components/home/FeaturedInternshipsGr
 import { InlineSignInCard } from "@/components/home/InlineSignInCard";
 import { ProjectMeetingSection } from "@/components/home/ProjectMeetingSection";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
+import { HeroHighlightCarousel } from "@/components/home/HeroHighlightCarousel";
 
 export const dynamic = "force-dynamic";
 
 const PARTNER_NETWORKS = [
+  "Spark Digital Labs",
+  "VBU Hazaribag Tech Circle",
   "Campus Tech Cells",
-  "Open Source Labs",
+  "Open Source Guild",
   "Cloud Sandbox Partners",
-  "University T&P Networks",
-  "Engineering Chapters",
+  "University T&P Network",
   "Startup Hiring Partners",
-  "Developer Communities",
-  "Industry Mentor Guild",
+  "Mentor Engineering Council",
 ];
 
-const TRUST_BADGES = [
-  { title: "QR-Verified Certificates", caption: "Instant online authenticity verification" },
-  { title: "1-on-1 Mentor Code Reviews", caption: "Practical project feedback from engineers" },
-  { title: "College-Valid Documentation", caption: "Offer letter, training log & completion certificate" },
-  { title: "GST Compliant Billing", caption: "Instant invoice & transparent refund workflow" },
+const ACCREDITATION_SLIDES = [
+  {
+    title: "Registration / NCS ID",
+    caption: "Configure your verified corporate or NCS registration ID before launch.",
+  },
+  {
+    title: "ISO Quality Standard",
+    caption: "Placeholder for verified ISO 9001:2015 certification number.",
+  },
+  {
+    title: "Academic & NEP Alignment",
+    caption: "1, 2 & 3-month project tracks structured for university credit.",
+  },
+  {
+    title: "Education Partner Program",
+    caption: "Configure verified institutional or cloud education partnerships.",
+  },
+  {
+    title: "QR Certificate Registry",
+    caption: "Every issued certificate includes a live public verification URL.",
+  },
+  {
+    title: "College Documentation",
+    caption: "Signed offer letters, progress summaries & completion credentials.",
+  },
 ];
 
 const BENEFITS = [
   {
     icon: Rocket,
     title: "Industrial Training",
-    desc: "Production-style projects aligned with real software, AI, cloud, and core engineering workflows.",
+    desc: "Hands-on exposure to industry tools, production Git workflows, and modern architectures.",
   },
   {
     icon: Users,
     title: "Expert 1-to-1 Mentors",
-    desc: "Get direct guidance on architecture, debugging, and capstone project evaluation.",
+    desc: "Guidance from practicing engineers with live code reviews and 1-to-1 project evaluation.",
   },
   {
     icon: Briefcase,
     title: "Placement Support",
-    desc: "Resume workshops, hiring drives, mock interviews, and personalized career counseling.",
+    desc: "Resume workshops, hiring drives, mock technical interviews, and career counseling.",
   },
   {
     icon: Clock,
     title: "Flexible Hours",
-    desc: "Self-paced lessons paired with weekend/evening mentor syncs that fit your college timetable.",
+    desc: "Self-paced modules that fit smoothly around your college lectures and semester exams.",
   },
   {
     icon: Headphones,
     title: "24/7 Support + College Docs",
-    desc: "Round-the-clock helpline plus signed internship offer letters and NOC support for colleges.",
+    desc: "Round-the-clock helpline plus offer letters and internship documentation for universities.",
   },
   {
     icon: BookOpen,
     title: "College-Valid Curriculum",
-    desc: "Structured 1, 2, and 3-month syllabi mapped to academic credit and seminar requirements.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Satisfaction & Refund Guarantee",
-    desc: "Transparent One Click Refund policy with online status tracking and clear eligibility terms.",
+    desc: "Structured 40 to 140-hour syllabi compliant with university internship guidelines.",
   },
 ];
 
 const HOW_IT_WORKS = [
-  { step: "01", title: "Register", desc: "Create your student profile and choose a 1, 2, or 3-month internship domain." },
-  { step: "02", title: "Learn", desc: "Complete video modules, guided labs, and checkpoint competency quizzes." },
-  { step: "03", title: "Submit Project", desc: "Build your capstone project and book a 1-on-1 evaluation review." },
-  { step: "04", title: "Certificate", desc: "Download your QR-verified certificate and unlock placement drives." },
+  {
+    step: "01",
+    title: "Register",
+    desc: "Create your student profile and choose a 1, 2, or 3-month internship domain.",
+  },
+  {
+    step: "02",
+    title: "Learn",
+    desc: "Complete video modules, guided labs, and checkpoint competency quizzes.",
+  },
+  {
+    step: "03",
+    title: "Submit Project",
+    desc: "Build your capstone project and book a 1-on-1 evaluation review.",
+  },
+  {
+    step: "04",
+    title: "Certificate",
+    desc: "Download your QR-verified certificate and unlock placement drives.",
+  },
 ];
 
 async function getHomepageData() {
@@ -140,161 +171,143 @@ async function getHomepageData() {
 export default async function HomePage() {
   const { featuredCourses, metrics, testimonials, blogs } = await getHomepageData();
 
+  const ecosystemItems = [
+    { label: "Qualified Instructors", value: metrics.ecosystem.instructors, suffix: "" },
+    { label: "GB Free Study Material", value: metrics.ecosystem.materialGb, suffix: " GB" },
+    { label: "Structured Courses & Tracks", value: metrics.ecosystem.courses, suffix: "" },
+    { label: "Learning Libraries & Labs", value: metrics.ecosystem.libraries, suffix: "" },
+  ];
+
   return (
-    <div>
-      {/* 1. HERO */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#0F172A] via-[#0B0D11] to-[#0B0D11] py-16 sm:py-22 border-b border-[#242936]">
+    <div className="bg-[#0B0D11]">
+      {/* 1. HERO (Reference layout: bold headline + frosted partner badge + 3 action buttons + 5-slide carousel) */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#0F172A] via-[#0B0D11] to-[#111524] py-14 sm:py-20 border-b border-[#242936]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-brand-500/30 bg-[#12151C] px-3.5 py-1.5 text-xs font-semibold text-brand-400 shadow-sm">
-              <Sparkles className="h-3.5 w-3.5 text-brand-400" />
-              Practical Online Internships • 16+ Engineering &amp; Tech Domains
-            </div>
             <h1 className="font-heading text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-50 leading-tight">
-              Launch Your Tech Career with{" "}
-              <span className="text-brand-400">Project-First Internships</span> &amp; Verified
-              Training
+              Maximize your potential with{" "}
+              <span className="text-brand-400">technology today!</span>
             </h1>
-            <p className="text-base sm:text-lg text-slate-400 max-w-2xl leading-relaxed">
-              {BRAND_CONFIG.name} delivers 1, 2, and 3-month mentored internships across Full Stack,
-              AI, Data Science, Cloud, Cyber Security, EV, and VLSI — complete with real capstone
-              reviews, college documentation, and QR-verified certificates.
-            </p>
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+
+            {/* Glassmorphic partner badge */}
+            <div className="rounded-2xl border border-white/15 bg-white/5 backdrop-blur-md p-4 sm:p-5 text-xs sm:text-sm text-slate-200 leading-relaxed shadow-soft">
+              Your{" "}
+              <span className="font-bold text-violet-400">TRUSTED, CERTIFIED PARTNER</span> in IT
+              &amp; Technical Training. Delivering Practical Internships &amp; Digital Solutions from{" "}
+              <span className="inline-flex items-center gap-1 rounded-full bg-sky-500/20 border border-sky-400/30 px-2.5 py-0.5 text-xs font-semibold text-sky-300">
+                <Globe2 className="h-3 w-3" /> Hazaribag, Jharkhand
+              </span>{" "}
+              with simple &amp; seamless services.
+            </div>
+
+            {/* 3 Hero Buttons: Services, Internships, Login */}
+            <div className="grid grid-cols-3 gap-3 max-w-md pt-1">
               <Link
                 href="/services"
-                className="rounded-xl bg-brand-600 px-6 py-3.5 text-sm font-semibold text-white shadow-sm hover:bg-brand-700 transition-colors"
+                className="text-center rounded-xl bg-brand-600 px-4 py-3 text-xs sm:text-sm font-semibold text-white shadow-sm hover:bg-brand-700 transition-colors"
               >
                 Services
               </Link>
               <Link
                 href="/internships"
-                className="rounded-xl border border-brand-500/30 bg-[#12151C] px-6 py-3.5 text-sm font-semibold text-brand-400 hover:bg-brand-500/15 transition-colors"
+                className="text-center rounded-xl border border-brand-500/40 bg-[#12151C] px-4 py-3 text-xs sm:text-sm font-semibold text-brand-300 hover:bg-brand-500/15 transition-colors"
               >
                 Internships
               </Link>
               <Link
                 href="/login"
-                className="rounded-xl border border-[#2F374A] bg-[#1E2432] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#262E40] transition-colors"
+                className="text-center rounded-xl border border-[#2F374A] bg-[#1E2432] px-4 py-3 text-xs sm:text-sm font-semibold text-white hover:bg-[#262E40] transition-colors"
               >
                 Login
               </Link>
             </div>
-            <div className="flex flex-wrap items-center gap-5 pt-2 text-xs text-slate-400">
+
+            <div className="flex flex-wrap items-center gap-5 pt-1 text-xs text-slate-400">
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4 text-emerald-600" /> Instant LMS Access
+                <CheckCircle2 className="h-4 w-4 text-emerald-500" /> Instant LMS Access
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4 text-emerald-600" /> GST Tax Invoice
+                <CheckCircle2 className="h-4 w-4 text-emerald-500" /> GST Tax Invoice
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4 text-emerald-600" /> Public QR Verification
+                <CheckCircle2 className="h-4 w-4 text-emerald-500" /> QR-Verified Certificates
               </span>
             </div>
           </div>
 
           <div className="lg:col-span-5">
-            <div className="rounded-3xl border border-brand-500/20 bg-[#12151C] p-6 shadow-card space-y-5">
-              <div className="flex items-center justify-between border-b border-[#1E2330] pb-4">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-brand-600">
-                    Student Portal Preview
-                  </p>
-                  <h2 className="font-heading text-lg font-bold text-slate-50">
-                    Everything in One Workspace
-                  </h2>
+            <HeroHighlightCarousel />
+          </div>
+        </div>
+      </section>
+
+      {/* 2. ABOUT SPARK DIGITAL ARCHITECTURE (4-column cards with Global Impact amber highlight) */}
+      <section className="py-16 bg-[#0B0D11]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="rounded-3xl border border-[#242936] bg-gradient-to-b from-[#161829]/80 to-[#12151C] p-6 sm:p-10 shadow-card">
+            <div className="text-center max-w-2xl mx-auto mb-10">
+              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-slate-50">
+                About {BRAND_CONFIG.name}
+              </h2>
+              <div className="mx-auto mt-3 h-1 w-20 rounded-full bg-gradient-to-r from-brand-500 to-violet-500" />
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              <div className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-500/15 text-violet-400 mb-4">
+                  <Target className="h-5 w-5" />
                 </div>
-                <GraduationCap className="h-8 w-8 text-brand-600" />
+                <h3 className="font-heading text-base font-bold text-slate-50">Our Mission</h3>
+                <p className="mt-2 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                  Empower students and organizations through practical software architecture,
+                  mentored internships, and transformative learning experiences.
+                </p>
               </div>
-              <div className="grid grid-cols-2 gap-3 text-xs">
-                <div className="rounded-2xl bg-brand-500/15 p-4">
-                  <Video className="h-5 w-5 text-brand-600 mb-2" />
-                  <p className="font-semibold text-slate-50">Guided Video &amp; Labs</p>
-                  <p className="text-slate-400 mt-0.5">Structured weekly tracks</p>
+
+              <div className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-500/15 text-violet-400 mb-4">
+                  <Compass className="h-5 w-5" />
                 </div>
-                <div className="rounded-2xl bg-[#0B0D11] p-4 border border-[#1E2330]">
-                  <FileCheck2 className="h-5 w-5 text-brand-600 mb-2" />
-                  <p className="font-semibold text-slate-50">Project Evaluation</p>
-                  <p className="text-slate-400 mt-0.5">Mentor code &amp; live review</p>
-                </div>
-                <div className="rounded-2xl bg-[#0B0D11] p-4 border border-[#1E2330]">
-                  <QrCode className="h-5 w-5 text-brand-600 mb-2" />
-                  <p className="font-semibold text-slate-50">QR Certificates</p>
-                  <p className="text-slate-400 mt-0.5">Verifiable by employers</p>
-                </div>
-                <div className="rounded-2xl bg-emerald-500/15 p-4">
-                  <Briefcase className="h-5 w-5 text-emerald-600 mb-2" />
-                  <p className="font-semibold text-slate-50">Placement Support</p>
-                  <p className="text-slate-400 mt-0.5">Drives &amp; resume clinics</p>
-                </div>
+                <h3 className="font-heading text-base font-bold text-slate-50">Our Vision</h3>
+                <p className="mt-2 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                  Bridge the gap between campus theory and industry engineering by connecting learners
+                  with real projects and mentor code reviews.
+                </p>
               </div>
-              <Link
-                href="/free-internship-kit"
-                className="block w-full text-center rounded-xl bg-slate-900 py-3 text-xs font-semibold text-white hover:bg-slate-800 transition-colors"
-              >
-                Download Free Internship Starter Kit →
-              </Link>
+
+              {/* Amber-gold highlight card matching reference */}
+              <div className="rounded-2xl border border-amber-500/40 bg-gradient-to-br from-amber-500/15 via-[#171612] to-[#12151C] p-6 shadow-soft">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-500/20 text-amber-400 mb-4">
+                  <Globe2 className="h-5 w-5" />
+                </div>
+                <h3 className="font-heading text-base font-bold text-amber-200">Regional &amp; Global Reach</h3>
+                <p className="mt-2 text-xs sm:text-sm text-amber-100/80 leading-relaxed">
+                  Headquartered in Hazaribag, Jharkhand (Near Vinoba Bhave University), serving
+                  learners remotely across colleges nationwide.
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-500/15 text-violet-400 mb-4">
+                  <BadgeCheck className="h-5 w-5" />
+                </div>
+                <h3 className="font-heading text-base font-bold text-slate-50">Certified Provider</h3>
+                <p className="mt-2 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                  Structured internship documentation, verifiable QR certificates, and transparent
+                  institutional registration placeholders.
+                </p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. ABOUT: MISSION, VISION, GLOBAL IMPACT, CERTIFIED PROVIDER */}
-      <section className="py-16 bg-[#12151C]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="text-xs font-semibold uppercase tracking-wider text-brand-600">
-              About {BRAND_CONFIG.name}
-            </span>
-            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-slate-50 mt-1">
-              Built for Practical Skill Mastery &amp; Academic Trust
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {[
-              {
-                icon: Target,
-                title: "Our Mission",
-                body: "Bridge the gap between university theory and production engineering through hands-on mentored internships.",
-              },
-              {
-                icon: Compass,
-                title: "Our Vision",
-                body: "Make high-quality practical tech mentorship and placement readiness accessible to every college learner.",
-              },
-              {
-                icon: Globe2,
-                title: "Global Impact",
-                body: "Remote-first cohorts connecting students across campuses with real-world toolchains and peer hackathons.",
-              },
-              {
-                icon: BadgeCheck,
-                title: "Certified Provider",
-                body: "Transparent training logs, verifiable QR certificates, and documented corporate registration details.",
-              },
-            ].map((card) => (
-              <div
-                key={card.title}
-                className="rounded-2xl border border-[#242936] bg-[#161A23] p-6 shadow-soft hover:bg-[#12151C] hover:border-brand-500/30 transition-all"
-              >
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500/15 text-brand-400 mb-4">
-                  <card.icon className="h-5 w-5" />
-                </div>
-                <h3 className="font-heading text-base font-bold text-slate-50">{card.title}</h3>
-                <p className="mt-2 text-sm text-slate-400 leading-relaxed">{card.body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 3. PARTNER / NETWORK LOGO SLIDER */}
-      <section aria-label="Ecosystem and Partner Network" className="py-8 bg-[#0B0D11] border-y border-[#242936] overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 mb-4 text-center">
-          <p className="text-xs font-semibold uppercase tracking-widest text-slate-400">
-            Academic &amp; Industry Collaboration Network
-          </p>
+      {/* 3. OUR WORKFORCE & DEVELOPMENT NETWORK */}
+      <section aria-label="Our Workforce and Development Network" className="py-10 bg-[#0B0D11] border-y border-[#242936] overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 mb-5 text-center">
+          <h2 className="font-heading text-lg sm:text-xl font-bold text-slate-100">
+            Our Workforce &amp; Development Network
+          </h2>
         </div>
         <div className="overflow-hidden">
           <div className="animate-marquee gap-4">
@@ -303,7 +316,7 @@ export default async function HomePage() {
                 key={`${name}-${idx}`}
                 className="mx-2 flex items-center gap-2 rounded-xl border border-[#242936] bg-[#12151C] px-5 py-3 text-xs font-semibold text-slate-300 shadow-sm whitespace-nowrap"
               >
-                <Building2 className="h-4 w-4 text-brand-600" />
+                <Building2 className="h-4 w-4 text-brand-400" />
                 {name}
               </div>
             ))}
@@ -311,328 +324,378 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 4. TWO CTA BUTTONS: PLACEMENT DRIVE REGISTRATION + PROJECT SUBMISSION MEETING */}
+      {/* 4. QUICK ACTION BUTTONS: PLACEMENT DRIVE REGISTRATION + PROJECT SUBMISSION MEETING */}
       <ProjectMeetingSection />
 
-      {/* 5. APPROVAL BANNER (Honest, verifiable placeholder banner) */}
-      <section aria-label="Approvals and registrations" className="py-6 bg-[#12151C] border-b border-[#242936]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-2xl border border-brand-500/30 bg-brand-500/10 px-5 py-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-            <div className="flex items-start gap-3">
-              <ShieldCheck className="h-6 w-6 text-brand-400 shrink-0 mt-0.5" />
-              <div>
-                <p className="text-sm font-bold text-slate-50">
-                  Verified Registration &amp; Institutional Compliance
-                </p>
-                <p className="text-xs text-slate-400 mt-0.5">
-                  Approved / Registered Under: {BRAND_CONFIG.accreditation.companyRegistrationId} •{" "}
-                  {BRAND_CONFIG.accreditation.approvalId} • {BRAND_CONFIG.accreditation.isoNumber}
-                </p>
-              </div>
-            </div>
-            <Link
-              href="/about#accreditation"
-              className="text-xs font-semibold text-brand-400 hover:underline shrink-0"
-            >
-              View Verification Details →
-            </Link>
-          </div>
+      {/* 5. HONEST APPROVAL / CREDENTIAL BANNER */}
+      <section aria-label="Training credentials and standards" className="py-8 bg-[#0B0D11]">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-2">
+          <p className="text-xs font-semibold uppercase tracking-widest text-slate-400">
+            Structured Internship Training Standards
+          </p>
+          <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-brand-400">
+            Verified Registration &amp; Quality Tracks
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-400 max-w-3xl mx-auto">
+            Enroll directly with zero complicated steps — complete your lessons, submit your
+            project, and receive your QR-verified certificate. ({BRAND_CONFIG.accreditation.companyRegistrationId})
+          </p>
         </div>
       </section>
 
       {/* 6. FEATURED INTERNSHIPS GRID WITH PAGINATION */}
       <FeaturedInternshipsGrid courses={featuredCourses} />
 
-      {/* 7. INLINE SIGN-IN CARD */}
+      {/* 7. ACCREDITATION & TRUST BADGE CAROUSEL */}
+      <section className="py-12 bg-[#0B0D11] border-y border-[#242936]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {ACCREDITATION_SLIDES.map((badge) => (
+              <div
+                key={badge.title}
+                className="flex items-start gap-3 rounded-2xl border border-[#242936] bg-[#12151C] p-5 shadow-soft"
+              >
+                <BadgeCheck className="h-5 w-5 text-brand-400 shrink-0 mt-0.5" />
+                <div>
+                  <h3 className="font-heading text-sm font-bold text-slate-50">{badge.title}</h3>
+                  <p className="text-xs text-slate-400 mt-1">{badge.caption}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 8. RESOURCE ECOSYSTEM MARQUEE BANNER (DB-DRIVEN) */}
       <section className="py-14 bg-[#0B0D11]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <div className="rounded-3xl border border-sky-500/30 bg-gradient-to-r from-[#0F1E3A] via-[#121829] to-[#171933] p-6 sm:p-10 shadow-card overflow-hidden">
+            <div className="text-center mb-8">
+              <span className="font-heading text-xl sm:text-2xl font-extrabold uppercase tracking-wider bg-gradient-to-r from-sky-400 to-indigo-400 bg-clip-text text-transparent">
+                Resource Ecosystem
+              </span>
+            </div>
+
+            <div className="overflow-hidden">
+              <div className="animate-marquee gap-5">
+                {[...ecosystemItems, ...ecosystemItems].map((item, idx) => (
+                  <div
+                    key={`${item.label}-${idx}`}
+                    className="mx-2 min-w-[220px] rounded-2xl border border-[#283247] bg-[#12151C] p-6 text-center shadow-soft"
+                  >
+                    <p className="font-heading text-3xl font-extrabold text-sky-400">
+                      <AnimatedCounter value={item.value} suffix={item.suffix} />
+                    </p>
+                    <p className="mt-2 text-xs font-semibold text-slate-300">{item.label}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* 9. LIVE COUNT STATS (DB-DRIVEN with green LIVE COUNT pills) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            <div className="rounded-2xl border border-[#242936] bg-[#12151C] p-7 text-center shadow-card">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-400">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                Live Count
+              </span>
+              <p className="font-heading text-4xl sm:text-5xl font-extrabold text-slate-50 mt-3">
+                <AnimatedCounter value={metrics.stats.totalInterns} />
+              </p>
+              <p className="text-xs font-bold uppercase tracking-widest text-sky-400 mt-2">
+                Total Interns
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-[#242936] bg-[#12151C] p-7 text-center shadow-card">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-400">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                Live Count
+              </span>
+              <p className="font-heading text-4xl sm:text-5xl font-extrabold text-slate-50 mt-3">
+                <AnimatedCounter value={metrics.stats.certificatesIssued} />
+              </p>
+              <p className="text-xs font-bold uppercase tracking-widest text-sky-400 mt-2">
+                Certifications Issued
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 10. INTERNSHIP BENEFITS (3x2 grid + full-width amber guarantee card) */}
+      <section className="py-14 bg-[#0B0D11]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="rounded-3xl border border-[#242936] bg-gradient-to-b from-[#17162A]/80 to-[#12151C] p-6 sm:p-10 shadow-card space-y-6">
+            <div className="text-center">
+              <h2 className="font-heading text-xl sm:text-2xl font-extrabold uppercase tracking-wide text-violet-300">
+                {BRAND_CONFIG.name} Internship Benefits
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {BENEFITS.map((b) => (
+                <div
+                  key={b.title}
+                  className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft"
+                >
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-500/15 text-violet-400 mb-4">
+                    <b.icon className="h-5 w-5" />
+                  </div>
+                  <h3 className="font-heading text-base font-bold text-slate-50">{b.title}</h3>
+                  <p className="mt-2 text-xs sm:text-sm text-slate-400 leading-relaxed">{b.desc}</p>
+                </div>
+              ))}
+            </div>
+
+            {/* Full-width amber Satisfaction & Refund Guarantee card */}
+            <div className="rounded-2xl border border-amber-500/40 bg-gradient-to-r from-amber-500/15 via-[#19160E] to-[#12151C] p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div className="flex items-start gap-4">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/20 text-amber-400 shrink-0">
+                  <ShieldCheck className="h-6 w-6" />
+                </div>
+                <div>
+                  <h3 className="font-heading text-lg font-bold text-amber-200">
+                    100% Satisfaction &amp; Refund Guarantee
+                  </h3>
+                  <p className="text-xs sm:text-sm text-amber-100/80 mt-1">
+                    If you aren&apos;t satisfied with the program quality, we offer a transparent
+                    One Click Refund policy with live status tracking.
+                  </p>
+                </div>
+              </div>
+              <Link
+                href="/refund"
+                className="shrink-0 rounded-xl bg-amber-500 px-5 py-2.5 text-xs font-bold text-slate-950 hover:bg-amber-400 transition-colors"
+              >
+                Refund Portal →
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 11. INLINE SIGN-IN CARD */}
+      <section className="py-10 bg-[#0B0D11]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <InlineSignInCard />
         </div>
       </section>
 
-      {/* 8. TRUST BADGE ROW WITH CAPTIONS */}
-      <section className="py-12 bg-[#12151C] border-y border-[#242936]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {TRUST_BADGES.map((badge) => (
-            <div
-              key={badge.title}
-              className="flex items-start gap-3 rounded-2xl border border-[#242936] p-4 bg-[#161A23]"
-            >
-              <BadgeCheck className="h-5 w-5 text-brand-600 shrink-0 mt-0.5" />
-              <div>
-                <h3 className="font-heading text-sm font-bold text-slate-50">{badge.title}</h3>
-                <p className="text-xs text-slate-400 mt-0.5">{badge.caption}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* 9. RESOURCE ECOSYSTEM ANIMATED COUNTERS (DB-DRIVEN) */}
-      <section className="py-14 bg-slate-900 text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-10">
-            <span className="text-xs font-semibold uppercase tracking-wider text-brand-400">
-              Resource Ecosystem
-            </span>
-            <h2 className="font-heading text-2xl sm:text-3xl font-bold mt-1">
-              Curated Learning Infrastructure
-            </h2>
-          </div>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
-            {[
-              { label: "Active Instructors & Mentors", value: metrics.ecosystem.instructors, suffix: "" },
-              { label: "GB Structured Study Material", value: metrics.ecosystem.materialGb, suffix: " GB" },
-              { label: "Published Courses & Internships", value: metrics.ecosystem.courses, suffix: "" },
-              { label: "Curated Libraries & Toolkits", value: metrics.ecosystem.libraries, suffix: "" },
-            ].map((item) => (
-              <div
-                key={item.label}
-                className="rounded-2xl border border-slate-800 bg-slate-800/50 p-6 text-center"
-              >
-                <p className="font-heading text-3xl sm:text-4xl font-extrabold text-brand-400">
-                  <AnimatedCounter value={item.value} suffix={item.suffix} />
-                </p>
-                <p className="mt-2 text-xs sm:text-sm text-slate-300">{item.label}</p>
-              </div>
-            ))}
-          </div>
-
-          {/* 10. LIVE STATS COUNTERS (DB-DRIVEN) */}
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-3xl mx-auto">
-            <div className="rounded-2xl border border-brand-500/30 bg-brand-950/60 p-6 text-center">
-              <p className="text-xs font-semibold uppercase tracking-wider text-brand-300">
-                Live Database Count
-              </p>
-              <p className="font-heading text-3xl sm:text-4xl font-extrabold text-white mt-1">
-                <AnimatedCounter value={metrics.stats.totalInterns} />
-              </p>
-              <p className="text-sm text-slate-300 mt-1">Total Enrolled Interns</p>
-            </div>
-            <div className="rounded-2xl border border-emerald-500/30 bg-emerald-950/40 p-6 text-center">
-              <p className="text-xs font-semibold uppercase tracking-wider text-emerald-300">
-                Live Database Count
-              </p>
-              <p className="font-heading text-3xl sm:text-4xl font-extrabold text-white mt-1">
-                <AnimatedCounter value={metrics.stats.certificatesIssued} />
-              </p>
-              <p className="text-sm text-slate-300 mt-1">Verified Certificates Issued</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 11. BENEFITS GRID */}
-      <section className="py-16 bg-[#0B0D11]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="text-xs font-semibold uppercase tracking-wider text-brand-600">
-              Why Choose {BRAND_CONFIG.name}
-            </span>
-            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-slate-50 mt-1">
-              Designed Around Student Outcomes
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {BENEFITS.map((b) => (
-              <div
-                key={b.title}
-                className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft hover:shadow-card transition-shadow"
-              >
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500/15 text-brand-600 mb-4">
-                  <b.icon className="h-5 w-5" />
-                </div>
-                <h3 className="font-heading text-base font-bold text-slate-50">{b.title}</h3>
-                <p className="mt-2 text-sm text-slate-400 leading-relaxed">{b.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 12. CERTIFICATE SHOWCASE */}
-      <section className="py-16 bg-[#12151C] border-y border-[#242936]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-6 space-y-5">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-500/15 px-3 py-1 text-xs font-semibold text-brand-400">
-              <Award className="h-3.5 w-3.5" /> Tamper-Evident Credentials
-            </span>
+      {/* 12. COMPLETION CERTIFICATES (Side-by-side sample previews + gradient Demo Certificates & Free Kit buttons) */}
+      <section className="py-16 bg-[#0B0D11] border-y border-[#242936]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          <div className="text-center max-w-2xl mx-auto space-y-2">
             <h2 className="font-heading text-2xl sm:text-3xl font-bold text-slate-50">
-              QR-Verified Internship &amp; Training Certificates
+              Completion Certificates
             </h2>
-            <p className="text-sm sm:text-base text-slate-400 leading-relaxed">
-              Every certificate carries a unique verification ID and scannable QR code linked to our
-              public registry so colleges and recruiters can confirm authenticity in seconds.
+            <p className="text-sm text-slate-400">
+              Tamper-evident internship and training credentials with unique verification IDs &amp; QR codes.
             </p>
-            <div className="flex flex-wrap items-center gap-3">
-              <Link
-                href="/verify-certificate"
-                className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-5 py-3 text-sm font-semibold text-white hover:bg-brand-700"
-              >
-                <QrCode className="h-4 w-4" />
-                Verified Certificates
-              </Link>
-              <Link
-                href="/demo-certificates"
-                className="rounded-xl border border-[#242936] bg-[#12151C] px-5 py-3 text-sm font-semibold text-slate-200 hover:bg-[#0B0D11]"
-              >
-                Demo Certificates
-              </Link>
-              <Link
-                href="/free-internship-kit"
-                className="rounded-xl border border-brand-500/30 bg-brand-500/15 px-5 py-3 text-sm font-semibold text-brand-400 hover:bg-brand-500/25"
-              >
-                Free Internship Kit
-              </Link>
-            </div>
           </div>
 
-          <div className="lg:col-span-6">
-            <div className="rounded-2xl border-4 border-brand-600 bg-gradient-to-br from-[#12151C] to-[#0F172A] p-6 sm:p-8 shadow-card">
-              <div className="flex items-center justify-between border-b border-brand-500/20 pb-4">
-                <div>
-                  <p className="font-heading text-xs font-bold uppercase tracking-widest text-brand-400">
-                    {BRAND_CONFIG.name}
+          {/* 2 Side-by-Side Certificate Preview Cards */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {[
+              {
+                title: "Internship Completion Certificate",
+                student: "Ananya Verma",
+                course: "Full Stack TypeScript SaaS Internship",
+                code: "CERT-2026-DEMO01",
+                badge: "INTERNSHIP SAMPLE",
+              },
+              {
+                title: "Training & Capstone Evaluation Certificate",
+                student: "Rohan Mehta (Sample)",
+                course: "Generative AI, RAG & LLM App Engineering",
+                code: "CERT-2026-DEMO02",
+                badge: "TRAINING SAMPLE",
+              },
+            ].map((sample) => (
+              <div
+                key={sample.code}
+                className="rounded-2xl border-2 border-brand-500/60 bg-gradient-to-br from-[#12151C] to-[#0F172A] p-6 sm:p-8 shadow-card"
+              >
+                <div className="flex items-center justify-between border-b border-brand-500/20 pb-4">
+                  <div>
+                    <p className="font-heading text-xs font-bold uppercase tracking-widest text-brand-400">
+                      {BRAND_CONFIG.name}
+                    </p>
+                    <p className="text-base sm:text-lg font-heading font-extrabold text-slate-50 mt-0.5">
+                      {sample.title}
+                    </p>
+                  </div>
+                  <span className="rounded-lg bg-brand-500/20 px-2.5 py-1 text-[10px] font-bold text-brand-300">
+                    {sample.badge}
+                  </span>
+                </div>
+                <div className="py-5 space-y-1.5">
+                  <p className="text-xs text-slate-400">This certifies that</p>
+                  <p className="font-heading text-2xl font-bold text-brand-400">{sample.student}</p>
+                  <p className="text-xs text-slate-400">
+                    successfully completed practical training &amp; project evaluation in{" "}
+                    <span className="font-semibold text-slate-50">{sample.course}</span>
                   </p>
-                  <p className="text-lg font-heading font-extrabold text-slate-50 mt-0.5">
-                    Certificate of Internship Completion
-                  </p>
                 </div>
-                <span className="rounded-lg bg-brand-500/20 px-2.5 py-1 text-[10px] font-bold text-brand-300">
-                  SAMPLE
-                </span>
+                <div className="flex items-center justify-between pt-4 border-t border-brand-500/20 text-xs text-slate-400">
+                  <span className="font-mono">ID: {sample.code}</span>
+                  <Link
+                    href={`/verify-certificate?code=${sample.code}`}
+                    className="font-semibold text-brand-400 hover:underline"
+                  >
+                    Verify Online →
+                  </Link>
+                </div>
               </div>
-              <div className="py-5 space-y-2">
-                <p className="text-xs text-slate-400">This certifies that</p>
-                <p className="font-heading text-2xl font-bold text-brand-400">Ananya Verma</p>
-                <p className="text-xs text-slate-400">
-                  successfully completed practical training &amp; capstone evaluation in{" "}
-                  <span className="font-semibold text-slate-50">
-                    Full Stack TypeScript SaaS Internship
-                  </span>
-                </p>
-              </div>
-              <div className="flex items-center justify-between pt-4 border-t border-brand-500/20 text-xs text-slate-400">
-                <span>ID: CERT-2026-DEMO01</span>
-                <Link
-                  href="/verify-certificate?code=CERT-2026-DEMO01"
-                  className="font-semibold text-brand-600 hover:underline"
-                >
-                  Verify Sample →
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 13. STUDENT HELPLINE CARD + 14. ACCREDITATION CARD */}
-      <section className="py-14 bg-[#0B0D11]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {/* 13. Student Helpline */}
-          <div className="rounded-2xl border border-emerald-500/30 bg-[#12151C] p-6 sm:p-8 shadow-soft flex flex-col justify-between gap-5">
-            <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-400">
-                <MessageCircle className="h-3.5 w-3.5" /> 24/7 Student Helpline
-              </span>
-              <h2 className="font-heading text-2xl font-bold text-slate-50 mt-3">
-                Need Guidance Choosing an Internship?
-              </h2>
-              <p className="text-sm text-slate-400 mt-2 leading-relaxed">
-                Chat directly with our academic counselors on WhatsApp for syllabus guidance,
-                college NOC letters, group enrollments, or technical support.
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-3">
-              <a
-                href={getWhatsAppUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white hover:bg-emerald-700"
-              >
-                <MessageCircle className="h-4 w-4" /> Chat on WhatsApp Now
-              </a>
-              <Link
-                href="/contact"
-                className="rounded-xl border border-[#242936] px-5 py-3 text-sm font-semibold text-slate-300 hover:bg-[#0B0D11]"
-              >
-                Contact Form
-              </Link>
-            </div>
+            ))}
           </div>
 
-          {/* 14. Accreditation Card */}
-          <div className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 sm:p-8 shadow-soft flex flex-col justify-between gap-5">
-            <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-500/15 px-3 py-1 text-xs font-semibold text-brand-400">
-                <ShieldCheck className="h-3.5 w-3.5" /> Official Accreditation &amp; IDs
-              </span>
-              <h2 className="font-heading text-2xl font-bold text-slate-50 mt-3">
-                Transparent Institutional Credentials
-              </h2>
-              <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                <div className="rounded-xl bg-[#0B0D11] p-3 border border-[#1E2330]">
-                  <span className="text-slate-400 block">Company ID</span>
-                  <span className="font-semibold text-slate-50">
-                    {BRAND_CONFIG.accreditation.companyRegistrationId}
-                  </span>
-                </div>
-                <div className="rounded-xl bg-[#0B0D11] p-3 border border-[#1E2330]">
-                  <span className="text-slate-400 block">Approval ID</span>
-                  <span className="font-semibold text-slate-50">
-                    {BRAND_CONFIG.accreditation.approvalId}
-                  </span>
-                </div>
-                <div className="rounded-xl bg-[#0B0D11] p-3 border border-[#1E2330]">
-                  <span className="text-slate-400 block">ISO Certification</span>
-                  <span className="font-semibold text-slate-50">
-                    {BRAND_CONFIG.accreditation.isoNumber}
-                  </span>
-                </div>
-                <div className="rounded-xl bg-[#0B0D11] p-3 border border-[#1E2330]">
-                  <span className="text-slate-400 block">Education Partner</span>
-                  <span className="font-semibold text-slate-50">
-                    {BRAND_CONFIG.accreditation.educationPartner}
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 15. REFER & EARN BANNER */}
-      <section className="py-12 bg-[#12151C]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl bg-gradient-to-r from-slate-900 via-brand-900 to-brand-700 p-8 sm:p-10 text-white shadow-card flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-            <div className="space-y-2 max-w-2xl">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#12151C]/15 px-3 py-1 text-xs font-semibold text-brand-100">
-                <Gift className="h-3.5 w-3.5" /> Student Referral Program
-              </span>
-              <h2 className="font-heading text-2xl sm:text-3xl font-bold">
-                Refer Peers &amp; Earn {formatINR(metrics.referralRewardInr)} Per Successful Enrollment
-              </h2>
-              <p className="text-sm text-brand-100">
-                Share your unique referral link from your Student Dashboard and withdraw wallet
-                earnings directly via UPI or bank transfer.
-              </p>
-            </div>
+          <div className="text-center">
             <Link
-              href="/refer-and-earn"
-              className="shrink-0 rounded-xl bg-white px-6 py-3.5 text-sm font-semibold text-brand-400 hover:bg-brand-500/15 transition-colors"
+              href="/verify-certificate"
+              className="inline-flex items-center gap-2 text-xs font-semibold text-brand-400 hover:underline"
             >
-              Start Referring →
+              <QrCode className="h-4 w-4" /> Verify Any Certificate Online
+            </Link>
+          </div>
+
+          {/* Gradient CTA pair matching reference */}
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <Link
+              href="/demo-certificates"
+              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-indigo-600 to-violet-600 px-7 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-white shadow-card hover:opacity-95 transition-opacity"
+            >
+              <Award className="h-4 w-4" /> Demo Certificates
+            </Link>
+            <Link
+              href="/free-internship-kit"
+              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-sky-600 to-cyan-500 px-7 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-white shadow-card hover:opacity-95 transition-opacity"
+            >
+              <Box className="h-4 w-4" /> Free Internship Kit
             </Link>
           </div>
         </div>
       </section>
 
+      {/* 13. STUDENT HELPLINE (24/7) + 14. AUTHORIZED TRAINING PARTNER */}
+      <section className="py-14 bg-[#0B0D11]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          {/* Student Helpline Card */}
+          <div className="max-w-2xl mx-auto rounded-3xl border border-emerald-500/30 bg-[#12151C] p-8 text-center shadow-card space-y-4">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-400">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              System Online
+            </span>
+            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-slate-50">
+              Student Helpline (24/7)
+            </h2>
+            <p className="text-sm text-slate-400">
+              Instant WhatsApp assistance for syllabus selection, college NOC letters, and technical support.
+            </p>
+            <div className="pt-2">
+              <a
+                href={getWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 rounded-full bg-emerald-600 px-7 py-3.5 text-sm font-bold text-white shadow-lg hover:bg-emerald-500 transition-colors"
+              >
+                <MessageCircle className="h-5 w-5" /> {BRAND_CONFIG.supportPhone}
+              </a>
+            </div>
+          </div>
+
+          {/* Authorized Training Partner / Accreditation 2x2 Card */}
+          <div className="rounded-3xl border border-[#242936] bg-[#12151C] p-6 sm:p-10 shadow-card space-y-6">
+            <div className="text-center space-y-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-400">
+                ✓ Registration &amp; Verification
+              </span>
+              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-slate-50">
+                Authorized Training Partner Credentials
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {[
+                {
+                  icon: ShieldCheck,
+                  label: "Company Registration / NCS ID",
+                  value: BRAND_CONFIG.accreditation.companyRegistrationId,
+                  pill: "✓ GOVT. REG PLACEHOLDER",
+                },
+                {
+                  icon: FileCheck2,
+                  label: "Institutional Approval ID",
+                  value: BRAND_CONFIG.accreditation.approvalId,
+                  pill: "✓ APPROVAL PLACEHOLDER",
+                },
+                {
+                  icon: Award,
+                  label: "ISO Certificate No.",
+                  value: BRAND_CONFIG.accreditation.isoNumber,
+                  pill: "✓ QUALITY STANDARD",
+                },
+                {
+                  icon: BookOpen,
+                  label: "Education Partner",
+                  value: BRAND_CONFIG.accreditation.educationPartner,
+                  pill: "EDU PARTNER",
+                },
+              ].map((cred) => (
+                <div
+                  key={cred.label}
+                  className="rounded-2xl border border-[#242936] bg-[#161922] p-5 flex items-start justify-between gap-4"
+                >
+                  <div className="flex items-start gap-3">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-500/15 text-brand-400 shrink-0">
+                      <cred.icon className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <p className="text-xs text-slate-400">{cred.label}</p>
+                      <p className="font-heading text-sm font-bold text-slate-100 mt-0.5">
+                        {cred.value}
+                      </p>
+                    </div>
+                  </div>
+                  <span className="shrink-0 rounded-full bg-emerald-500/15 px-2.5 py-1 text-[10px] font-bold text-emerald-400">
+                    {cred.pill}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* 15. REFER & EARN AMBER BANNER */}
+          <Link
+            href="/refer-and-earn"
+            className="group rounded-3xl bg-gradient-to-r from-amber-600 via-orange-600 to-amber-500 p-6 sm:p-8 text-white shadow-card flex items-center justify-between gap-6 hover:brightness-105 transition-all"
+          >
+            <div className="flex items-center gap-4">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/20 shrink-0">
+                <Gift className="h-6 w-6" />
+              </div>
+              <div>
+                <h2 className="font-heading text-xl sm:text-2xl font-extrabold">
+                  Refer &amp; Earn {formatINR(metrics.referralRewardInr)}
+                </h2>
+                <p className="text-xs sm:text-sm text-amber-50 mt-0.5">
+                  Get rewarded instantly after every successful internship enrollment!
+                </p>
+              </div>
+            </div>
+            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-orange-600 shrink-0 group-hover:translate-x-1 transition-transform">
+              <ChevronRight className="h-5 w-5" />
+            </span>
+          </Link>
+        </div>
+      </section>
+
       {/* 16. HOW IT WORKS + TESTIMONIALS + FAQ + BLOG */}
-      {/* How It Works */}
-      <section className="py-16 bg-[#0B0D11] border-t border-[#242936]">
+      <section className="py-14 bg-[#0B0D11] border-t border-[#242936]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
-            <span className="text-xs font-semibold uppercase tracking-wider text-brand-600">
+            <span className="text-xs font-semibold uppercase tracking-wider text-brand-400">
               Simple 4-Step Journey
             </span>
             <h2 className="font-heading text-2xl sm:text-3xl font-bold text-slate-50 mt-1">
@@ -645,12 +708,10 @@ export default async function HomePage() {
                 key={item.step}
                 className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft"
               >
-                <span className="font-heading text-2xl font-extrabold text-brand-600">
+                <span className="font-heading text-2xl font-extrabold text-brand-400">
                   {item.step}
                 </span>
-                <h3 className="font-heading text-lg font-bold text-slate-50 mt-2">
-                  {item.title}
-                </h3>
+                <h3 className="font-heading text-lg font-bold text-slate-50 mt-2">{item.title}</h3>
                 <p className="text-sm text-slate-400 mt-1.5">{item.desc}</p>
               </div>
             ))}
@@ -658,11 +719,10 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="py-16 bg-[#12151C]">
+      <section className="py-14 bg-[#0B0D11]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
-            <span className="text-xs font-semibold uppercase tracking-wider text-brand-600">
+            <span className="text-xs font-semibold uppercase tracking-wider text-brand-400">
               Learner Stories
             </span>
             <h2 className="font-heading text-2xl sm:text-3xl font-bold text-slate-50 mt-1">
@@ -673,7 +733,7 @@ export default async function HomePage() {
             {testimonials.map((t) => (
               <div
                 key={t.id}
-                className="rounded-2xl border border-[#242936] bg-[#161A23] p-6 shadow-soft flex flex-col justify-between"
+                className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center gap-1 text-amber-400 mb-3">
@@ -683,7 +743,7 @@ export default async function HomePage() {
                   </div>
                   <p className="text-sm text-slate-300 leading-relaxed">&ldquo;{t.quote}&rdquo;</p>
                 </div>
-                <div className="mt-5 pt-4 border-t border-[#242936]">
+                <div className="mt-5 pt-4 border-t border-[#1E2330]">
                   <p className="font-heading text-sm font-bold text-slate-50">{t.name}</p>
                   <p className="text-xs text-slate-400">
                     {t.role} • {t.collegeOrCompany}
@@ -695,11 +755,10 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* FAQ */}
-      <section className="py-16 bg-[#0B0D11] border-y border-[#242936]">
+      <section className="py-14 bg-[#0B0D11] border-y border-[#242936]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
-            <span className="text-xs font-semibold uppercase tracking-wider text-brand-600">
+            <span className="text-xs font-semibold uppercase tracking-wider text-brand-400">
               Common Questions
             </span>
             <h2 className="font-heading text-2xl sm:text-3xl font-bold text-slate-50 mt-1">
@@ -710,19 +769,18 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Blog */}
-      <section className="py-16 bg-[#12151C]">
+      <section className="py-14 bg-[#0B0D11]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-end justify-between mb-8">
             <div>
-              <span className="text-xs font-semibold uppercase tracking-wider text-brand-600">
+              <span className="text-xs font-semibold uppercase tracking-wider text-brand-400">
                 Career Resources
               </span>
               <h2 className="font-heading text-2xl sm:text-3xl font-bold text-slate-50 mt-1">
                 Latest from Our Blog
               </h2>
             </div>
-            <Link href="/blog" className="text-xs font-semibold text-brand-600 hover:underline">
+            <Link href="/blog" className="text-xs font-semibold text-brand-400 hover:underline">
               View all articles →
             </Link>
           </div>
@@ -731,7 +789,7 @@ export default async function HomePage() {
               <Link
                 key={post.id}
                 href={`/blog/${post.slug}`}
-                className="group rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft hover:shadow-card hover:border-brand-500/30 transition-all flex flex-col justify-between"
+                className="group rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft hover:shadow-card hover:border-brand-500/40 transition-all flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between text-xs text-slate-400 mb-3">
@@ -740,7 +798,7 @@ export default async function HomePage() {
                     </span>
                     <span>{post.readTimeMinutes} min read</span>
                   </div>
-                  <h3 className="font-heading text-base font-bold text-slate-50 group-hover:text-brand-600">
+                  <h3 className="font-heading text-base font-bold text-slate-50 group-hover:text-brand-400">
                     {post.title}
                   </h3>
                   <p className="mt-2 text-xs text-slate-400 line-clamp-3">{post.excerpt}</p>

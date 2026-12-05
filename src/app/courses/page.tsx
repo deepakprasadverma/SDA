@@ -10,7 +10,12 @@ export const metadata = {
     "Explore structured certification courses, practical training tracks, and placement preparation bundles.",
 };
 
-export default async function CoursesPage() {
+export default async function CoursesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string }>;
+}) {
+  const { q } = await searchParams;
   let courses: Awaited<ReturnType<typeof prisma.course.findMany<{ include: { category: true; instructor: true } }>>> = [];
   let categories: Awaited<ReturnType<typeof prisma.category.findMany>> = [];
 
@@ -32,6 +37,7 @@ export default async function CoursesPage() {
     <CatalogExplorer
       courses={courses}
       categories={categories}
+      initialQuery={q || ""}
       heading="All Courses & Internship Programs"
       subheading="Practical, mentor-reviewed training programs built for college students and job seekers."
     />
