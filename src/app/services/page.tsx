@@ -84,7 +84,7 @@ const TRAINING_SERVICES = [
 export default function ServicesPage() {
   return (
     <div className="py-14 bg-[#0B0D11]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+      <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10 space-y-14">
         <div className="max-w-3xl space-y-3">
           <span className="text-xs font-semibold uppercase tracking-wider text-brand-400">
             IT Consultancy &amp; Technical Training

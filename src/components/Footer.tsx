@@ -26,7 +26,7 @@ const PAGES_LINKS = [
 export function Footer() {
   return (
     <footer className="bg-[#07080B] text-slate-300 border-t border-[#242936]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10 py-14">
         {/* Two-half structure matching reference layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           {/* Left 6 cols: Brand + 3 Offices + Official Registration IDs */}

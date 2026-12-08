@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Poppins } from "next/font/google";
 import "./globals.css";
 import { BRAND_CONFIG } from "@/config/brand";
@@ -20,6 +20,14 @@ const poppins = Poppins({
   variable: "--font-poppins",
   display: "swap",
 });
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  viewportFit: "cover",
+  themeColor: "#0B0D11",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(BRAND_CONFIG.siteUrl),
@@ -51,7 +59,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${poppins.variable}`}>
-      <body className="min-h-screen flex flex-col font-sans bg-[#0B0D11] text-slate-100">
+      <body className="min-h-[100dvh] w-full overflow-x-hidden flex flex-col font-sans bg-[#0B0D11] text-slate-100">
         <Providers>
           <a
             href="#main-content"
@@ -60,7 +68,7 @@ export default function RootLayout({
             Skip to main content
           </a>
           <Header />
-          <main id="main-content" className="flex-1">
+          <main id="main-content" className="flex-1 w-full overflow-x-hidden">
             {children}
           </main>
           <Footer />

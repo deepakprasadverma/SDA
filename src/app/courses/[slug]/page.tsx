@@ -60,7 +60,7 @@ export default async function CourseDetailPage({
     <div className="bg-[#0B0D11] pb-16">
       {/* Dark blue hero header */}
       <section className="bg-slate-900 text-white py-12 border-b border-slate-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-8 space-y-4">
             <div className="flex flex-wrap items-center gap-2 text-xs">
               <Link href="/internships" className="text-brand-300 hover:underline">
@@ -172,7 +172,7 @@ export default async function CourseDetailPage({
       </section>
 
       {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10 mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
         <div className="lg:col-span-8 space-y-8">
           {/* Overview & Outcomes */}
           <section className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft space-y-4">
@@ -349,7 +349,7 @@ export default async function CourseDetailPage({
 
       {/* Related Courses */}
       {related.length > 0 && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-14">
+        <section className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10 mt-14">
           <h2 className="font-heading text-2xl font-bold text-slate-50 mb-6">
             Related Programs in {course.category.name}
           </h2>

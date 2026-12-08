@@ -202,8 +202,8 @@ export default function StudentDashboardPage() {
   const referralUrl = `${BRAND_CONFIG.siteUrl}/register?ref=${data.user.referralCode}`;
 
   return (
-    <div className="min-h-[80vh] bg-[#0B0D11] py-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+    <div className="min-h-[calc(100dvh-70px)] bg-[#0B0D11] py-6 sm:py-8">
+      <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10 space-y-6">
         {/* Top bar */}
         <div className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
@@ -228,7 +228,7 @@ export default function StudentDashboardPage() {
         </div>
 
         {/* Navigation Tabs */}
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap gap-2 pb-1">
           {[
             { id: "courses" as const, label: "My Courses & LMS", icon: BookOpen },
             { id: "tasks" as const, label: "Internship Tasks & Offer / LOR", icon: Rocket },
@@ -242,7 +242,7 @@ export default function StudentDashboardPage() {
               key={t.id}
               type="button"
               onClick={() => setTab(t.id)}
-              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition-colors ${
+              className={`shrink-0 whitespace-nowrap inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition-colors ${
                 tab === t.id
                   ? "bg-brand-600 text-white shadow-sm"
                   : "border border-[#242936] bg-[#12151C] text-slate-300 hover:bg-[#1A1E29]"

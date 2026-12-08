@@ -27,7 +27,7 @@ export default async function InstructorProfilePage({
 
   return (
     <div className="py-12 bg-[#0B0D11]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10 space-y-10">
         <div className="rounded-3xl border border-[#242936] bg-[#12151C] p-6 sm:p-10 shadow-soft flex flex-col md:flex-row items-start gap-8">
           <div className="flex h-24 w-24 items-center justify-center rounded-3xl bg-brand-600 text-white font-heading text-3xl font-extrabold shrink-0">
             {instructor.name.slice(0, 2).toUpperCase()}

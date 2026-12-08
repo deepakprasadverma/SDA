@@ -307,7 +307,7 @@ export function InternshipTasksSection({
       </div>
 
       {/* 2. Sequential Task Selector Pills */}
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap gap-2 pb-1">
         {tasks.map((t) => {
           const unlocked = isTaskUnlocked(t);
           const done = completedTaskIds.has(t.id);
@@ -317,7 +317,7 @@ export function InternshipTasksSection({
               key={t.id}
               type="button"
               onClick={() => handleTaskSelect(t)}
-              className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-semibold transition-all ${
+              className={`shrink-0 whitespace-nowrap inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-semibold transition-all ${
                 active
                   ? "border-brand-500 bg-brand-600 text-white shadow-sm"
                   : unlocked

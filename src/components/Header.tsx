@@ -57,22 +57,22 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-[#242936] bg-[#0E1015]/95 backdrop-blur-md">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex h-[74px] items-center justify-between gap-4">
+      <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10">
+        <div className="flex h-[70px] sm:h-[74px] items-center justify-between gap-2 sm:gap-4">
           {/* Left: Brand + Search */}
-          <div className="flex items-center gap-4 min-w-0">
+          <div className="flex items-center gap-3 sm:gap-4 min-w-0">
             <Link
               href="/"
-              className="flex items-center gap-2.5 shrink-0 focus:outline-none focus:ring-2 focus:ring-brand-500 rounded-lg"
+              className="flex items-center gap-2 sm:gap-2.5 min-w-0 focus:outline-none focus:ring-2 focus:ring-brand-500 rounded-lg"
             >
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-600 text-white shadow-sm">
-                <GraduationCap className="h-5 w-5" />
+              <div className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl bg-brand-600 text-white shadow-sm shrink-0">
+                <GraduationCap className="h-4 w-4 sm:h-5 sm:w-5" />
               </div>
-              <div className="leading-tight">
-                <span className="font-heading text-sm sm:text-base font-bold text-slate-50 tracking-tight block">
+              <div className="leading-tight min-w-0">
+                <span className="font-heading text-xs sm:text-base font-bold text-slate-50 tracking-tight block truncate max-w-[150px] sm:max-w-none">
                   {BRAND_CONFIG.name}
                 </span>
-                <span className="text-[10px] font-medium text-brand-400 uppercase tracking-wider block">
+                <span className="hidden sm:block text-[10px] font-medium text-brand-400 uppercase tracking-wider">
                   Hazaribag • Tech &amp; Internships
                 </span>
               </div>
@@ -209,7 +209,7 @@ export function Header() {
 
             <Link
               href={session ? "/dashboard" : "/login"}
-              className="inline-flex items-center gap-1.5 rounded-full border border-violet-500/60 bg-gradient-to-r from-brand-600 to-violet-600 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:opacity-95 transition-opacity"
+              className="inline-flex items-center gap-1.5 rounded-full border border-violet-500/60 bg-gradient-to-r from-brand-600 to-violet-600 px-3 sm:px-4 py-2 text-[11px] sm:text-xs font-semibold text-white shadow-sm hover:opacity-95 transition-opacity"
             >
               <LayoutDashboard className="h-3.5 w-3.5" />
               <span>Dashboard</span>
@@ -239,7 +239,7 @@ export function Header() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-[#242936] bg-[#12151C] px-4 py-4 shadow-lg space-y-4">
+        <div className="lg:hidden border-t border-[#242936] bg-[#12151C] px-4 py-4 shadow-lg space-y-4 max-h-[calc(100dvh-70px)] overflow-y-auto">
           <form onSubmit={handleSearch} className="relative">
             <Search className="h-4 w-4 text-slate-400 absolute left-3.5 top-3" />
             <input

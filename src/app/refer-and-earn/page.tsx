@@ -23,7 +23,7 @@ export default async function ReferAndEarnPage() {
 
   return (
     <div className="py-14 bg-[#0B0D11]">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10 space-y-12">
         <div className="rounded-3xl bg-gradient-to-br from-brand-700 to-slate-900 p-8 sm:p-12 text-white shadow-card flex flex-col lg:flex-row items-center justify-between gap-8">
           <div className="space-y-4 max-w-2xl">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#12151C]/15 px-3 py-1 text-xs font-semibold">

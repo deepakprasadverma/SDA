@@ -6,10 +6,16 @@
   html {
     scroll-behavior: smooth;
     color-scheme: dark;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
   }
 
   body {
     @apply bg-[#0B0D11] text-slate-100 antialiased selection:bg-brand-600 selection:text-white;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -21,6 +27,15 @@
   textarea {
     @apply bg-[#181C25] text-slate-100 placeholder:text-slate-500 border-[#242936] focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20;
   }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 @keyframes marquee {

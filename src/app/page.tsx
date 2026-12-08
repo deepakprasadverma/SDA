@@ -180,11 +180,11 @@ export default async function HomePage() {
 
   return (
     <div className="bg-[#0B0D11]">
-      {/* 1. HERO (Reference layout: bold headline + frosted partner badge + 3 action buttons + 5-slide carousel) */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#0F172A] via-[#0B0D11] to-[#111524] py-14 sm:py-20 border-b border-[#242936]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      {/* 1. HERO (Full-screen viewport on mobile & desktop) */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#0F172A] via-[#0B0D11] to-[#111524] min-h-[calc(100dvh-70px)] flex items-center py-10 sm:py-16 border-b border-[#242936]">
+        <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-7 space-y-6">
-            <h1 className="font-heading text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-50 leading-tight">
+            <h1 className="font-heading text-3xl sm:text-5xl xl:text-6xl font-extrabold tracking-tight text-slate-50 leading-tight">
               Maximize your potential with{" "}
               <span className="text-brand-400">technology today!</span>
             </h1>
@@ -201,7 +201,7 @@ export default async function HomePage() {
             </div>
 
             {/* 3 Hero Buttons: Services, Internships, Login */}
-            <div className="grid grid-cols-3 gap-3 max-w-md pt-1">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:max-w-lg pt-1">
               <Link
                 href="/services"
                 className="text-center rounded-xl bg-brand-600 px-4 py-3 text-xs sm:text-sm font-semibold text-white shadow-sm hover:bg-brand-700 transition-colors"
@@ -243,7 +243,7 @@ export default async function HomePage() {
 
       {/* 2. ABOUT SPARK DIGITAL ARCHITECTURE (4-column cards with Global Impact amber highlight) */}
       <section className="py-16 bg-[#0B0D11]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10">
           <div className="rounded-3xl border border-[#242936] bg-gradient-to-b from-[#161829]/80 to-[#12151C] p-6 sm:p-10 shadow-card">
             <div className="text-center max-w-2xl mx-auto mb-10">
               <h2 className="font-heading text-2xl sm:text-3xl font-bold text-slate-50">
@@ -304,7 +304,7 @@ export default async function HomePage() {
 
       {/* 3. OUR WORKFORCE & DEVELOPMENT NETWORK */}
       <section aria-label="Our Workforce and Development Network" className="py-10 bg-[#0B0D11] border-y border-[#242936] overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 mb-5 text-center">
+        <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10 mb-5 text-center">
           <h2 className="font-heading text-lg sm:text-xl font-bold text-slate-100">
             Our Workforce &amp; Development Network
           </h2>
@@ -329,7 +329,7 @@ export default async function HomePage() {
 
       {/* 5. HONEST APPROVAL / CREDENTIAL BANNER */}
       <section aria-label="Training credentials and standards" className="py-8 bg-[#0B0D11]">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-2">
+        <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10 text-center space-y-2">
           <p className="text-xs font-semibold uppercase tracking-widest text-slate-400">
             Structured Internship Training Standards
           </p>
@@ -348,7 +348,7 @@ export default async function HomePage() {
 
       {/* 7. ACCREDITATION & TRUST BADGE CAROUSEL */}
       <section className="py-12 bg-[#0B0D11] border-y border-[#242936]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {ACCREDITATION_SLIDES.map((badge) => (
               <div
@@ -368,7 +368,7 @@ export default async function HomePage() {
 
       {/* 8. RESOURCE ECOSYSTEM MARQUEE BANNER (DB-DRIVEN) */}
       <section className="py-14 bg-[#0B0D11]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10 space-y-8">
           <div className="rounded-3xl border border-sky-500/30 bg-gradient-to-r from-[#0F1E3A] via-[#121829] to-[#171933] p-6 sm:p-10 shadow-card overflow-hidden">
             <div className="text-center mb-8">
               <span className="font-heading text-xl sm:text-2xl font-extrabold uppercase tracking-wider bg-gradient-to-r from-sky-400 to-indigo-400 bg-clip-text text-transparent">
@@ -426,7 +426,7 @@ export default async function HomePage() {
 
       {/* 10. INTERNSHIP BENEFITS (3x2 grid + full-width amber guarantee card) */}
       <section className="py-14 bg-[#0B0D11]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10">
           <div className="rounded-3xl border border-[#242936] bg-gradient-to-b from-[#17162A]/80 to-[#12151C] p-6 sm:p-10 shadow-card space-y-6">
             <div className="text-center">
               <h2 className="font-heading text-xl sm:text-2xl font-extrabold uppercase tracking-wide text-violet-300">
@@ -478,14 +478,14 @@ export default async function HomePage() {
 
       {/* 11. INLINE SIGN-IN CARD */}
       <section className="py-10 bg-[#0B0D11]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10">
           <InlineSignInCard />
         </div>
       </section>
 
       {/* 12. COMPLETION CERTIFICATES (Side-by-side sample previews + gradient Demo Certificates & Free Kit buttons) */}
       <section className="py-16 bg-[#0B0D11] border-y border-[#242936]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10 space-y-10">
           <div className="text-center max-w-2xl mx-auto space-y-2">
             <h2 className="font-heading text-2xl sm:text-3xl font-bold text-slate-50">
               Completion Certificates
@@ -580,7 +580,7 @@ export default async function HomePage() {
 
       {/* 13. STUDENT HELPLINE (24/7) + 14. AUTHORIZED TRAINING PARTNER */}
       <section className="py-14 bg-[#0B0D11]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10 space-y-10">
           {/* Student Helpline Card */}
           <div className="max-w-2xl mx-auto rounded-3xl border border-emerald-500/30 bg-[#12151C] p-8 text-center shadow-card space-y-4">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-400">
@@ -693,7 +693,7 @@ export default async function HomePage() {
 
       {/* 16. HOW IT WORKS + TESTIMONIALS + FAQ + BLOG */}
       <section className="py-14 bg-[#0B0D11] border-t border-[#242936]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10">
           <div className="text-center mb-10">
             <span className="text-xs font-semibold uppercase tracking-wider text-brand-400">
               Simple 4-Step Journey
@@ -720,7 +720,7 @@ export default async function HomePage() {
       </section>
 
       <section className="py-14 bg-[#0B0D11]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10">
           <div className="text-center mb-10">
             <span className="text-xs font-semibold uppercase tracking-wider text-brand-400">
               Learner Stories
@@ -770,7 +770,7 @@ export default async function HomePage() {
       </section>
 
       <section className="py-14 bg-[#0B0D11]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10">
           <div className="flex items-end justify-between mb-8">
             <div>
               <span className="text-xs font-semibold uppercase tracking-wider text-brand-400">

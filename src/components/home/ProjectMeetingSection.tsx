@@ -41,7 +41,7 @@ export function ProjectMeetingSection() {
 
   return (
     <section className="py-10 bg-[#0B0D11]">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10">
         <div className="rounded-2xl bg-gradient-to-r from-brand-700 to-brand-600 p-6 sm:p-8 text-white shadow-card flex flex-col md:flex-row items-center justify-between gap-6">
           <div>
             <h2 className="font-heading text-xl sm:text-2xl font-bold">

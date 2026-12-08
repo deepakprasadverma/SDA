@@ -156,7 +156,7 @@ export default function CheckoutPage() {
 
   return (
     <div className="py-12 bg-[#0B0D11] min-h-[75vh]">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10 space-y-8">
         <div>
           <h1 className="font-heading text-3xl font-bold text-slate-50">Cart &amp; Checkout</h1>
           <p className="text-sm text-slate-400 mt-1">

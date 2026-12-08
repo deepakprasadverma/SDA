@@ -250,8 +250,8 @@ export default function AdminPanelPage() {
   }
 
   return (
-    <div className="min-h-[85vh] bg-[#0B0D11] py-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+    <div className="min-h-[calc(100dvh-70px)] bg-[#0B0D11] py-6 sm:py-8">
+      <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10 space-y-6">
         <div className="rounded-2xl bg-slate-900 text-white p-6 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <Shield className="h-7 w-7 text-brand-400" />
@@ -268,7 +268,7 @@ export default function AdminPanelPage() {
         </div>
 
         {/* Admin Tabs */}
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap gap-2 pb-1">
           {[
             { id: "analytics" as const, label: "Analytics", icon: BarChart3 },
             { id: "courses" as const, label: "Courses & Instructors", icon: BookOpen },
@@ -284,7 +284,7 @@ export default function AdminPanelPage() {
               key={t.id}
               type="button"
               onClick={() => setTab(t.id)}
-              className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold ${
+              className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold ${
                 tab === t.id
                   ? "bg-brand-600 text-white"
                   : "border border-[#242936] bg-[#12151C] text-slate-300 hover:bg-[#1A1E29]"
