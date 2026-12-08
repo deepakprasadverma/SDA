@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Filter, RotateCcw, Search, SlidersHorizontal } from "lucide-react";
 import { CourseCard, CourseCardData } from "@/components/CourseCard";
 
@@ -24,6 +24,12 @@ export function CatalogExplorer({
   initialQuery?: string;
 }) {
   const [search, setSearch] = useState(initialQuery);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const q = new URLSearchParams(window.location.search).get("q");
+    if (q) setSearch(q);
+  }, []);
   const [category, setCategory] = useState("all");
   const [level, setLevel] = useState("all");
   const [duration, setDuration] = useState("all");

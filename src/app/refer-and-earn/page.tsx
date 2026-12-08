@@ -5,7 +5,7 @@ import { BRAND_CONFIG } from "@/config/brand";
 import { getLiveMetrics } from "@/lib/metrics";
 import { formatINR } from "@/lib/format";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export const metadata = {
   title: "Refer & Earn",

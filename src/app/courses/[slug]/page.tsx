@@ -16,7 +16,7 @@ import { formatDate, formatINR } from "@/lib/format";
 import { CourseCard } from "@/components/CourseCard";
 import { CourseReviewForm, EnrollButton } from "@/components/CourseDetailActions";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default async function CourseDetailPage({
   params,

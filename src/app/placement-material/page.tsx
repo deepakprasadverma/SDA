@@ -5,7 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { formatINR } from "@/lib/format";
 import { EnrollButton } from "@/components/CourseDetailActions";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export const metadata = {
   title: "Placement Material Bundle",

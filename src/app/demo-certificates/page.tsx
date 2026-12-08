@@ -5,7 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { BRAND_CONFIG } from "@/config/brand";
 import { formatDate } from "@/lib/format";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export const metadata = {
   title: "Demo Certificates Gallery",

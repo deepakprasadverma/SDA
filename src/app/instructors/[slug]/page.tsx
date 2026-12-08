@@ -4,7 +4,7 @@ import { Award, Briefcase, ExternalLink, Star, Users } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { CourseCard } from "@/components/CourseCard";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default async function InstructorProfilePage({
   params,

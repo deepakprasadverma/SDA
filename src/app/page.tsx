@@ -35,7 +35,7 @@ import { ProjectMeetingSection } from "@/components/home/ProjectMeetingSection";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 import { HeroHighlightCarousel } from "@/components/home/HeroHighlightCarousel";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 const PARTNER_NETWORKS = [
   "Spark Digital Labs",
@@ -138,7 +138,22 @@ async function getHomepageData() {
         where: { status: "PUBLISHED", isFeatured: true },
         orderBy: { enrolledCount: "desc" },
         take: 12,
-        include: { category: true, instructor: true },
+        select: {
+          id: true,
+          title: true,
+          slug: true,
+          shortDescription: true,
+          level: true,
+          durationMonths: true,
+          totalHours: true,
+          strikePrice: true,
+          discountPrice: true,
+          rating: true,
+          reviewCount: true,
+          enrolledCount: true,
+          category: { select: { name: true, slug: true } },
+          instructor: { select: { name: true, slug: true } },
+        },
       }),
       getLiveMetrics(),
       prisma.testimonial.findMany({

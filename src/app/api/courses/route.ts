@@ -61,24 +61,43 @@ export async function GET(req: NextRequest) {
         orderBy,
         skip: (page - 1) * pageSize,
         take: pageSize,
-        include: {
-          category: true,
-          instructor: true,
+        select: {
+          id: true,
+          title: true,
+          slug: true,
+          shortDescription: true,
+          level: true,
+          durationMonths: true,
+          totalHours: true,
+          strikePrice: true,
+          discountPrice: true,
+          rating: true,
+          reviewCount: true,
+          enrolledCount: true,
+          category: { select: { name: true, slug: true } },
+          instructor: { select: { name: true, slug: true } },
         },
       }),
       prisma.category.findMany({ orderBy: { sortOrder: "asc" } }),
     ]);
 
-    return NextResponse.json({
-      courses,
-      categories,
-      pagination: {
-        total,
-        page,
-        pageSize,
-        totalPages: Math.max(1, Math.ceil(total / pageSize)),
+    return NextResponse.json(
+      {
+        courses,
+        categories,
+        pagination: {
+          total,
+          page,
+          pageSize,
+          totalPages: Math.max(1, Math.ceil(total / pageSize)),
+        },
       },
-    });
+      {
+        headers: {
+          "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
+        },
+      }
+    );
   } catch (err) {
     console.error("Courses fetch error:", err);
     return NextResponse.json({ error: "Failed to load courses" }, { status: 500 });
