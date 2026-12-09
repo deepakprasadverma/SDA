@@ -33,6 +33,7 @@ const MORE_LINKS = [
   { label: "Placement Material", href: "/placement-material" },
   { label: "Blog & Career Guides", href: "/blog" },
   { label: "About Us", href: "/about" },
+  { label: "Admin Panel", href: "/admin" },
 ];
 
 export function Header() {
@@ -44,9 +45,6 @@ export function Header() {
   const [regOpen, setRegOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
-
-  const isAdmin =
-    session?.user?.role === "ADMIN" || session?.user?.role === "SUPER_ADMIN";
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -123,17 +121,19 @@ export function Header() {
                 <ChevronDown className="h-3.5 w-3.5" />
               </button>
               {regOpen && (
-                <div className="absolute left-0 mt-1 w-56 rounded-xl border border-[#242936] bg-[#12151C] p-1.5 shadow-card">
-                  {REGISTRATION_LINKS.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      onClick={() => setRegOpen(false)}
-                      className="block rounded-lg px-3 py-2 text-xs font-medium text-slate-300 hover:bg-brand-500/15 hover:text-brand-300"
-                    >
-                      {item.label}
-                    </Link>
-                  ))}
+                <div className="absolute left-0 top-full pt-1 w-56 z-50">
+                  <div className="rounded-xl border border-[#242936] bg-[#12151C] p-1.5 shadow-card">
+                    {REGISTRATION_LINKS.map((item) => (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={() => setRegOpen(false)}
+                        className="block rounded-lg px-3 py-2 text-xs font-medium text-slate-300 hover:bg-brand-500/15 hover:text-brand-300"
+                      >
+                        {item.label}
+                      </Link>
+                    ))}
+                  </div>
                 </div>
               )}
             </div>
@@ -176,17 +176,23 @@ export function Header() {
                 <ChevronDown className="h-3.5 w-3.5" />
               </button>
               {moreOpen && (
-                <div className="absolute right-0 mt-1 w-56 rounded-xl border border-[#242936] bg-[#12151C] p-1.5 shadow-card">
-                  {MORE_LINKS.map((m) => (
-                    <Link
-                      key={m.href}
-                      href={m.href}
-                      onClick={() => setMoreOpen(false)}
-                      className="block rounded-lg px-3 py-2 text-xs font-medium text-slate-300 hover:bg-brand-500/15 hover:text-brand-300"
-                    >
-                      {m.label}
-                    </Link>
-                  ))}
+                <div className="absolute right-0 top-full pt-1 w-56 z-50">
+                  <div className="rounded-xl border border-[#242936] bg-[#12151C] p-1.5 shadow-card">
+                    {MORE_LINKS.map((m) => (
+                      <Link
+                        key={m.href}
+                        href={m.href}
+                        onClick={() => setMoreOpen(false)}
+                        className={`block rounded-lg px-3 py-2 text-xs font-medium transition-colors ${
+                          m.href === "/admin"
+                            ? "mt-1 border-t border-[#1E2330] pt-2 text-emerald-400 hover:bg-emerald-500/15 hover:text-emerald-300"
+                            : "text-slate-300 hover:bg-brand-500/15 hover:text-brand-300"
+                        }`}
+                      >
+                        {m.label}
+                      </Link>
+                    ))}
+                  </div>
                 </div>
               )}
             </div>
@@ -214,15 +220,6 @@ export function Header() {
               <LayoutDashboard className="h-3.5 w-3.5" />
               <span>Dashboard</span>
             </Link>
-
-            {isAdmin && (
-              <Link
-                href="/admin"
-                className="hidden sm:inline-flex items-center rounded-full border border-emerald-500/40 bg-emerald-500/15 px-3.5 py-2 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/25 transition-colors"
-              >
-                Admin
-              </Link>
-            )}
 
             <button
               type="button"
@@ -255,7 +252,6 @@ export function Header() {
               { label: "Home", href: "/" },
               { label: "Internships", href: "/internships" },
               { label: "Contact Us", href: "/contact" },
-              { label: "Admin Panel", href: "/admin" },
               ...REGISTRATION_LINKS,
               ...MORE_LINKS,
             ].map((item) => (
