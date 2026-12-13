@@ -16,7 +16,7 @@ export default async function BlogDetailPage({
   if (!post) notFound();
 
   return (
-    <article className="py-14 bg-[#F8F7FC]">
+    <article className="py-14 bg-[#F8FAFC]">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 rounded-3xl border border-slate-200 bg-white p-8 sm:p-10 shadow-soft space-y-6">
         <Link href="/blog" className="text-xs font-semibold text-brand-600 hover:underline">
           ← All Blog Articles

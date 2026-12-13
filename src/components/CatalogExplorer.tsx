@@ -79,7 +79,7 @@ export function CatalogExplorer({
   };
 
   return (
-    <div className="py-8 sm:py-12 bg-[#F8F7FC]">
+    <div className="py-8 sm:py-12 bg-[#F8FAFC]">
       <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10 space-y-6 sm:space-y-8">
         <div>
           <span className="text-xs font-semibold uppercase tracking-wider text-brand-600">

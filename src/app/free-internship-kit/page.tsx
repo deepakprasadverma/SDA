@@ -35,7 +35,7 @@ export default function FreeInternshipKitPage() {
   };
 
   return (
-    <div className="py-14 bg-[#F8F7FC]">
+    <div className="py-14 bg-[#F8FAFC]">
       <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div className="lg:col-span-6 space-y-5">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-500/15 px-3 py-1 text-xs font-semibold text-brand-600">

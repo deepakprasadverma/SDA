@@ -22,7 +22,7 @@ export default async function BlogIndexPage() {
   }
 
   return (
-    <div className="py-14 bg-[#F8F7FC]">
+    <div className="py-14 bg-[#F8FAFC]">
       <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10 space-y-10">
         <div>
           <span className="text-xs font-semibold uppercase tracking-wider text-brand-600">

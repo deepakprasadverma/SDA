@@ -126,7 +126,7 @@ export default function CheckoutPage() {
 
   if (completedOrder) {
     return (
-      <div className="min-h-[75vh] bg-[#F8F7FC] py-14 px-4 flex items-center justify-center">
+      <div className="min-h-[75vh] bg-[#F8FAFC] py-14 px-4 flex items-center justify-center">
         <div className="max-w-lg w-full rounded-3xl border border-emerald-500/30 bg-white p-8 shadow-card text-center space-y-5">
           <CheckCircle2 className="h-14 w-14 text-emerald-600 mx-auto" />
           <h1 className="font-heading text-2xl font-bold text-slate-900">
@@ -138,7 +138,7 @@ export default function CheckoutPage() {
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
             <a
               href={`/api/invoices/${completedOrder.orderNumber}/pdf`}
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-[#F8F7FC]"
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-[#F8FAFC]"
             >
               <FileDown className="h-4 w-4" /> Download GST Invoice
             </a>
@@ -155,7 +155,7 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="py-12 bg-[#F8F7FC] min-h-[75vh]">
+    <div className="py-12 bg-[#F8FAFC] min-h-[75vh]">
       <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10 space-y-8">
         <div>
           <h1 className="font-heading text-3xl font-bold text-slate-900">Cart &amp; Checkout</h1>

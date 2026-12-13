@@ -9,7 +9,6 @@ interface BrandLogoProps {
 export function BrandLogo({ compact = false, darkText = true }: BrandLogoProps) {
   return (
     <span className="inline-flex items-center gap-2 sm:gap-2.5 min-w-0">
-      {/* Geometric Globe Node Icon matching clean modern corporate style */}
       <svg
         viewBox="0 0 64 64"
         fill="none"
@@ -18,12 +17,12 @@ export function BrandLogo({ compact = false, darkText = true }: BrandLogoProps) 
       >
         <defs>
           <linearGradient id="brandGlobeGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#7C3AED" />
-            <stop offset="55%" stopColor="#4F46E5" />
-            <stop offset="100%" stopColor="#0EA5E9" />
+            <stop offset="0%" stopColor="#2563EB" />
+            <stop offset="55%" stopColor="#1D4ED8" />
+            <stop offset="100%" stopColor="#10B981" />
           </linearGradient>
         </defs>
-        <circle cx="32" cy="32" r="27" stroke="url(#brandGlobeGrad)" strokeWidth="2.4" fill="#F5F3FF" />
+        <circle cx="32" cy="32" r="27" stroke="url(#brandGlobeGrad)" strokeWidth="2.4" fill="#EFF6FF" />
         <ellipse cx="32" cy="32" rx="13.5" ry="27" stroke="url(#brandGlobeGrad)" strokeWidth="1.6" />
         <ellipse cx="32" cy="32" rx="27" ry="10.5" stroke="url(#brandGlobeGrad)" strokeWidth="1.6" />
         <path
@@ -34,17 +33,17 @@ export function BrandLogo({ compact = false, darkText = true }: BrandLogoProps) 
         />
         <polygon
           points="32,12 46,24 41,44 23,44 18,24"
-          stroke="#6D28D9"
+          stroke="#2563EB"
           strokeWidth="1.5"
-          fill="#7C3AED"
-          fillOpacity="0.15"
+          fill="#2563EB"
+          fillOpacity="0.12"
         />
-        <circle cx="32" cy="12" r="2.6" fill="#6D28D9" />
-        <circle cx="46" cy="24" r="2.3" fill="#4F46E5" />
-        <circle cx="41" cy="44" r="2.3" fill="#0EA5E9" />
-        <circle cx="23" cy="44" r="2.3" fill="#6D28D9" />
-        <circle cx="18" cy="24" r="2.3" fill="#7C3AED" />
-        <circle cx="32" cy="30" r="3.4" fill="#5B21B6" />
+        <circle cx="32" cy="12" r="2.6" fill="#2563EB" />
+        <circle cx="46" cy="24" r="2.3" fill="#1D4ED8" />
+        <circle cx="41" cy="44" r="2.3" fill="#10B981" />
+        <circle cx="23" cy="44" r="2.3" fill="#F97316" />
+        <circle cx="18" cy="24" r="2.3" fill="#2563EB" />
+        <circle cx="32" cy="30" r="3.4" fill="#1D4ED8" />
       </svg>
 
       {!compact && (
@@ -52,7 +51,7 @@ export function BrandLogo({ compact = false, darkText = true }: BrandLogoProps) 
           <span
             className={`font-heading text-sm sm:text-base font-extrabold tracking-wide block truncate ${
               darkText
-                ? "bg-gradient-to-r from-brand-700 via-indigo-700 to-sky-600 bg-clip-text text-transparent"
+                ? "text-[#0F172A]"
                 : "text-white"
             }`}
           >
@@ -60,7 +59,7 @@ export function BrandLogo({ compact = false, darkText = true }: BrandLogoProps) 
           </span>
           <span
             className={`block text-[8.5px] sm:text-[9.5px] font-bold uppercase tracking-[0.14em] mt-0.5 truncate ${
-              darkText ? "text-slate-500" : "text-purple-200"
+              darkText ? "text-[#2563EB]" : "text-blue-200"
             }`}
             title={BRAND_CONFIG.name}
           >

@@ -28,7 +28,7 @@ function ResetForm() {
   };
 
   return (
-    <div className="min-h-[65vh] bg-[#F8F7FC] py-14 px-4 flex items-center justify-center">
+    <div className="min-h-[65vh] bg-[#F8FAFC] py-14 px-4 flex items-center justify-center">
       <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-8 shadow-card space-y-5">
         <h1 className="font-heading text-2xl font-bold text-slate-900">Set New Password</h1>
         {error && <div className="rounded-xl bg-red-500/15 px-4 py-2.5 text-xs text-red-700">{error}</div>}

@@ -205,7 +205,7 @@ export default function StudentDashboardPage() {
   const referralUrl = `${BRAND_CONFIG.siteUrl}/register?ref=${data.user.referralCode}`;
 
   return (
-    <div className="min-h-[calc(100dvh-70px)] bg-[#F8F7FC] py-6 sm:py-8 pb-24">
+    <div className="min-h-[calc(100dvh-70px)] bg-[#F8FAFC] py-6 sm:py-8 pb-24">
       <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10 space-y-6">
         {/* Top bar */}
         <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -224,7 +224,7 @@ export default function StudentDashboardPage() {
           <button
             type="button"
             onClick={() => signOut({ callbackUrl: "/" })}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-[#F8F7FC] self-start"
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-[#F8FAFC] self-start"
           >
             <LogOut className="h-4 w-4" /> Sign Out
           </button>
@@ -248,7 +248,7 @@ export default function StudentDashboardPage() {
               className={`shrink-0 whitespace-nowrap inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition-colors ${
                 tab === t.id
                   ? "bg-brand-600 text-white shadow-sm"
-                  : "border border-slate-200 bg-white text-slate-700 hover:bg-purple-50"
+                  : "border border-slate-200 bg-white text-slate-700 hover:bg-blue-50"
               }`}
             >
               <t.icon className="h-4 w-4" />
@@ -299,7 +299,7 @@ export default function StudentDashboardPage() {
                         className={`w-full text-left rounded-xl border p-3 transition-all ${
                           enr.id === activeEnrollment?.id
                             ? "border-brand-600 bg-brand-500/15"
-                            : "border-slate-200 hover:bg-[#F8F7FC]"
+                            : "border-slate-200 hover:bg-[#F8FAFC]"
                         }`}
                       >
                         <p className="text-xs font-bold text-slate-900 line-clamp-1">
@@ -354,7 +354,7 @@ export default function StudentDashboardPage() {
                                 className={`w-full flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-xs ${
                                   activeLesson?.id === lesson.id
                                     ? "bg-brand-600 text-white"
-                                    : "hover:bg-purple-50 text-slate-700"
+                                    : "hover:bg-blue-50 text-slate-700"
                                 }`}
                               >
                                 <span className="flex items-center gap-1.5 line-clamp-1">
@@ -427,7 +427,7 @@ export default function StudentDashboardPage() {
                       )}
 
                       {activeLesson.type === "QUIZ" && activeLesson.quizQuestions.length > 0 && (
-                        <div className="rounded-2xl border border-slate-200 bg-[#F8F7FC] p-5 space-y-4">
+                        <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-5 space-y-4">
                           <h3 className="font-heading text-sm font-bold text-slate-900">
                             Checkpoint Quiz
                           </h3>
@@ -547,7 +547,7 @@ export default function StudentDashboardPage() {
                         <div className="pt-4 border-t border-slate-200 space-y-2">
                           <p className="text-xs font-bold text-slate-700">Your Submissions</p>
                           {data.submissions.map((s) => (
-                            <div key={s.id} className="rounded-xl bg-[#F8F7FC] p-3 text-xs flex justify-between gap-3">
+                            <div key={s.id} className="rounded-xl bg-[#F8FAFC] p-3 text-xs flex justify-between gap-3">
                               <div>
                                 <p className="font-bold text-slate-900">{s.title}</p>
                                 <p className="text-slate-600">{s.course.title}</p>
@@ -680,7 +680,7 @@ export default function StudentDashboardPage() {
                 <input
                   readOnly
                   value={referralUrl}
-                  className="flex-1 rounded-xl border border-slate-200 bg-[#F8F7FC] px-3 py-2 text-xs font-mono"
+                  className="flex-1 rounded-xl border border-slate-200 bg-[#F8FAFC] px-3 py-2 text-xs font-mono"
                 />
                 <button
                   type="button"
@@ -694,7 +694,7 @@ export default function StudentDashboardPage() {
                 </button>
               </div>
               <div className="grid grid-cols-3 gap-3 text-center">
-                <div className="rounded-xl bg-[#F8F7FC] p-3">
+                <div className="rounded-xl bg-[#F8FAFC] p-3">
                   <p className="text-lg font-bold text-slate-900">{data.referrals.referredCount}</p>
                   <p className="text-[11px] text-slate-600">Signups</p>
                 </div>
@@ -867,12 +867,12 @@ export default function StudentDashboardPage() {
                 <div key={t.id} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft space-y-2">
                   <div className="flex justify-between text-xs">
                     <span className="font-mono font-bold text-brand-600">{t.ticketNumber}</span>
-                    <span className="rounded-full bg-purple-50 px-2.5 py-0.5 font-semibold">{t.status}</span>
+                    <span className="rounded-full bg-blue-50 px-2.5 py-0.5 font-semibold">{t.status}</span>
                   </div>
                   <h3 className="font-heading text-sm font-bold text-slate-900">{t.subject}</h3>
                   <div className="space-y-2 pt-2">
                     {(t.messages || []).map((m, idx) => (
-                      <div key={idx} className="rounded-xl bg-[#F8F7FC] p-3 text-xs">
+                      <div key={idx} className="rounded-xl bg-[#F8FAFC] p-3 text-xs">
                         <p className="font-bold text-slate-700">{m.senderName} ({m.senderRole})</p>
                         <p className="text-slate-600 mt-0.5">{m.message}</p>
                       </div>

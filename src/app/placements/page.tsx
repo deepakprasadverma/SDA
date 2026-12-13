@@ -47,7 +47,7 @@ export default function PlacementsPage() {
   };
 
   return (
-    <div className="py-14 bg-[#F8F7FC]">
+    <div className="py-14 bg-[#F8FAFC]">
       <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10 space-y-12">
         <div className="max-w-3xl">
           <span className="text-xs font-semibold uppercase tracking-wider text-brand-600">
@@ -254,7 +254,7 @@ export default function PlacementsPage() {
                 desc: "Coordinate hiring drives, mock interview panels, and college T&P partnerships.",
               },
             ].map((job) => (
-              <div key={job.title} className="rounded-2xl border border-slate-200 bg-[#F8F7FC] p-5 space-y-2">
+              <div key={job.title} className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-5 space-y-2">
                 <h3 className="font-heading text-base font-bold text-slate-900">{job.title}</h3>
                 <p className="text-xs font-semibold text-brand-600">{job.meta}</p>
                 <p className="text-xs text-slate-600">{job.desc}</p>

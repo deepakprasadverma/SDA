@@ -42,7 +42,7 @@ export function FaqAccordion() {
               type="button"
               aria-expanded={isOpen}
               onClick={() => setOpenIdx(isOpen ? null : idx)}
-              className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-heading text-sm sm:text-base font-semibold text-slate-900 hover:bg-purple-50/50"
+              className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-heading text-sm sm:text-base font-semibold text-slate-900 hover:bg-blue-50/50"
             >
               <span>{item.q}</span>
               <ChevronDown

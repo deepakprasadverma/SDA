@@ -26,7 +26,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   viewportFit: "cover",
-  themeColor: "#FFFFFF",
+  themeColor: "#F8FAFC",
 };
 
 export const metadata: Metadata = {
@@ -36,19 +36,19 @@ export const metadata: Metadata = {
     template: `%s | ${BRAND_CONFIG.name}`,
   },
   description:
-    "Hands-on 1, 2, and 3-month online internships and technical training programs across Web Dev, AI, Data Science, Cloud, Cyber Security, EV, VLSI, and more with 1-to-1 mentorship and QR-verified certificates.",
+    "Launch your tech career with real-world 1, 2, and 3-month online internships across 16+ domains with domain roadmap videos, 1-to-1 mentorship, LOR, and QR-verified certificates.",
   openGraph: {
     type: "website",
     title: `${BRAND_CONFIG.name} — Industry-Ready Online Internships & Digital Services`,
     description:
-      "Learn practical tech skills, submit guided capstone projects, earn verifiable certificates, and partner for custom software solutions.",
+      "Learn practical tech skills, complete sequential internship tasks, earn verifiable certificates, and partner for custom software solutions.",
     siteName: BRAND_CONFIG.name,
   },
   twitter: {
     card: "summary_large_image",
     title: `${BRAND_CONFIG.name} — Online Internships & Training`,
     description:
-      "Practical tech internships with 1-on-1 mentorship, verified certificates, and placement drives.",
+      "Practical tech internships with 1-on-1 mentorship, verified certificates, and placement support.",
   },
 };
 
@@ -59,11 +59,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${poppins.variable}`}>
-      <body className="min-h-[100dvh] w-full overflow-x-hidden flex flex-col font-sans bg-white text-slate-900">
+      <body className="min-h-[100dvh] w-full overflow-x-hidden flex flex-col font-sans bg-[#F8FAFC] text-[#475569]">
         <Providers>
           <a
             href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-brand-600 focus:px-4 focus:py-2 focus:text-white"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-[#2563EB] focus:px-4 focus:py-2 focus:text-white"
           >
             Skip to main content
           </a>

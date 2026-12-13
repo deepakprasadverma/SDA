@@ -72,7 +72,7 @@ export function HeroHighlightCarousel() {
       >
         <div className="space-y-4">
           <div className="flex items-center justify-between gap-2">
-            <span className="rounded-full bg-[#F8F7FC]/80 border border-white/10 px-3 py-1 text-[10px] font-bold tracking-wider text-brand-700">
+            <span className="rounded-full bg-[#F8FAFC]/80 border border-white/10 px-3 py-1 text-[10px] font-bold tracking-wider text-brand-700">
               {current.badge}
             </span>
             <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-brand-600 text-white shadow-sm">

@@ -26,7 +26,7 @@ export default async function InstructorProfilePage({
   if (!instructor) notFound();
 
   return (
-    <div className="py-12 bg-[#F8F7FC]">
+    <div className="py-12 bg-[#F8FAFC]">
       <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10 space-y-10">
         <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-10 shadow-soft flex flex-col md:flex-row items-start gap-8">
           <div className="flex h-24 w-24 items-center justify-center rounded-3xl bg-brand-600 text-white font-heading text-3xl font-extrabold shrink-0">
@@ -46,7 +46,7 @@ export default async function InstructorProfilePage({
               {instructor.expertise.map((skill) => (
                 <span
                   key={skill}
-                  className="rounded-lg border border-slate-200 bg-[#F8F7FC] px-3 py-1 text-xs font-semibold text-slate-700"
+                  className="rounded-lg border border-slate-200 bg-[#F8FAFC] px-3 py-1 text-xs font-semibold text-slate-700"
                 >
                   {skill}
                 </span>
@@ -78,7 +78,7 @@ export default async function InstructorProfilePage({
                   href={instructor.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-[#F8F7FC]"
+                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-[#F8FAFC]"
                 >
                   LinkedIn <ExternalLink className="h-3 w-3" />
                 </a>
@@ -88,7 +88,7 @@ export default async function InstructorProfilePage({
                   href={instructor.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-[#F8F7FC]"
+                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-[#F8FAFC]"
                 >
                   GitHub <ExternalLink className="h-3 w-3" />
                 </a>

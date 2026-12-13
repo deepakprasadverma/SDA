@@ -10,20 +10,29 @@ export const metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="py-14 bg-[#F8F7FC]">
+    <div className="py-14 bg-[#F8FAFC]">
       <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10 space-y-12">
-        <div className="max-w-3xl space-y-3">
-          <span className="text-xs font-semibold uppercase tracking-wider text-brand-600">
-            About {BRAND_CONFIG.name}
-          </span>
-          <h1 className="font-heading text-3xl sm:text-4xl font-bold text-slate-900">
-            Empowering Students with Practical, Verifiable Engineering Experience
-          </h1>
-          <p className="text-base text-slate-600 leading-relaxed">
-            {BRAND_CONFIG.name} partners with industry practitioners to offer structured 1, 2, and
-            3-month online internships, capstone code reviews, and placement preparation across 16+
-            core and software domains.
-          </p>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-7 space-y-3">
+            <span className="text-xs font-semibold uppercase tracking-wider text-brand-600">
+              About {BRAND_CONFIG.name}
+            </span>
+            <h1 className="font-heading text-3xl sm:text-4xl font-bold text-slate-900">
+              Empowering Students with Practical, Verifiable Engineering Experience
+            </h1>
+            <p className="text-base text-slate-600 leading-relaxed">
+              {BRAND_CONFIG.name} partners with industry practitioners to offer structured 1, 2, and
+              3-month online internships, capstone code reviews, and placement preparation across 16+
+              core and software domains.
+            </p>
+          </div>
+          <div className="lg:col-span-5 overflow-hidden rounded-3xl border border-slate-200 bg-white p-2 shadow-card">
+            <img
+              src="/images/showcase/workshop-mentorship.jpg"
+              alt="Technical mentor guiding internship cohort"
+              className="aspect-[16/10] w-full rounded-2xl object-cover"
+            />
+          </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -55,19 +64,19 @@ export default function AboutPage() {
             {BRAND_CONFIG.accreditation.approvalsSummary}
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-            <div className="rounded-xl bg-[#F8F7FC] p-4 border border-slate-200">
+            <div className="rounded-xl bg-[#F8FAFC] p-4 border border-slate-200">
               <strong className="block text-xs text-slate-600">Company Registration</strong>
               {BRAND_CONFIG.accreditation.companyRegistrationId}
             </div>
-            <div className="rounded-xl bg-[#F8F7FC] p-4 border border-slate-200">
+            <div className="rounded-xl bg-[#F8FAFC] p-4 border border-slate-200">
               <strong className="block text-xs text-slate-600">Approval ID</strong>
               {BRAND_CONFIG.accreditation.approvalId}
             </div>
-            <div className="rounded-xl bg-[#F8F7FC] p-4 border border-slate-200">
+            <div className="rounded-xl bg-[#F8FAFC] p-4 border border-slate-200">
               <strong className="block text-xs text-slate-600">ISO Certificate</strong>
               {BRAND_CONFIG.accreditation.isoNumber}
             </div>
-            <div className="rounded-xl bg-[#F8F7FC] p-4 border border-slate-200">
+            <div className="rounded-xl bg-[#F8FAFC] p-4 border border-slate-200">
               <strong className="block text-xs text-slate-600">Education Partner</strong>
               {BRAND_CONFIG.accreditation.educationPartner}
             </div>

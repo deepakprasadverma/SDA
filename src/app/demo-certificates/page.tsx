@@ -24,7 +24,7 @@ export default async function DemoCertificatesPage() {
   }
 
   return (
-    <div className="py-14 bg-[#F8F7FC]">
+    <div className="py-14 bg-[#F8FAFC]">
       <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10 space-y-10">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
@@ -89,7 +89,7 @@ export default async function DemoCertificatesPage() {
                 </a>
                 <Link
                   href={`/verify-certificate?code=${cert.certificateCode}`}
-                  className="rounded-xl border border-slate-200 px-3.5 py-2.5 text-xs font-semibold text-slate-700 hover:bg-[#F8F7FC]"
+                  className="rounded-xl border border-slate-200 px-3.5 py-2.5 text-xs font-semibold text-slate-700 hover:bg-[#F8FAFC]"
                 >
                   Verify
                 </Link>

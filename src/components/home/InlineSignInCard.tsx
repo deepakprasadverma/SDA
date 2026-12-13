@@ -37,7 +37,7 @@ export function InlineSignInCard() {
 
   if (session?.user) {
     return (
-      <div className="rounded-3xl border border-purple-200 bg-gradient-to-r from-purple-50 via-indigo-50 to-sky-50 p-6 sm:p-8 shadow-soft flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="rounded-3xl border border-blue-200 bg-gradient-to-r from-purple-50 via-indigo-50 to-sky-50 p-6 sm:p-8 shadow-soft flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="flex items-center gap-4">
           <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-600 text-white">
             <UserCheck className="h-6 w-6" />
@@ -65,9 +65,9 @@ export function InlineSignInCard() {
   }
 
   return (
-    <div className="rounded-3xl border border-purple-100 bg-gradient-to-br from-[#F7F4FF] via-white to-[#F0F7FF] p-6 sm:p-8 shadow-card grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+    <div className="rounded-3xl border border-blue-100 bg-gradient-to-br from-[#EEF4FF] via-white to-[#F0F7FF] p-6 sm:p-8 shadow-card grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
       <div className="lg:col-span-5 space-y-3">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-purple-100 px-3 py-1 text-xs font-semibold text-brand-700">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-brand-700">
           <Lock className="h-3.5 w-3.5" /> Student Portal Access
         </span>
         <h2 className="font-heading text-2xl font-bold text-slate-900">

@@ -46,7 +46,7 @@ function VerifyContent() {
   }, [initialCode]);
 
   return (
-    <div className="min-h-[75vh] bg-[#F8F7FC] py-14 px-4">
+    <div className="min-h-[75vh] bg-[#F8FAFC] py-14 px-4">
       <div className="max-w-2xl mx-auto space-y-8">
         <div className="text-center space-y-2">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-600 text-white">

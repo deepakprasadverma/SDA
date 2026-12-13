@@ -92,7 +92,7 @@ export function EnrollButton({
       <button
         type="button"
         onClick={() => addItem(course)}
-        className="w-full rounded-xl border border-slate-200 py-2.5 text-xs font-semibold text-slate-700 hover:bg-[#F8F7FC]"
+        className="w-full rounded-xl border border-slate-200 py-2.5 text-xs font-semibold text-slate-700 hover:bg-[#F8FAFC]"
       >
         {inCart ? "Added to Cart" : "Add to Cart & Continue Browsing"}
       </button>
@@ -128,7 +128,7 @@ export function CourseReviewForm({ slug }: { slug: string }) {
   };
 
   return (
-    <form onSubmit={submit} className="rounded-2xl border border-slate-200 bg-[#F8F7FC] p-5 space-y-3">
+    <form onSubmit={submit} className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-5 space-y-3">
       <h3 className="font-heading text-sm font-bold text-slate-900">Write a Student Review</h3>
       <div className="flex items-center gap-1.5">
         {[1, 2, 3, 4, 5].map((n) => (

@@ -22,7 +22,7 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="min-h-[65vh] bg-[#F8F7FC] py-14 px-4 flex items-center justify-center">
+    <div className="min-h-[65vh] bg-[#F8FAFC] py-14 px-4 flex items-center justify-center">
       <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-8 shadow-card space-y-5">
         <h1 className="font-heading text-2xl font-bold text-slate-900">Forgot Password</h1>
         <p className="text-xs text-slate-600">

@@ -64,7 +64,7 @@ export default function OneClickRefundPage() {
   };
 
   return (
-    <div className="py-14 bg-[#F8F7FC]">
+    <div className="py-14 bg-[#F8FAFC]">
       <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10 space-y-10">
         <div>
           <span className="text-xs font-semibold uppercase tracking-wider text-brand-600">
@@ -228,7 +228,7 @@ export default function OneClickRefundPage() {
                 <p className="text-xs text-slate-600">No refund requests found for this order.</p>
               )}
               {tracked.map((r) => (
-                <div key={r.id} className="rounded-xl bg-[#F8F7FC] p-3.5 border border-slate-200 text-xs space-y-1">
+                <div key={r.id} className="rounded-xl bg-[#F8FAFC] p-3.5 border border-slate-200 text-xs space-y-1">
                   <div className="flex justify-between font-bold">
                     <span>{r.orderNumber}</span>
                     <span className="text-brand-600">{r.status}</span>

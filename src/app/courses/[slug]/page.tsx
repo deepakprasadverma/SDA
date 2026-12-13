@@ -57,9 +57,9 @@ export default async function CourseDetailPage({
   });
 
   return (
-    <div className="bg-[#F8F7FC] pb-16">
+    <div className="bg-[#F8FAFC] pb-16">
       {/* Light lavender-blue hero header matching Codec style */}
-      <section className="bg-gradient-to-br from-[#F4EEFF] via-[#F2F5FF] to-[#EAF5FF] text-slate-900 py-12 border-b border-purple-100">
+      <section className="bg-gradient-to-br from-[#EEF4FF] via-[#EEF4FF] to-[#EAF5FF] text-slate-900 py-12 border-b border-blue-100">
         <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-8 space-y-4">
             <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -67,10 +67,10 @@ export default async function CourseDetailPage({
                 Internships
               </Link>
               <span className="text-slate-600">/</span>
-              <span className="rounded-full bg-purple-100 px-3 py-1 font-semibold text-brand-700">
+              <span className="rounded-full bg-blue-100 px-3 py-1 font-semibold text-brand-700">
                 {course.category.name}
               </span>
-              <span className="rounded-full bg-white border border-purple-200 px-3 py-1 font-semibold text-slate-700">
+              <span className="rounded-full bg-white border border-blue-200 px-3 py-1 font-semibold text-slate-700">
                 {course.level}
               </span>
             </div>
@@ -111,7 +111,7 @@ export default async function CourseDetailPage({
 
           {/* Floating Enrollment Card */}
           <div className="lg:col-span-4 rounded-2xl border border-slate-200 bg-white text-slate-900 overflow-hidden shadow-card">
-            <div className="aspect-[16/9] bg-[#F8F7FC] border-b border-slate-200">
+            <div className="aspect-[16/9] bg-[#F8FAFC] border-b border-slate-200">
               <img
                 src={course.thumbnailUrl || `/images/domains/${course.category.slug}.svg`}
                 alt={`${course.category.name} — ${course.title}`}
@@ -251,7 +251,7 @@ export default async function CourseDetailPage({
               <div className="space-y-4">
                 {course.modules.map((mod) => (
                   <div key={mod.id} className="rounded-xl border border-slate-200 overflow-hidden">
-                    <div className="bg-[#F8F7FC] px-4 py-3 font-heading text-sm font-bold text-slate-900 flex items-center gap-2">
+                    <div className="bg-[#F8FAFC] px-4 py-3 font-heading text-sm font-bold text-slate-900 flex items-center gap-2">
                       <BookOpen className="h-4 w-4 text-brand-600" />
                       {mod.title}
                     </div>
@@ -320,7 +320,7 @@ export default async function CourseDetailPage({
                 </p>
               ) : (
                 course.reviews.map((rev) => (
-                  <div key={rev.id} className="rounded-xl border border-slate-200 bg-[#F8F7FC] p-4">
+                  <div key={rev.id} className="rounded-xl border border-slate-200 bg-[#F8FAFC] p-4">
                     <div className="flex items-center justify-between text-xs">
                       <span className="font-bold text-slate-900">
                         {rev.user.name} {rev.user.college ? `• ${rev.user.college}` : ""}

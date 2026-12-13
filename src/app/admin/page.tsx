@@ -290,9 +290,9 @@ export default function AdminPanelPage() {
   }
 
   return (
-    <div className="min-h-[calc(100dvh-70px)] bg-[#F8F7FC] py-6 sm:py-8">
+    <div className="min-h-[calc(100dvh-70px)] bg-[#F8FAFC] py-6 sm:py-8">
       <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10 space-y-6">
-        <div className="rounded-2xl bg-gradient-to-r from-[#F4EEFF] via-[#F2F5FF] to-[#EAF5FF] border border-purple-200 text-slate-900 p-6 shadow-soft flex flex-wrap items-center justify-between gap-4">
+        <div className="rounded-2xl bg-gradient-to-r from-[#EEF4FF] via-[#EEF4FF] to-[#EAF5FF] border border-blue-200 text-slate-900 p-6 shadow-soft flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <Shield className="h-7 w-7 text-brand-600" />
             <div>
@@ -327,7 +327,7 @@ export default function AdminPanelPage() {
               className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold ${
                 tab === t.id
                   ? "bg-brand-600 text-white"
-                  : "border border-slate-200 bg-white text-slate-700 hover:bg-purple-50"
+                  : "border border-slate-200 bg-white text-slate-700 hover:bg-blue-50"
               }`}
             >
               <t.icon className="h-3.5 w-3.5" />
@@ -615,7 +615,7 @@ export default function AdminPanelPage() {
               <div className="lg:col-span-7 rounded-2xl border border-slate-200 bg-white p-5 shadow-soft space-y-2">
                 <h2 className="font-heading text-base font-bold">Active Coupons</h2>
                 {data.coupons.map((cp) => (
-                  <div key={cp.id} className="flex items-center justify-between rounded-xl bg-[#F8F7FC] p-3 text-xs">
+                  <div key={cp.id} className="flex items-center justify-between rounded-xl bg-[#F8FAFC] p-3 text-xs">
                     <div>
                       <strong className="font-mono">{cp.code}</strong> ({cp.discountType} {cp.discountValue}) • Used: {cp.usedCount}
                     </div>
@@ -679,7 +679,7 @@ export default function AdminPanelPage() {
                         key={st}
                         type="button"
                         onClick={() => runAdminAction("UPDATE_REFUND", { id: r.id, status: st }, `Refund ${st}`)}
-                        className="rounded-lg border border-slate-200 px-2.5 py-1 font-semibold hover:bg-purple-50"
+                        className="rounded-lg border border-slate-200 px-2.5 py-1 font-semibold hover:bg-blue-50"
                       >
                         {st}
                       </button>
@@ -704,7 +704,7 @@ export default function AdminPanelPage() {
                         key={st}
                         type="button"
                         onClick={() => runAdminAction("UPDATE_PAYOUT", { id: p.id, status: st }, `Payout ${st}`)}
-                        className="rounded-lg border border-slate-200 px-2.5 py-1 font-semibold hover:bg-purple-50"
+                        className="rounded-lg border border-slate-200 px-2.5 py-1 font-semibold hover:bg-blue-50"
                       >
                         {st}
                       </button>
@@ -766,7 +766,7 @@ export default function AdminPanelPage() {
               <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft space-y-3">
                 <h3 className="font-heading text-base font-bold">Issued Certificates</h3>
                 {data.certificates.map((c) => (
-                  <div key={c.id} className="rounded-xl bg-[#F8F7FC] p-3 text-xs flex justify-between items-center gap-2">
+                  <div key={c.id} className="rounded-xl bg-[#F8FAFC] p-3 text-xs flex justify-between items-center gap-2">
                     <div>
                       <p className="font-mono font-bold text-brand-600">{c.certificateCode}</p>
                       <p className="font-semibold">{c.studentName} — {c.courseTitle}</p>
@@ -793,7 +793,7 @@ export default function AdminPanelPage() {
                   <p className="text-xs text-slate-600">No sequential task submissions yet.</p>
                 ) : (
                   (data.taskSubmissions || []).map((ts) => (
-                    <div key={ts.id} className="rounded-xl bg-[#F8F7FC] p-3 text-xs space-y-2">
+                    <div key={ts.id} className="rounded-xl bg-[#F8FAFC] p-3 text-xs space-y-2">
                       <div className="flex justify-between font-bold gap-2">
                         <span>
                           Task {ts.task.taskNumber} ({ts.subtaskCode}) — {ts.user.name}
@@ -856,7 +856,7 @@ export default function AdminPanelPage() {
               <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft space-y-3">
                 <h3 className="font-heading text-base font-bold">Project Submissions</h3>
                 {data.submissions.map((s) => (
-                  <div key={s.id} className="rounded-xl bg-[#F8F7FC] p-3 text-xs space-y-2">
+                  <div key={s.id} className="rounded-xl bg-[#F8FAFC] p-3 text-xs space-y-2">
                     <div className="flex justify-between font-bold">
                       <span>{s.title} ({s.user.name})</span>
                       <span className="text-brand-600">{s.status}</span>
@@ -924,7 +924,7 @@ export default function AdminPanelPage() {
                 <select
                   value={selectedTaskId}
                   onChange={(e) => handleSelectTask(e.target.value)}
-                  className="rounded-xl border border-slate-200 bg-[#F8F7FC] px-3 py-2 text-sm text-slate-900"
+                  className="rounded-xl border border-slate-200 bg-[#F8FAFC] px-3 py-2 text-sm text-slate-900"
                 >
                   {(data.internshipTasks || []).map((t) => (
                     <option key={t.id} value={t.id}>
@@ -937,19 +937,19 @@ export default function AdminPanelPage() {
                   placeholder="Task Title"
                   value={taskVideoForm.title}
                   onChange={(e) => setTaskVideoForm({ ...taskVideoForm, title: e.target.value })}
-                  className="rounded-xl border border-slate-200 bg-[#F8F7FC] px-3 py-2 text-sm text-slate-900"
+                  className="rounded-xl border border-slate-200 bg-[#F8FAFC] px-3 py-2 text-sm text-slate-900"
                 />
                 <input
                   placeholder="Video Title (e.g. Architecture & Setup Walkthrough)"
                   value={taskVideoForm.videoTitle}
                   onChange={(e) => setTaskVideoForm({ ...taskVideoForm, videoTitle: e.target.value })}
-                  className="rounded-xl border border-slate-200 bg-[#F8F7FC] px-3 py-2 text-sm text-slate-900"
+                  className="rounded-xl border border-slate-200 bg-[#F8FAFC] px-3 py-2 text-sm text-slate-900"
                 />
                 <input
                   placeholder="Video URL (MP4 or YouTube URL)"
                   value={taskVideoForm.videoUrl}
                   onChange={(e) => setTaskVideoForm({ ...taskVideoForm, videoUrl: e.target.value })}
-                  className="rounded-xl border border-slate-200 bg-[#F8F7FC] px-3 py-2 text-sm text-slate-900"
+                  className="rounded-xl border border-slate-200 bg-[#F8FAFC] px-3 py-2 text-sm text-slate-900"
                 />
               </div>
               <textarea
@@ -958,7 +958,7 @@ export default function AdminPanelPage() {
                 placeholder="Task Description / Implementation Instructions"
                 value={taskVideoForm.description}
                 onChange={(e) => setTaskVideoForm({ ...taskVideoForm, description: e.target.value })}
-                className="w-full rounded-xl border border-slate-200 bg-[#F8F7FC] px-3 py-2 text-sm text-slate-900"
+                className="w-full rounded-xl border border-slate-200 bg-[#F8FAFC] px-3 py-2 text-sm text-slate-900"
               />
               <button
                 type="submit"
@@ -977,7 +977,7 @@ export default function AdminPanelPage() {
             <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft space-y-3">
               <h2 className="font-heading text-lg font-bold">Free Kit &amp; Contact Leads</h2>
               {data.leads.map((l) => (
-                <div key={l.id} className="rounded-xl bg-[#F8F7FC] p-3 text-xs">
+                <div key={l.id} className="rounded-xl bg-[#F8FAFC] p-3 text-xs">
                   <div className="flex justify-between font-bold">
                     <span>{l.name} ({l.type})</span>
                     <span className="text-slate-600">{formatDate(l.createdAt)}</span>
@@ -990,7 +990,7 @@ export default function AdminPanelPage() {
             <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft space-y-3">
               <h2 className="font-heading text-lg font-bold">Placement, Hackathon &amp; Meetings</h2>
               {data.registrations.map((r) => (
-                <div key={r.id} className="rounded-xl bg-[#F8F7FC] p-3 text-xs space-y-1.5">
+                <div key={r.id} className="rounded-xl bg-[#F8FAFC] p-3 text-xs space-y-1.5">
                   <div className="flex justify-between font-bold">
                     <span>{r.name} ({r.type})</span>
                     <span className="text-brand-600">{r.status}</span>
@@ -1150,7 +1150,7 @@ export default function AdminPanelPage() {
               </h2>
               <div className="space-y-2 text-xs max-h-96 overflow-y-auto">
                 {data.notificationLogs.map((log) => (
-                  <div key={log.id} className="rounded-xl bg-[#F8F7FC] p-3 border border-slate-200">
+                  <div key={log.id} className="rounded-xl bg-[#F8FAFC] p-3 border border-slate-200">
                     <div className="flex justify-between font-bold">
                       <span>{log.channel} → {log.recipient}</span>
                       <span className="text-brand-600">{log.status}</span>

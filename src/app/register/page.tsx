@@ -53,7 +53,7 @@ function RegisterForm() {
   };
 
   return (
-    <div className="min-h-[80vh] bg-[#F8F7FC] py-12 px-4 flex items-center justify-center">
+    <div className="min-h-[80vh] bg-[#F8FAFC] py-12 px-4 flex items-center justify-center">
       <div className="w-full max-w-2xl rounded-3xl border border-slate-200 bg-white p-6 sm:p-10 shadow-card space-y-6">
         <div className="space-y-1.5">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-500/15 px-3 py-1 text-xs font-semibold text-brand-600">

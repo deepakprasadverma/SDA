@@ -40,7 +40,7 @@ export function ProjectMeetingSection() {
   };
 
   return (
-    <section className="py-10 bg-[#F8F7FC]">
+    <section className="py-10 bg-[#F8FAFC]">
       <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10">
         <div className="rounded-2xl bg-gradient-to-r from-brand-700 to-brand-600 p-6 sm:p-8 text-white shadow-card flex flex-col md:flex-row items-center justify-between gap-6">
           <div>
@@ -90,7 +90,7 @@ export function ProjectMeetingSection() {
                 type="button"
                 aria-label="Close booking dialog"
                 onClick={() => setOpen(false)}
-                className="rounded-lg p-1.5 text-slate-600 hover:bg-purple-50"
+                className="rounded-lg p-1.5 text-slate-600 hover:bg-blue-50"
               >
                 <X className="h-5 w-5" />
               </button>

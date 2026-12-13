@@ -293,7 +293,7 @@ export function InternshipTasksSection({
                 <FileDown className="h-3.5 w-3.5" /> Download LOR PDF
               </a>
             ) : (
-              <span className="inline-flex items-center justify-center gap-1 rounded-lg bg-purple-50 px-3 py-1.5 text-slate-600">
+              <span className="inline-flex items-center justify-center gap-1 rounded-lg bg-blue-50 px-3 py-1.5 text-slate-600">
                 <Lock className="h-3 w-3" /> Locked
               </span>
             )}
@@ -327,7 +327,7 @@ export function InternshipTasksSection({
                 <FileDown className="h-3.5 w-3.5" /> Download Certificate
               </a>
             ) : (
-              <span className="inline-flex items-center justify-center gap-1 rounded-lg bg-purple-50 px-3 py-1.5 text-slate-600">
+              <span className="inline-flex items-center justify-center gap-1 rounded-lg bg-blue-50 px-3 py-1.5 text-slate-600">
                 <Lock className="h-3 w-3" /> Locked
               </span>
             )}
@@ -406,7 +406,7 @@ export function InternshipTasksSection({
             <p className="text-sm text-slate-700 leading-relaxed">{activeTask.description}</p>
 
             {/* Task Tutorial Video Player */}
-            <div className="rounded-2xl border border-slate-200 bg-[#F8F7FC] overflow-hidden">
+            <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] overflow-hidden">
               <div className="px-4 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-2 text-xs font-bold text-slate-900">
                   <PlayCircle className="h-4 w-4 text-brand-600" />
@@ -487,7 +487,7 @@ export function InternshipTasksSection({
               <button
                 type="button"
                 onClick={() => setDeadlinesOpen((v) => !v)}
-                className="w-full flex items-center justify-between px-4 py-3 text-xs font-semibold text-slate-700 hover:bg-purple-50"
+                className="w-full flex items-center justify-between px-4 py-3 text-xs font-semibold text-slate-700 hover:bg-blue-50"
               >
                 <span className="inline-flex items-center gap-2">
                   <Calendar className="h-4 w-4 text-emerald-700" />
@@ -589,7 +589,7 @@ export function InternshipTasksSection({
           </div>
 
           {/* Start Early / Bonus Points Card */}
-          <div className="rounded-2xl border border-violet-500/30 bg-purple-50 p-5 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="rounded-2xl border border-violet-500/30 bg-blue-50 p-5 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-start gap-3">
               <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-500/20 text-brand-700 shrink-0">
                 <Sparkles className="h-4 w-4" />
@@ -733,7 +733,7 @@ export function InternshipTasksSection({
                           href={sub.submissionUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-slate-700 hover:bg-purple-50"
+                          className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-slate-700 hover:bg-blue-50"
                         >
                           <ExternalLink className="h-3.5 w-3.5" /> Open Work
                         </a>
@@ -742,7 +742,7 @@ export function InternshipTasksSection({
                           onClick={() =>
                             setExpandedFeedbackId(expandedFeedbackId === sub.id ? null : sub.id)
                           }
-                          className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-slate-700 hover:bg-purple-50"
+                          className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-slate-700 hover:bg-blue-50"
                         >
                           <MessageSquare className="h-3.5 w-3.5" /> Feedback
                         </button>
