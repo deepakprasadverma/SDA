@@ -79,16 +79,16 @@ export function CatalogExplorer({
   };
 
   return (
-    <div className="py-8 sm:py-12 bg-[#0B0D11]">
+    <div className="py-8 sm:py-12 bg-[#F8F7FC]">
       <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10 space-y-6 sm:space-y-8">
         <div>
-          <span className="text-xs font-semibold uppercase tracking-wider text-brand-400">
+          <span className="text-xs font-semibold uppercase tracking-wider text-brand-600">
             Program Catalog
           </span>
-          <h1 className="font-heading text-2xl sm:text-4xl font-bold text-slate-50 mt-1">
+          <h1 className="font-heading text-2xl sm:text-4xl font-bold text-slate-900 mt-1">
             {heading}
           </h1>
-          <p className="text-sm sm:text-base text-slate-400 mt-1">{subheading}</p>
+          <p className="text-sm sm:text-base text-slate-600 mt-1">{subheading}</p>
         </div>
 
         {/* Mobile Filter Toggle */}
@@ -96,9 +96,9 @@ export function CatalogExplorer({
           <button
             type="button"
             onClick={() => setMobileFiltersOpen((v) => !v)}
-            className="inline-flex items-center gap-2 rounded-xl border border-[#242936] bg-[#12151C] px-4 py-2.5 text-xs font-semibold text-slate-200"
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700"
           >
-            <Filter className="h-4 w-4 text-brand-400" />
+            <Filter className="h-4 w-4 text-brand-600" />
             {mobileFiltersOpen ? "Hide Filters" : "Filter & Search Courses"}
           </button>
         </div>
@@ -108,23 +108,23 @@ export function CatalogExplorer({
           <aside
             className={`${
               mobileFiltersOpen ? "block" : "hidden"
-            } lg:block lg:col-span-3 rounded-2xl border border-[#242936] bg-[#12151C] p-5 shadow-soft space-y-5 lg:sticky lg:top-24`}
+            } lg:block lg:col-span-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-soft space-y-5 lg:sticky lg:top-24`}
           >
-            <div className="flex items-center justify-between border-b border-[#1E2330] pb-3">
-              <span className="inline-flex items-center gap-2 font-heading text-sm font-bold text-slate-50">
-                <Filter className="h-4 w-4 text-brand-400" /> Filters
+            <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+              <span className="inline-flex items-center gap-2 font-heading text-sm font-bold text-slate-900">
+                <Filter className="h-4 w-4 text-brand-600" /> Filters
               </span>
               <button
                 type="button"
                 onClick={resetFilters}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-brand-400 hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-brand-600 hover:underline"
               >
                 <RotateCcw className="h-3 w-3" /> Clear All Filters
               </button>
             </div>
 
             <div className="relative">
-              <Search className="h-4 w-4 text-slate-400 absolute left-3 top-3" />
+              <Search className="h-4 w-4 text-slate-600 absolute left-3 top-3" />
               <input
                 type="search"
                 value={search}
@@ -133,13 +133,13 @@ export function CatalogExplorer({
                   setPage(1);
                 }}
                 placeholder="Search AI, MERN, VLSI..."
-                className="w-full rounded-xl border border-[#242936] pl-9 pr-3 py-2 text-xs"
+                className="w-full rounded-xl border border-slate-200 pl-9 pr-3 py-2 text-xs"
               />
             </div>
 
             <div className="space-y-2">
-              <label className="block text-xs font-bold text-slate-200">Duration</label>
-              <div className="space-y-1.5 text-xs text-slate-300">
+              <label className="block text-xs font-bold text-slate-700">Duration</label>
+              <div className="space-y-1.5 text-xs text-slate-700">
                 {[
                   { value: "all", label: "All Durations" },
                   { value: "1", label: "1-Month Internship" },
@@ -163,7 +163,7 @@ export function CatalogExplorer({
             </div>
 
             <div className="space-y-2">
-              <label className="block text-xs font-bold text-slate-200">Level</label>
+              <label className="block text-xs font-bold text-slate-700">Level</label>
               <select
                 aria-label="Filter by level"
                 value={level}
@@ -171,7 +171,7 @@ export function CatalogExplorer({
                   setLevel(e.target.value);
                   setPage(1);
                 }}
-                className="w-full rounded-xl border border-[#242936] px-3 py-2 text-xs"
+                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs"
               >
                 <option value="all">All Levels</option>
                 <option value="BEGINNER">Beginner</option>
@@ -181,7 +181,7 @@ export function CatalogExplorer({
             </div>
 
             <div className="space-y-2">
-              <label className="block text-xs font-bold text-slate-200">Price Range</label>
+              <label className="block text-xs font-bold text-slate-700">Price Range</label>
               <select
                 aria-label="Filter by price"
                 value={maxPrice}
@@ -189,7 +189,7 @@ export function CatalogExplorer({
                   setMaxPrice(e.target.value);
                   setPage(1);
                 }}
-                className="w-full rounded-xl border border-[#242936] px-3 py-2 text-xs"
+                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs"
               >
                 <option value="all">Any Price</option>
                 <option value="1200">Under ₹1,200</option>
@@ -199,8 +199,8 @@ export function CatalogExplorer({
             </div>
 
             <div className="space-y-2">
-              <label className="block text-xs font-bold text-slate-200">Category</label>
-              <div className="max-h-56 overflow-y-auto space-y-1.5 pr-1 text-xs text-slate-300">
+              <label className="block text-xs font-bold text-slate-700">Category</label>
+              <div className="max-h-56 overflow-y-auto space-y-1.5 pr-1 text-xs text-slate-700">
                 <label className="flex items-center gap-2 cursor-pointer">
                   <input
                     type="radio"
@@ -233,17 +233,17 @@ export function CatalogExplorer({
 
           {/* Right Main Grid */}
           <div className="lg:col-span-9 space-y-6">
-            <div className="rounded-2xl border border-[#242936] bg-[#12151C] px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
-              <span className="text-slate-400">
-                Showing <strong className="text-slate-50">{filtered.length}</strong> programs
+            <div className="rounded-2xl border border-slate-200 bg-white px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+              <span className="text-slate-600">
+                Showing <strong className="text-slate-900">{filtered.length}</strong> programs
               </span>
               <div className="flex items-center gap-2">
-                <SlidersHorizontal className="h-3.5 w-3.5 text-slate-400" />
+                <SlidersHorizontal className="h-3.5 w-3.5 text-slate-600" />
                 <select
                   aria-label="Sort courses"
                   value={sort}
                   onChange={(e) => setSort(e.target.value)}
-                  className="rounded-lg border border-[#242936] px-2.5 py-1.5 text-xs"
+                  className="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs"
                 >
                   <option value="popular">Most Popular</option>
                   <option value="rating">Highest Rated</option>
@@ -254,11 +254,11 @@ export function CatalogExplorer({
             </div>
 
             {visible.length === 0 ? (
-              <div className="rounded-2xl border border-[#242936] bg-[#12151C] p-12 text-center">
-                <p className="font-heading text-lg font-bold text-slate-50">
+              <div className="rounded-2xl border border-slate-200 bg-white p-12 text-center">
+                <p className="font-heading text-lg font-bold text-slate-900">
                   No matching courses found
                 </p>
-                <p className="text-sm text-slate-400 mt-1">
+                <p className="text-sm text-slate-600 mt-1">
                   Try clearing some filters or searching a broader keyword.
                 </p>
                 <button
@@ -283,7 +283,7 @@ export function CatalogExplorer({
                   type="button"
                   disabled={safePage <= 1}
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
-                  className="rounded-xl border border-[#242936] bg-[#12151C] px-3.5 py-2 text-xs font-semibold text-slate-300 disabled:opacity-40"
+                  className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 disabled:opacity-40"
                 >
                   Previous
                 </button>
@@ -295,7 +295,7 @@ export function CatalogExplorer({
                     className={`h-9 w-9 rounded-xl text-xs font-semibold ${
                       safePage === idx + 1
                         ? "bg-brand-600 text-white"
-                        : "border border-[#242936] bg-[#12151C] text-slate-300 hover:bg-[#1E2432]"
+                        : "border border-slate-200 bg-white text-slate-700 hover:bg-brand-700"
                     }`}
                   >
                     {idx + 1}
@@ -305,7 +305,7 @@ export function CatalogExplorer({
                   type="button"
                   disabled={safePage >= totalPages}
                   onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                  className="rounded-xl border border-[#242936] bg-[#12151C] px-3.5 py-2 text-xs font-semibold text-slate-300 disabled:opacity-40"
+                  className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 disabled:opacity-40"
                 >
                   Next
                 </button>

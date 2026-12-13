@@ -25,21 +25,21 @@ export default async function PlacementMaterialPage() {
   }
 
   return (
-    <div className="py-14 bg-[#0B0D11]">
+    <div className="py-14 bg-[#F8F7FC]">
       <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10 space-y-8">
-        <div className="rounded-3xl border border-[#242936] bg-[#12151C] p-8 sm:p-10 shadow-card grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="rounded-3xl border border-slate-200 bg-white p-8 sm:p-10 shadow-card grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 space-y-4">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-500/15 px-3 py-1 text-xs font-semibold text-brand-400">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-500/15 px-3 py-1 text-xs font-semibold text-brand-600">
               <FileText className="h-3.5 w-3.5" /> Digital Placement Kit
             </span>
-            <h1 className="font-heading text-3xl sm:text-4xl font-bold text-slate-50">
+            <h1 className="font-heading text-3xl sm:text-4xl font-bold text-slate-900">
               {bundle?.title || "Complete Placement Material & Interview Prep Bundle"}
             </h1>
-            <p className="text-sm sm:text-base text-slate-400 leading-relaxed">
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
               {bundle?.description ||
                 "Curated DSA roadmaps, SQL/DBMS/OS/CN quick-reference sheets, ATS resume templates, and HR interview frameworks."}
             </p>
-            <ul className="space-y-2 text-sm text-slate-300">
+            <ul className="space-y-2 text-sm text-slate-700">
               {[
                 "500+ topic-wise DSA & coding pattern sheets",
                 "ATS-friendly resume templates + GitHub portfolio checklist",
@@ -55,25 +55,25 @@ export default async function PlacementMaterialPage() {
           </div>
 
           <div className="lg:col-span-5 rounded-2xl border border-brand-500/20 bg-brand-500/10 p-6 space-y-5">
-            <div className="flex items-center gap-2 text-brand-400 font-semibold text-xs">
+            <div className="flex items-center gap-2 text-brand-600 font-semibold text-xs">
               <BookOpen className="h-4 w-4" /> Instant Digital Delivery
             </div>
             <div>
               <div className="flex items-baseline gap-3">
                 {bundle?.discountPrice === 0 ? (
-                  <span className="font-heading text-3xl font-extrabold text-emerald-400">
-                    FREE <span className="text-sm font-normal text-slate-400">(₹0)</span>
+                  <span className="font-heading text-3xl font-extrabold text-emerald-700">
+                    FREE <span className="text-sm font-normal text-slate-600">(₹0)</span>
                   </span>
                 ) : (
-                  <span className="font-heading text-3xl font-extrabold text-slate-50">
+                  <span className="font-heading text-3xl font-extrabold text-slate-900">
                     {formatINR(bundle?.discountPrice ?? 0)}
                   </span>
                 )}
-                <span className="text-sm text-slate-400 line-through">
+                <span className="text-sm text-slate-600 line-through">
                   {formatINR(bundle?.strikePrice ?? 1999)}
                 </span>
               </div>
-              <p className="text-xs text-slate-400 mt-1">
+              <p className="text-xs text-slate-600 mt-1">
                 {bundle?.discountPrice === 0
                   ? "100% Free Instant Access in Student Portal"
                   : "One-time access • GST invoice included"}

@@ -60,17 +60,17 @@ const DIGITAL_SERVICES = [
 
 export default function ServicesPage() {
   return (
-    <div className="py-12 bg-[#0B0D11]">
+    <div className="py-12 bg-[#F8F7FC]">
       <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10 space-y-12">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-3xl space-y-3">
-            <span className="text-xs font-semibold uppercase tracking-wider text-sky-400">
+            <span className="text-xs font-semibold uppercase tracking-wider text-sky-600">
               Digital Services • {BRAND_CONFIG.name}
             </span>
-            <h1 className="font-heading text-3xl sm:text-4xl font-bold text-slate-50">
+            <h1 className="font-heading text-3xl sm:text-4xl font-bold text-slate-900">
               Custom Digital Services for Startups, Businesses &amp; Institutions
             </h1>
-            <p className="text-sm sm:text-base text-slate-400 leading-relaxed">
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
               Headquartered Near Vinoba Bhave University, Hazaribag, Jharkhand — we design and
               ship fast websites, mobile apps, cloud systems, and AI tools.
             </p>
@@ -88,19 +88,19 @@ export default function ServicesPage() {
           {DIGITAL_SERVICES.map((s) => (
             <div
               key={s.title}
-              className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft space-y-4 hover:border-sky-500/40 transition-colors"
+              className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft space-y-4 hover:border-sky-500/40 transition-colors"
             >
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-500/15 text-sky-400">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-500/15 text-sky-600">
                 <s.icon className="h-5 w-5" />
               </div>
               <div>
-                <h2 className="font-heading text-lg font-bold text-slate-50">{s.title}</h2>
-                <p className="mt-2 text-sm text-slate-400 leading-relaxed">{s.desc}</p>
+                <h2 className="font-heading text-lg font-bold text-slate-900">{s.title}</h2>
+                <p className="mt-2 text-sm text-slate-600 leading-relaxed">{s.desc}</p>
               </div>
-              <ul className="space-y-1.5 pt-2 border-t border-[#1E2330] text-xs text-slate-300">
+              <ul className="space-y-1.5 pt-2 border-t border-slate-200 text-xs text-slate-700">
                 {s.deliverables.map((d) => (
                   <li key={d} className="flex items-center gap-2">
-                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
+                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-700 shrink-0" />
                     <span>{d}</span>
                   </li>
                 ))}
@@ -114,14 +114,14 @@ export default function ServicesPage() {
           <div className="lg:col-span-7">
             <ServicesQuoteForm />
           </div>
-          <div className="lg:col-span-5 rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft space-y-4">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500/15 text-brand-400">
+          <div className="lg:col-span-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-soft space-y-4">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500/15 text-brand-600">
               <BarChart3 className="h-5 w-5" />
             </div>
-            <h2 className="font-heading text-xl font-bold text-slate-50">
+            <h2 className="font-heading text-xl font-bold text-slate-900">
               Campus Workshops &amp; Institutional MoUs
             </h2>
-            <p className="text-sm text-slate-400 leading-relaxed">
+            <p className="text-sm text-slate-600 leading-relaxed">
               We also partner with colleges and university departments for practical hackathons,
               summer/winter internship cohorts, and placement readiness bootcamps.
             </p>
@@ -134,7 +134,7 @@ export default function ServicesPage() {
               </Link>
               <Link
                 href="/placements"
-                className="rounded-xl border border-[#242936] px-4 py-2.5 text-xs font-semibold text-slate-300 hover:bg-[#1A1E29]"
+                className="rounded-xl border border-slate-200 px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-purple-50"
               >
                 Placement Drives
               </Link>

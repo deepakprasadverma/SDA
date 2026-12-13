@@ -227,33 +227,33 @@ export function InternshipTasksSection({
   return (
     <div className="space-y-6">
       {/* 1. Milestone & Document Unlock Bar (Enroll -> Offer Letter -> Tasks -> LOR & Certificate) */}
-      <div className="rounded-2xl border border-[#242936] bg-[#12151C] p-5 shadow-soft space-y-4">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-brand-400">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-brand-600">
               Internship Workflow &amp; Documents
             </span>
-            <h2 className="font-heading text-lg font-bold text-slate-50">{courseTitle}</h2>
+            <h2 className="font-heading text-lg font-bold text-slate-900">{courseTitle}</h2>
           </div>
-          <span className="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-3 py-1 text-xs font-semibold text-emerald-400">
+          <span className="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-3 py-1 text-xs font-semibold text-emerald-700">
             {completedTaskIds.size} / {tasks.length} Tasks Completed
           </span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3.5 text-xs">
-            <p className="font-bold text-emerald-300 flex items-center gap-1.5">
+            <p className="font-bold text-emerald-700 flex items-center gap-1.5">
               <CheckCircle2 className="h-4 w-4" /> 1. Course Unlocked
             </p>
-            <p className="text-slate-300 mt-1">Active since {formatDate(enrolledAt)}</p>
+            <p className="text-slate-700 mt-1">Active since {formatDate(enrolledAt)}</p>
           </div>
 
           <div className="rounded-xl border border-brand-500/40 bg-brand-500/10 p-3.5 text-xs flex flex-col justify-between gap-2">
             <div>
-              <p className="font-bold text-brand-300 flex items-center gap-1.5">
+              <p className="font-bold text-brand-700 flex items-center gap-1.5">
                 <FileText className="h-4 w-4" /> 2. Offer Letter Open
               </p>
-              <p className="text-slate-400 mt-0.5 font-mono text-[11px]">
+              <p className="text-slate-600 mt-0.5 font-mono text-[11px]">
                 {offerLetterCode || "Ready to generate"}
               </p>
             </div>
@@ -269,19 +269,19 @@ export function InternshipTasksSection({
             className={`rounded-xl border p-3.5 text-xs flex flex-col justify-between gap-2 ${
               allCompleted
                 ? "border-amber-500/40 bg-amber-500/10"
-                : "border-[#242936] bg-[#161922]"
+                : "border-slate-200 bg-slate-50"
             }`}
           >
             <div>
               <p
                 className={`font-bold flex items-center gap-1.5 ${
-                  allCompleted ? "text-amber-300" : "text-slate-400"
+                  allCompleted ? "text-amber-800" : "text-slate-600"
                 }`}
               >
                 {allCompleted ? <Award className="h-4 w-4" /> : <Lock className="h-4 w-4" />}
                 3. Letter of Recommendation
               </p>
-              <p className="text-slate-400 mt-0.5 text-[11px]">
+              <p className="text-slate-600 mt-0.5 text-[11px]">
                 {allCompleted ? lorCode || "Unlocked" : "Complete all tasks to unlock"}
               </p>
             </div>
@@ -293,7 +293,7 @@ export function InternshipTasksSection({
                 <FileDown className="h-3.5 w-3.5" /> Download LOR PDF
               </a>
             ) : (
-              <span className="inline-flex items-center justify-center gap-1 rounded-lg bg-[#1E2330] px-3 py-1.5 text-slate-400">
+              <span className="inline-flex items-center justify-center gap-1 rounded-lg bg-purple-50 px-3 py-1.5 text-slate-600">
                 <Lock className="h-3 w-3" /> Locked
               </span>
             )}
@@ -303,19 +303,19 @@ export function InternshipTasksSection({
             className={`rounded-xl border p-3.5 text-xs flex flex-col justify-between gap-2 ${
               allCompleted && certificateCode
                 ? "border-emerald-500/40 bg-emerald-500/10"
-                : "border-[#242936] bg-[#161922]"
+                : "border-slate-200 bg-slate-50"
             }`}
           >
             <div>
               <p
                 className={`font-bold flex items-center gap-1.5 ${
-                  allCompleted ? "text-emerald-300" : "text-slate-400"
+                  allCompleted ? "text-emerald-700" : "text-slate-600"
                 }`}
               >
                 {allCompleted ? <Award className="h-4 w-4" /> : <Lock className="h-4 w-4" />}
                 4. Completion Certificate
               </p>
-              <p className="text-slate-400 mt-0.5 font-mono text-[11px]">
+              <p className="text-slate-600 mt-0.5 font-mono text-[11px]">
                 {certificateCode || "Unlocks after final task"}
               </p>
             </div>
@@ -327,7 +327,7 @@ export function InternshipTasksSection({
                 <FileDown className="h-3.5 w-3.5" /> Download Certificate
               </a>
             ) : (
-              <span className="inline-flex items-center justify-center gap-1 rounded-lg bg-[#1E2330] px-3 py-1.5 text-slate-400">
+              <span className="inline-flex items-center justify-center gap-1 rounded-lg bg-purple-50 px-3 py-1.5 text-slate-600">
                 <Lock className="h-3 w-3" /> Locked
               </span>
             )}
@@ -350,12 +350,12 @@ export function InternshipTasksSection({
                 active
                   ? "border-brand-500 bg-brand-600 text-white shadow-sm"
                   : unlocked
-                  ? "border-[#242936] bg-[#12151C] text-slate-200 hover:border-brand-500/50"
-                  : "border-[#1E2330] bg-[#0F1117] text-slate-500 cursor-not-allowed"
+                  ? "border-slate-200 bg-white text-slate-700 hover:border-brand-500/50"
+                  : "border-slate-200 bg-slate-100 text-slate-500 cursor-not-allowed"
               }`}
             >
               {done ? (
-                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-700" />
               ) : !unlocked ? (
                 <Lock className="h-3.5 w-3.5" />
               ) : (
@@ -368,12 +368,12 @@ export function InternshipTasksSection({
       </div>
 
       {errorMsg && (
-        <div className="rounded-xl border border-red-500/30 bg-red-500/15 px-4 py-3 text-xs font-medium text-red-300">
+        <div className="rounded-xl border border-red-500/30 bg-red-500/15 px-4 py-3 text-xs font-medium text-red-700">
           {errorMsg}
         </div>
       )}
       {statusMsg && (
-        <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/15 px-4 py-3 text-xs font-medium text-emerald-300">
+        <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/15 px-4 py-3 text-xs font-medium text-emerald-700">
           {statusMsg}
         </div>
       )}
@@ -382,18 +382,18 @@ export function InternshipTasksSection({
       {activeTask && (
         <div className="space-y-5">
           {/* Header + Video Tutorial Player */}
-          <div className="rounded-2xl border border-[#242936] bg-[#12151C] p-5 sm:p-6 shadow-soft space-y-5">
-            <p className="text-xs text-slate-400">
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-soft space-y-5">
+            <p className="text-xs text-slate-600">
               Dashboard /{" "}
-              <span className="text-brand-400 font-semibold">Task {activeTask.taskNumber}</span>
+              <span className="text-brand-600 font-semibold">Task {activeTask.taskNumber}</span>
             </p>
             <div className="flex items-start gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-500/15 text-brand-400 shrink-0">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-500/15 text-brand-600 shrink-0">
                 <Rocket className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="font-heading text-xl font-bold text-slate-50">{activeTask.title}</h3>
-                <p className="text-xs text-slate-400 mt-0.5">
+                <h3 className="font-heading text-xl font-bold text-slate-900">{activeTask.title}</h3>
+                <p className="text-xs text-slate-600 mt-0.5">
                   {completedTaskIds.has(activeTask.id)
                     ? "Work submitted — resubmit any time before the deadline to improve your score."
                     : `Watch the tutorial video and submit below to unlock Task ${
@@ -403,13 +403,13 @@ export function InternshipTasksSection({
               </div>
             </div>
 
-            <p className="text-sm text-slate-300 leading-relaxed">{activeTask.description}</p>
+            <p className="text-sm text-slate-700 leading-relaxed">{activeTask.description}</p>
 
             {/* Task Tutorial Video Player */}
-            <div className="rounded-2xl border border-[#242936] bg-[#0B0D11] overflow-hidden">
-              <div className="px-4 py-3 border-b border-[#1E2330] flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-2 text-xs font-bold text-slate-100">
-                  <PlayCircle className="h-4 w-4 text-brand-400" />
+            <div className="rounded-2xl border border-slate-200 bg-[#F8F7FC] overflow-hidden">
+              <div className="px-4 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-2 text-xs font-bold text-slate-900">
+                  <PlayCircle className="h-4 w-4 text-brand-600" />
                   {activeTask.videoTitle || `Task ${activeTask.taskNumber} Video Walkthrough`}
                 </span>
                 <button
@@ -418,8 +418,8 @@ export function InternshipTasksSection({
                   onClick={handleMarkVideoWatched}
                   className={`rounded-lg px-3 py-1 text-[11px] font-semibold transition-colors ${
                     activeVideoWatched
-                      ? "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"
-                      : "bg-brand-600/20 text-brand-300 border border-brand-500/40 hover:bg-brand-600 hover:text-white"
+                      ? "bg-emerald-500/15 text-emerald-700 border border-emerald-500/30"
+                      : "bg-brand-600/20 text-brand-700 border border-brand-500/40 hover:bg-brand-600 hover:text-white"
                   }`}
                 >
                   {activeVideoWatched
@@ -443,7 +443,7 @@ export function InternshipTasksSection({
 
             {/* Interactive Subtask Checklist (Click any subtask to submit it) */}
             <div className="space-y-2">
-              <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
+              <p className="text-xs font-bold uppercase tracking-wider text-slate-600">
                 Subtasks Checklist (Click to select for submission)
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
@@ -462,20 +462,20 @@ export function InternshipTasksSection({
                       className={`text-left rounded-xl border p-3 text-xs transition-all ${
                         subtaskCode === st.code
                           ? "border-brand-500 bg-brand-500/15"
-                          : "border-[#242936] bg-[#161922] hover:border-brand-500/40"
+                          : "border-slate-200 bg-slate-50 hover:border-brand-500/40"
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-bold text-slate-100">Task {st.code}</span>
+                        <span className="font-bold text-slate-900">Task {st.code}</span>
                         {subDone ? (
-                          <span className="text-emerald-400 font-bold">
+                          <span className="text-emerald-700 font-bold">
                             ✓ {bestSub ? `${bestSub.marksAwarded}/${st.maxMarks}` : "Done"}
                           </span>
                         ) : (
-                          <span className="text-slate-400">{st.maxMarks} marks</span>
+                          <span className="text-slate-600">{st.maxMarks} marks</span>
                         )}
                       </div>
-                      <p className="text-slate-400 mt-1 line-clamp-1">{st.title}</p>
+                      <p className="text-slate-600 mt-1 line-clamp-1">{st.title}</p>
                     </button>
                   );
                 })}
@@ -483,14 +483,14 @@ export function InternshipTasksSection({
             </div>
 
             {/* All Deadlines Dropdown */}
-            <div className="rounded-xl border border-[#242936] bg-[#161922] overflow-hidden">
+            <div className="rounded-xl border border-slate-200 bg-slate-50 overflow-hidden">
               <button
                 type="button"
                 onClick={() => setDeadlinesOpen((v) => !v)}
-                className="w-full flex items-center justify-between px-4 py-3 text-xs font-semibold text-slate-200 hover:bg-[#1B1F2B]"
+                className="w-full flex items-center justify-between px-4 py-3 text-xs font-semibold text-slate-700 hover:bg-purple-50"
               >
                 <span className="inline-flex items-center gap-2">
-                  <Calendar className="h-4 w-4 text-emerald-400" />
+                  <Calendar className="h-4 w-4 text-emerald-700" />
                   All deadlines
                 </span>
                 <ChevronDown
@@ -498,16 +498,16 @@ export function InternshipTasksSection({
                 />
               </button>
               {deadlinesOpen && (
-                <div className="px-4 pb-3 pt-1 border-t border-[#242936] grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div className="px-4 pb-3 pt-1 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                   <div>
-                    <span className="text-slate-400 block">Soft Deadline (Bonus Eligible):</span>
-                    <strong className="text-emerald-400">
+                    <span className="text-slate-600 block">Soft Deadline (Bonus Eligible):</span>
+                    <strong className="text-emerald-700">
                       {addDays(enrolledAt, activeTask.softDeadlineDays)} (23:59 IST)
                     </strong>
                   </div>
                   <div>
-                    <span className="text-slate-400 block">Hard Deadline:</span>
-                    <strong className="text-amber-300">
+                    <span className="text-slate-600 block">Hard Deadline:</span>
+                    <strong className="text-amber-800">
                       {addDays(enrolledAt, activeTask.hardDeadlineDays)} (23:59 IST)
                     </strong>
                   </div>
@@ -516,14 +516,14 @@ export function InternshipTasksSection({
             </div>
 
             {/* Info Banner + Guide Books */}
-            <div className="rounded-xl border border-violet-500/30 bg-violet-500/10 px-4 py-3 text-xs text-violet-200">
+            <div className="rounded-xl border border-violet-500/30 bg-violet-500/10 px-4 py-3 text-xs text-brand-700">
               Only showing tasks unlocked in sequence. Task {activeTask.taskNumber + 1} unlocks
               automatically once Task {activeTask.taskNumber} is submitted and verified.
             </div>
 
             {activeTask.guideTitle && (
               <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
                   Open Task Guides:
                 </span>
                 <Link
@@ -537,37 +537,37 @@ export function InternshipTasksSection({
           </div>
 
           {/* Task Submission & Penalty Policy */}
-          <div className="rounded-2xl border border-[#242936] bg-[#12151C] p-5 sm:p-6 shadow-soft space-y-4">
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-soft space-y-4">
             <div className="flex items-start gap-3">
               <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-rose-500/15 text-rose-400 shrink-0">
                 <Scale className="h-4 w-4" />
               </div>
               <div>
-                <h4 className="font-heading text-base font-bold text-slate-50">
+                <h4 className="font-heading text-base font-bold text-slate-900">
                   Task Submission &amp; Penalty Policy
                 </h4>
-                <p className="text-xs text-slate-400 mt-0.5">
+                <p className="text-xs text-slate-600 mt-0.5">
                   Deadlines are applied at 23:59 IST. Submitting before the hard deadline carries no penalty.
                 </p>
               </div>
             </div>
 
-            <div className="rounded-xl border border-[#242936] overflow-hidden text-[11px] sm:text-xs">
-              <div className="grid grid-cols-2 bg-[#161922] px-4 py-2.5 font-bold uppercase tracking-wider text-slate-400">
+            <div className="rounded-xl border border-slate-200 overflow-hidden text-[11px] sm:text-xs">
+              <div className="grid grid-cols-2 bg-slate-50 px-4 py-2.5 font-bold uppercase tracking-wider text-slate-600">
                 <span>When You Submit</span>
                 <span>Penalty</span>
               </div>
-              <div className="divide-y divide-[#1E2330]">
+              <div className="divide-y divide-slate-200">
                 <div className="grid grid-cols-2 px-4 py-2.5 gap-2">
-                  <span className="text-slate-300">Before Soft / Hard Deadline</span>
-                  <span className="font-semibold text-emerald-400">No penalty + Bonus Points</span>
+                  <span className="text-slate-700">Before Soft / Hard Deadline</span>
+                  <span className="font-semibold text-emerald-700">No penalty + Bonus Points</span>
                 </div>
                 <div className="grid grid-cols-2 px-4 py-2.5 gap-2">
-                  <span className="text-slate-300">Up to 7 days after hard deadline</span>
-                  <span className="font-semibold text-amber-400">10% of task marks</span>
+                  <span className="text-slate-700">Up to 7 days after hard deadline</span>
+                  <span className="font-semibold text-amber-500">10% of task marks</span>
                 </div>
                 <div className="grid grid-cols-2 px-4 py-2.5 gap-2">
-                  <span className="text-slate-300">More than 7 days after hard deadline</span>
+                  <span className="text-slate-700">More than 7 days after hard deadline</span>
                   <span className="font-semibold text-rose-400">25% of task marks</span>
                 </div>
               </div>
@@ -576,12 +576,12 @@ export function InternshipTasksSection({
             <button
               type="button"
               onClick={() => setExampleOpen((v) => !v)}
-              className="text-xs font-semibold text-brand-400 hover:underline"
+              className="text-xs font-semibold text-brand-600 hover:underline"
             >
               {exampleOpen ? "▾ Hide worked example" : "▸ See a worked example"}
             </button>
             {exampleOpen && (
-              <p className="rounded-xl bg-[#161922] p-3 text-xs text-slate-300">
+              <p className="rounded-xl bg-slate-50 p-3 text-xs text-slate-700">
                 Example: On a 40-mark subtask submitted before the soft deadline, a full solution
                 scores ~38–40/40 plus +{activeTask.bonusPoints} Spark Bonus Points.
               </p>
@@ -589,22 +589,22 @@ export function InternshipTasksSection({
           </div>
 
           {/* Start Early / Bonus Points Card */}
-          <div className="rounded-2xl border border-violet-500/30 bg-[#141624] p-5 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="rounded-2xl border border-violet-500/30 bg-purple-50 p-5 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-start gap-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-500/20 text-violet-300 shrink-0">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-500/20 text-brand-700 shrink-0">
                 <Sparkles className="h-4 w-4" />
               </div>
               <div>
-                <h4 className="font-heading text-sm font-bold text-slate-50">
+                <h4 className="font-heading text-sm font-bold text-slate-900">
                   Start early. Finish each subtask before its soft deadline.
                 </h4>
-                <p className="text-xs text-slate-400 mt-0.5">
+                <p className="text-xs text-slate-600 mt-0.5">
                   Earn Spark Consistency Points for timely task completion alongside your final LOR.
                 </p>
               </div>
             </div>
             <div className="flex items-center gap-2 shrink-0">
-              <span className="rounded-xl border border-violet-500/40 bg-violet-500/15 px-3.5 py-2 text-xs font-bold text-violet-300">
+              <span className="rounded-xl border border-violet-500/40 bg-violet-500/15 px-3.5 py-2 text-xs font-bold text-brand-700">
                 ⚡ {totalBonusPoints} pts earned
               </span>
             </div>
@@ -613,25 +613,25 @@ export function InternshipTasksSection({
           {/* Submit Work Form */}
           <form
             onSubmit={handleSubmit}
-            className="rounded-2xl border border-[#242936] bg-[#12151C] p-5 sm:p-6 shadow-soft space-y-4"
+            className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-soft space-y-4"
           >
             <div className="flex items-center justify-between gap-2">
-              <h4 className="font-heading text-base font-bold text-slate-50 flex items-center gap-2">
-                <UploadCloud className="h-5 w-5 text-brand-400" />
+              <h4 className="font-heading text-base font-bold text-slate-900 flex items-center gap-2">
+                <UploadCloud className="h-5 w-5 text-brand-600" />
                 Submit Task {activeTask.taskNumber} Deliverable
               </h4>
-              <span className="text-xs text-slate-400">Max Marks: {activeTask.maxMarks}</span>
+              <span className="text-xs text-slate-600">Max Marks: {activeTask.maxMarks}</span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
                   Select Subtask
                 </label>
                 <select
                   value={subtaskCode}
                   onChange={(e) => setSubtaskCode(e.target.value)}
-                  className="w-full rounded-xl border border-[#242936] px-3.5 py-2.5 text-sm"
+                  className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
                 >
                   {subtasks.map((st) => (
                     <option key={st.code} value={st.code}>
@@ -641,7 +641,7 @@ export function InternshipTasksSection({
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
                   GitHub Repo / Google Drive Link *
                 </label>
                 <input
@@ -650,7 +650,7 @@ export function InternshipTasksSection({
                   value={submissionUrl}
                   onChange={(e) => setSubmissionUrl(e.target.value)}
                   placeholder="https://github.com/username/project-task"
-                  className="w-full rounded-xl border border-[#242936] px-3.5 py-2.5 text-sm"
+                  className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
                 />
               </div>
             </div>
@@ -661,13 +661,13 @@ export function InternshipTasksSection({
                 value={liveUrl}
                 onChange={(e) => setLiveUrl(e.target.value)}
                 placeholder="Live Deployment / Demo Video URL (Optional)"
-                className="rounded-xl border border-[#242936] px-3.5 py-2.5 text-sm"
+                className="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
               />
               <input
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Implementation summary / notes for mentor..."
-                className="rounded-xl border border-[#242936] px-3.5 py-2.5 text-sm"
+                className="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
               />
             </div>
 
@@ -684,25 +684,25 @@ export function InternshipTasksSection({
           </form>
 
           {/* Submission History */}
-          <div className="rounded-2xl border border-[#242936] bg-[#12151C] p-5 sm:p-6 shadow-soft space-y-4">
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-soft space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h4 className="font-heading text-base font-bold text-slate-50">
+                <h4 className="font-heading text-base font-bold text-slate-900">
                   Submission history
                 </h4>
-                <p className="text-xs text-slate-400">{activeTaskSubs.length} submission(s)</p>
+                <p className="text-xs text-slate-600">{activeTaskSubs.length} submission(s)</p>
               </div>
-              <div className="rounded-xl border border-[#242936] bg-[#161922] px-4 py-2 text-xs">
-                <span className="text-slate-400 mr-2">TOTAL MARKS</span>
-                <strong className="text-slate-50 font-heading text-sm">
+              <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-xs">
+                <span className="text-slate-600 mr-2">TOTAL MARKS</span>
+                <strong className="text-slate-900 font-heading text-sm">
                   {activeTaskTotalMarks.toFixed(2)}
                 </strong>
-                <span className="text-slate-400">/{activeTaskMaxMarks.toFixed(2)}</span>
+                <span className="text-slate-600">/{activeTaskMaxMarks.toFixed(2)}</span>
               </div>
             </div>
 
             {activeTaskSubs.length === 0 ? (
-              <p className="text-xs text-slate-400 py-4 text-center border border-dashed border-[#242936] rounded-xl">
+              <p className="text-xs text-slate-600 py-4 text-center border border-dashed border-slate-200 rounded-xl">
                 No submissions for Task {activeTask.taskNumber} yet. Watch the tutorial video and
                 submit your link above to unlock the next task.
               </p>
@@ -711,14 +711,14 @@ export function InternshipTasksSection({
                 {activeTaskSubs.map((sub) => (
                   <div
                     key={sub.id}
-                    className="rounded-xl border border-[#242936] bg-[#161922] p-4 space-y-3"
+                    className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        <span className="rounded bg-[#242936] px-2 py-0.5 text-[10px] font-bold text-slate-300">
+                        <span className="rounded bg-slate-200 px-2 py-0.5 text-[10px] font-bold text-slate-700">
                           S{activeTask.taskNumber}
                         </span>
-                        <span className="font-heading text-sm font-bold text-slate-100">
+                        <span className="font-heading text-sm font-bold text-slate-900">
                           Task {sub.subtaskCode}
                         </span>
                         {sub.isBest && (
@@ -733,7 +733,7 @@ export function InternshipTasksSection({
                           href={sub.submissionUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 rounded-lg border border-[#2E3547] px-3 py-1.5 text-slate-200 hover:bg-[#1F2533]"
+                          className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-slate-700 hover:bg-purple-50"
                         >
                           <ExternalLink className="h-3.5 w-3.5" /> Open Work
                         </a>
@@ -742,14 +742,14 @@ export function InternshipTasksSection({
                           onClick={() =>
                             setExpandedFeedbackId(expandedFeedbackId === sub.id ? null : sub.id)
                           }
-                          className="inline-flex items-center gap-1 rounded-lg border border-[#2E3547] px-3 py-1.5 text-slate-200 hover:bg-[#1F2533]"
+                          className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-slate-700 hover:bg-purple-50"
                         >
                           <MessageSquare className="h-3.5 w-3.5" /> Feedback
                         </button>
                       </div>
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
                       <span>
                         {new Date(sub.submittedAt).toLocaleString("en-IN", {
                           day: "2-digit",
@@ -760,12 +760,12 @@ export function InternshipTasksSection({
                         • {studentName}
                       </span>
                       <div className="flex items-center gap-3">
-                        <span className="font-bold text-slate-100">
+                        <span className="font-bold text-slate-900">
                           {sub.marksAwarded.toFixed(2)}{" "}
-                          <span className="text-slate-400 font-normal">/ {sub.maxMarks}</span>
+                          <span className="text-slate-600 font-normal">/ {sub.maxMarks}</span>
                         </span>
                         {sub.bonusPoints > 0 && (
-                          <span className="rounded-full bg-violet-500/20 px-2 py-0.5 text-[10px] font-bold text-violet-300">
+                          <span className="rounded-full bg-violet-500/20 px-2 py-0.5 text-[10px] font-bold text-brand-700">
                             +{sub.bonusPoints}
                           </span>
                         )}
@@ -773,13 +773,13 @@ export function InternshipTasksSection({
                     </div>
 
                     {expandedFeedbackId === sub.id && (
-                      <div className="rounded-lg border border-[#242936] bg-[#12151C] p-3 text-xs text-slate-300 space-y-1">
+                      <div className="rounded-lg border border-slate-200 bg-white p-3 text-xs text-slate-700 space-y-1">
                         <p>
-                          <strong className="text-brand-400">Policy Status:</strong>{" "}
+                          <strong className="text-brand-600">Policy Status:</strong>{" "}
                           {sub.penaltyApplied}
                         </p>
                         <p>
-                          <strong className="text-emerald-400">Mentor Feedback:</strong>{" "}
+                          <strong className="text-emerald-700">Mentor Feedback:</strong>{" "}
                           {sub.feedback || "Reviewed and verified."}
                         </p>
                       </div>

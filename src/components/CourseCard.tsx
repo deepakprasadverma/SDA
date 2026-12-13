@@ -78,12 +78,12 @@ export function CourseCard({ course }: { course: CourseCardData }) {
   };
 
   return (
-    <article className="group flex flex-col justify-between rounded-2xl border border-[#242936] bg-[#12151C] overflow-hidden shadow-soft hover:shadow-card hover:border-brand-500/40 transition-all">
+    <article className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-soft hover:shadow-card hover:border-brand-300 transition-all">
       <div>
         {/* Domain Artwork Thumbnail with Level & FREE pills */}
         <Link
           href={`/courses/${course.slug}`}
-          className="relative block aspect-[16/9] bg-[#0B0D11] border-b border-[#242936] overflow-hidden"
+          className="relative block aspect-[16/9] bg-slate-900 border-b border-slate-200 overflow-hidden"
         >
           <img
             src={imgSrc}
@@ -116,51 +116,51 @@ export function CourseCard({ course }: { course: CourseCardData }) {
               <Star className="h-3.5 w-3.5 fill-amber-400" />
               <Star className="h-3.5 w-3.5 fill-amber-400" />
             </div>
-            <span className="font-bold text-slate-100">{course.rating.toFixed(2)}</span>
-            <span className="text-slate-400">({course.reviewCount})</span>
+            <span className="font-bold text-slate-900">{course.rating.toFixed(2)}</span>
+            <span className="text-slate-500">({course.reviewCount})</span>
           </div>
 
           <Link href={`/courses/${course.slug}`} className="block">
-            <h3 className="font-heading text-base font-bold text-slate-50 group-hover:text-brand-400 transition-colors line-clamp-2 min-h-[48px]">
+            <h3 className="font-heading text-base font-bold text-slate-900 group-hover:text-brand-600 transition-colors line-clamp-2 min-h-[48px]">
               {course.title}
             </h3>
           </Link>
 
-          <div className="mt-3 flex flex-wrap items-center gap-3 text-xs text-slate-400">
+          <div className="mt-3 flex flex-wrap items-center gap-3 text-xs text-slate-600">
             <span className="inline-flex items-center gap-1">
-              <Users className="h-3.5 w-3.5 text-brand-400" />
+              <Users className="h-3.5 w-3.5 text-brand-600" />
               {course.enrolledCount}
             </span>
             <span className="inline-flex items-center gap-1">
-              <Clock className="h-3.5 w-3.5 text-brand-400" />
+              <Clock className="h-3.5 w-3.5 text-brand-600" />
               {course.totalHours} hours
             </span>
           </div>
 
-          <p className="mt-2.5 text-xs text-slate-400">
+          <p className="mt-2.5 text-xs text-slate-600">
             By{" "}
             <Link
               href={`/instructors/${course.instructor.slug}`}
-              className="font-medium text-slate-200 hover:text-brand-400 underline decoration-[#2E3547]"
+              className="font-medium text-slate-800 hover:text-brand-600 underline decoration-slate-300"
             >
               {course.instructor.name}
             </Link>{" "}
-            • In <span className="text-brand-400">{course.category.name}</span>
+            • In <span className="text-brand-600 font-semibold">{course.category.name}</span>
           </p>
         </div>
       </div>
 
-      <div className="px-4 sm:px-5 pb-4 sm:pb-5 pt-3 border-t border-[#1E2330] flex items-center justify-between gap-3">
+      <div className="px-4 sm:px-5 pb-4 sm:pb-5 pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
         <div>
-          <span className="text-xs text-slate-500 line-through block">
+          <span className="text-xs text-slate-400 line-through block">
             {formatINR(course.strikePrice)}
           </span>
           {isFree ? (
-            <span className="font-heading text-lg font-extrabold text-emerald-400">
-              FREE <span className="text-xs font-normal text-slate-400">(₹0)</span>
+            <span className="font-heading text-lg font-extrabold text-emerald-600">
+              FREE <span className="text-xs font-normal text-slate-500">(₹0)</span>
             </span>
           ) : (
-            <span className="font-heading text-lg font-bold text-slate-50">
+            <span className="font-heading text-lg font-bold text-slate-900">
               {formatINR(course.discountPrice)}
             </span>
           )}
@@ -170,12 +170,12 @@ export function CourseCard({ course }: { course: CourseCardData }) {
           type="button"
           disabled={enrolling}
           onClick={handleEnroll}
-          className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-semibold transition-colors disabled:opacity-60 ${
+          className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-colors disabled:opacity-60 ${
             isFree
-              ? "bg-emerald-600 text-white hover:bg-emerald-500"
+              ? "bg-emerald-600 text-white hover:bg-emerald-700"
               : inCart
               ? "bg-emerald-600 text-white hover:bg-emerald-700"
-              : "border border-brand-500/60 bg-brand-600/15 text-brand-300 hover:bg-brand-600 hover:text-white"
+              : "border border-brand-600 bg-white text-brand-700 hover:bg-brand-600 hover:text-white"
           }`}
         >
           {inCart && !isFree ? (

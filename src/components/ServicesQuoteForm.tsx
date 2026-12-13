@@ -36,12 +36,12 @@ export function ServicesQuoteForm() {
 
   if (submitted) {
     return (
-      <div className="rounded-2xl border border-emerald-500/30 bg-[#12151C] p-6 space-y-3">
-        <CheckCircle2 className="h-10 w-10 text-emerald-400" />
-        <h3 className="font-heading text-lg font-bold text-slate-50">
+      <div className="rounded-2xl border border-emerald-500/30 bg-white p-6 space-y-3">
+        <CheckCircle2 className="h-10 w-10 text-emerald-700" />
+        <h3 className="font-heading text-lg font-bold text-slate-900">
           Service Inquiry Received!
         </h3>
-        <p className="text-sm text-slate-400">
+        <p className="text-sm text-slate-600">
           Our Hazaribag engineering desk will contact you at <strong>{form.email}</strong> shortly.
         </p>
       </div>
@@ -51,13 +51,13 @@ export function ServicesQuoteForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-card space-y-4"
+      className="rounded-2xl border border-slate-200 bg-white p-6 shadow-card space-y-4"
     >
-      <h3 className="font-heading text-lg font-bold text-slate-50">
+      <h3 className="font-heading text-lg font-bold text-slate-900">
         Request a Digital Service Quote
       </h3>
       {error && (
-        <p className="rounded-xl bg-red-500/15 px-3 py-2 text-xs text-red-300">{error}</p>
+        <p className="rounded-xl bg-red-500/15 px-3 py-2 text-xs text-red-700">{error}</p>
       )}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <input
@@ -65,7 +65,7 @@ export function ServicesQuoteForm() {
           placeholder="Your Name / Company"
           value={form.name}
           onChange={(e) => setForm({ ...form, name: e.target.value })}
-          className="rounded-xl border border-[#242936] px-3.5 py-2.5 text-sm"
+          className="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
         />
         <input
           required
@@ -73,19 +73,19 @@ export function ServicesQuoteForm() {
           placeholder="Email Address"
           value={form.email}
           onChange={(e) => setForm({ ...form, email: e.target.value })}
-          className="rounded-xl border border-[#242936] px-3.5 py-2.5 text-sm"
+          className="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
         />
         <input
           required
           placeholder="WhatsApp / Phone"
           value={form.phone}
           onChange={(e) => setForm({ ...form, phone: e.target.value })}
-          className="rounded-xl border border-[#242936] px-3.5 py-2.5 text-sm"
+          className="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
         />
         <select
           value={form.interest}
           onChange={(e) => setForm({ ...form, interest: e.target.value })}
-          className="rounded-xl border border-[#242936] px-3.5 py-2.5 text-sm"
+          className="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
         >
           <option>Website / Full Stack Portal</option>
           <option>Mobile App (Android / iOS)</option>
@@ -101,7 +101,7 @@ export function ServicesQuoteForm() {
         placeholder="Briefly describe your project requirements or timeline..."
         value={form.message}
         onChange={(e) => setForm({ ...form, message: e.target.value })}
-        className="w-full rounded-xl border border-[#242936] px-3.5 py-2.5 text-sm"
+        className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
       />
       <div className="flex flex-wrap gap-3">
         <button

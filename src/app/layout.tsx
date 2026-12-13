@@ -26,22 +26,22 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   viewportFit: "cover",
-  themeColor: "#0B0D11",
+  themeColor: "#FFFFFF",
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(BRAND_CONFIG.siteUrl),
   title: {
-    default: `${BRAND_CONFIG.name} | Online Internships, Practical Training & Placement Support`,
+    default: `${BRAND_CONFIG.name} | Online Internships, Practical Training & Digital Services`,
     template: `%s | ${BRAND_CONFIG.name}`,
   },
   description:
     "Hands-on 1, 2, and 3-month online internships and technical training programs across Web Dev, AI, Data Science, Cloud, Cyber Security, EV, VLSI, and more with 1-to-1 mentorship and QR-verified certificates.",
   openGraph: {
     type: "website",
-    title: `${BRAND_CONFIG.name} — Industry-Ready Online Internships & Training`,
+    title: `${BRAND_CONFIG.name} — Industry-Ready Online Internships & Digital Services`,
     description:
-      "Learn practical tech skills, submit guided capstone projects, earn verifiable certificates, and prepare for placements.",
+      "Learn practical tech skills, submit guided capstone projects, earn verifiable certificates, and partner for custom software solutions.",
     siteName: BRAND_CONFIG.name,
   },
   twitter: {
@@ -59,7 +59,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${poppins.variable}`}>
-      <body className="min-h-[100dvh] w-full overflow-x-hidden flex flex-col font-sans bg-[#0B0D11] text-slate-100">
+      <body className="min-h-[100dvh] w-full overflow-x-hidden flex flex-col font-sans bg-white text-slate-900">
         <Providers>
           <a
             href="#main-content"

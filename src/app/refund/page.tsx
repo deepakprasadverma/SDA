@@ -64,42 +64,42 @@ export default function OneClickRefundPage() {
   };
 
   return (
-    <div className="py-14 bg-[#0B0D11]">
+    <div className="py-14 bg-[#F8F7FC]">
       <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10 space-y-10">
         <div>
           <span className="text-xs font-semibold uppercase tracking-wider text-brand-600">
             Satisfaction Guarantee
           </span>
-          <h1 className="font-heading text-3xl sm:text-4xl font-bold text-slate-50 mt-1">
+          <h1 className="font-heading text-3xl sm:text-4xl font-bold text-slate-900 mt-1">
             One Click Refund &amp; Status Tracker
           </h1>
-          <p className="text-sm sm:text-base text-slate-400 mt-1">
+          <p className="text-sm sm:text-base text-slate-600 mt-1">
             Submit a refund request using your Order ID and track approval transparently.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div className="lg:col-span-7 rounded-3xl border border-[#242936] bg-[#12151C] p-6 sm:p-8 shadow-card">
+          <div className="lg:col-span-7 rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-card">
             {submitted ? (
               <div className="space-y-4 py-4">
                 <CheckCircle2 className="h-12 w-12 text-emerald-600" />
-                <h2 className="font-heading text-xl font-bold text-slate-50">
+                <h2 className="font-heading text-xl font-bold text-slate-900">
                   Refund Request Logged ({submitted.orderNumber})
                 </h2>
-                <p className="text-sm text-slate-400">
+                <p className="text-sm text-slate-600">
                   Amount: <strong>{formatINR(submitted.amount)}</strong> • Status:{" "}
-                  <span className="rounded-full bg-brand-500/15 px-2.5 py-0.5 text-xs font-bold text-brand-400">
+                  <span className="rounded-full bg-brand-500/15 px-2.5 py-0.5 text-xs font-bold text-brand-600">
                     {submitted.status}
                   </span>
                 </p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
-                <h2 className="font-heading text-xl font-bold text-slate-50">
+                <h2 className="font-heading text-xl font-bold text-slate-900">
                   Submit Refund Request
                 </h2>
                 {error && (
-                  <div className="rounded-xl bg-red-500/15 px-4 py-2.5 text-xs text-red-300">
+                  <div className="rounded-xl bg-red-500/15 px-4 py-2.5 text-xs text-red-700">
                     {error}
                   </div>
                 )}
@@ -109,7 +109,7 @@ export default function OneClickRefundPage() {
                     placeholder="Order ID (e.g. ORD-2026-1001)"
                     value={form.orderNumber}
                     onChange={(e) => setForm({ ...form, orderNumber: e.target.value })}
-                    className="rounded-xl border border-[#242936] px-3.5 py-2.5 text-sm uppercase"
+                    className="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm uppercase"
                   />
                   <input
                     required
@@ -117,7 +117,7 @@ export default function OneClickRefundPage() {
                     placeholder="Billing Email"
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    className="rounded-xl border border-[#242936] px-3.5 py-2.5 text-sm"
+                    className="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
                   />
                 </div>
                 <textarea
@@ -126,7 +126,7 @@ export default function OneClickRefundPage() {
                   placeholder="Reason for refund request..."
                   value={form.reason}
                   onChange={(e) => setForm({ ...form, reason: e.target.value })}
-                  className="w-full rounded-xl border border-[#242936] px-3.5 py-2.5 text-sm"
+                  className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
                 />
 
                 <div className="flex gap-4 text-xs font-semibold">
@@ -154,7 +154,7 @@ export default function OneClickRefundPage() {
                     placeholder="UPI ID (e.g. student@okicici)"
                     value={form.upiId}
                     onChange={(e) => setForm({ ...form, upiId: e.target.value })}
-                    className="w-full rounded-xl border border-[#242936] px-3.5 py-2.5 text-sm"
+                    className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
                   />
                 ) : (
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -163,21 +163,21 @@ export default function OneClickRefundPage() {
                       placeholder="Account Holder Name"
                       value={form.bankAccountName}
                       onChange={(e) => setForm({ ...form, bankAccountName: e.target.value })}
-                      className="rounded-xl border border-[#242936] px-3.5 py-2.5 text-sm"
+                      className="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
                     />
                     <input
                       required
                       placeholder="Account Number"
                       value={form.bankAccountNumber}
                       onChange={(e) => setForm({ ...form, bankAccountNumber: e.target.value })}
-                      className="rounded-xl border border-[#242936] px-3.5 py-2.5 text-sm"
+                      className="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
                     />
                     <input
                       required
                       placeholder="IFSC Code"
                       value={form.bankIfsc}
                       onChange={(e) => setForm({ ...form, bankIfsc: e.target.value })}
-                      className="rounded-xl border border-[#242936] px-3.5 py-2.5 text-sm uppercase"
+                      className="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm uppercase"
                     />
                   </div>
                 )}
@@ -196,8 +196,8 @@ export default function OneClickRefundPage() {
 
           <div className="lg:col-span-5 space-y-6">
             {/* Status tracker */}
-            <div className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft space-y-4">
-              <h2 className="font-heading text-lg font-bold text-slate-50">
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft space-y-4">
+              <h2 className="font-heading text-lg font-bold text-slate-900">
                 Track Refund Status
               </h2>
               <form onSubmit={handleTrack} className="space-y-3">
@@ -206,7 +206,7 @@ export default function OneClickRefundPage() {
                   placeholder="Order ID"
                   value={trackOrder}
                   onChange={(e) => setTrackOrder(e.target.value)}
-                  className="w-full rounded-xl border border-[#242936] px-3.5 py-2 text-sm uppercase"
+                  className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm uppercase"
                 />
                 <input
                   required
@@ -214,35 +214,35 @@ export default function OneClickRefundPage() {
                   placeholder="Billing Email"
                   value={trackEmail}
                   onChange={(e) => setTrackEmail(e.target.value)}
-                  className="w-full rounded-xl border border-[#242936] px-3.5 py-2 text-sm"
+                  className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm"
                 />
                 <button
                   type="submit"
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 py-2.5 text-xs font-semibold text-white"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600 hover:bg-brand-700 py-2.5 text-xs font-semibold text-white"
                 >
                   <Search className="h-3.5 w-3.5" /> Check Status
                 </button>
               </form>
 
               {trackSearched && tracked.length === 0 && (
-                <p className="text-xs text-slate-400">No refund requests found for this order.</p>
+                <p className="text-xs text-slate-600">No refund requests found for this order.</p>
               )}
               {tracked.map((r) => (
-                <div key={r.id} className="rounded-xl bg-[#0B0D11] p-3.5 border border-[#242936] text-xs space-y-1">
+                <div key={r.id} className="rounded-xl bg-[#F8F7FC] p-3.5 border border-slate-200 text-xs space-y-1">
                   <div className="flex justify-between font-bold">
                     <span>{r.orderNumber}</span>
-                    <span className="text-brand-400">{r.status}</span>
+                    <span className="text-brand-600">{r.status}</span>
                   </div>
                   <p>Amount: {formatINR(r.amount)} via {r.refundMethod}</p>
-                  <p className="text-slate-400">Requested: {formatDate(r.createdAt)}</p>
-                  {r.adminNote && <p className="text-slate-300">Note: {r.adminNote}</p>}
+                  <p className="text-slate-600">Requested: {formatDate(r.createdAt)}</p>
+                  {r.adminNote && <p className="text-slate-700">Note: {r.adminNote}</p>}
                 </div>
               ))}
             </div>
 
             {/* Policy summary */}
-            <div className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft space-y-2 text-xs text-slate-400">
-              <h3 className="font-heading text-sm font-bold text-slate-50">Refund Policy Summary</h3>
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft space-y-2 text-xs text-slate-600">
+              <h3 className="font-heading text-sm font-bold text-slate-900">Refund Policy Summary</h3>
               <p>
                 • Eligible within 7 days of purchase if less than 20% of course content has been
                 completed and no certificate has been issued.

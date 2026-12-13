@@ -68,11 +68,11 @@ export function HeroHighlightCarousel() {
   return (
     <div className="space-y-3">
       <div
-        className={`rounded-3xl border bg-gradient-to-br ${current.accent} bg-[#12151C] p-6 sm:p-7 shadow-card min-h-[265px] flex flex-col justify-between transition-all`}
+        className={`rounded-3xl border bg-gradient-to-br ${current.accent} bg-white p-6 sm:p-7 shadow-card min-h-[265px] flex flex-col justify-between transition-all`}
       >
         <div className="space-y-4">
           <div className="flex items-center justify-between gap-2">
-            <span className="rounded-full bg-[#0B0D11]/80 border border-white/10 px-3 py-1 text-[10px] font-bold tracking-wider text-brand-300">
+            <span className="rounded-full bg-[#F8F7FC]/80 border border-white/10 px-3 py-1 text-[10px] font-bold tracking-wider text-brand-700">
               {current.badge}
             </span>
             <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-brand-600 text-white shadow-sm">
@@ -80,20 +80,20 @@ export function HeroHighlightCarousel() {
             </div>
           </div>
 
-          <h2 className="font-heading text-xl sm:text-2xl font-bold text-slate-50">
+          <h2 className="font-heading text-xl sm:text-2xl font-bold text-slate-900">
             {current.title}
           </h2>
-          <p className="text-sm text-slate-300 leading-relaxed">{current.desc}</p>
+          <p className="text-sm text-slate-700 leading-relaxed">{current.desc}</p>
         </div>
 
         <div className="pt-4 flex items-center justify-between border-t border-white/10">
           <Link
             href={current.href}
-            className="text-xs font-semibold text-brand-300 hover:text-white transition-colors"
+            className="text-xs font-semibold text-brand-700 hover:text-white transition-colors"
           >
             {current.ctaLabel}
           </Link>
-          <span className="text-[11px] text-slate-400">
+          <span className="text-[11px] text-slate-600">
             {index + 1} / {SLIDES.length}
           </span>
         </div>
@@ -108,7 +108,7 @@ export function HeroHighlightCarousel() {
             aria-label={`Show slide ${idx + 1}: ${s.title}`}
             onClick={() => setIndex(idx)}
             className={`h-2 rounded-full transition-all ${
-              idx === index ? "w-7 bg-brand-500" : "w-2 bg-[#2A3040] hover:bg-slate-500"
+              idx === index ? "w-7 bg-brand-500" : "w-2 bg-slate-200 hover:bg-slate-500"
             }`}
           />
         ))}
