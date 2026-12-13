@@ -27,8 +27,11 @@ export function CatalogExplorer({
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const q = new URLSearchParams(window.location.search).get("q");
+    const params = new URLSearchParams(window.location.search);
+    const q = params.get("q");
+    const cat = params.get("cat");
     if (q) setSearch(q);
+    if (cat) setCategory(cat);
   }, []);
   const [category, setCategory] = useState("all");
   const [level, setLevel] = useState("all");

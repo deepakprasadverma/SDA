@@ -16,22 +16,13 @@ import {
 import { BRAND_CONFIG } from "@/config/brand";
 import { useCart } from "@/components/providers";
 
-const REGISTRATION_LINKS = [
-  { label: "Student Registration", href: "/register" },
-  { label: "Placement Drive Registration", href: "/placements" },
-  { label: "Free Internship Kit", href: "/free-internship-kit" },
-];
-
 const MORE_LINKS = [
-  { label: "Services", href: "/services" },
-  { label: "Refer and Earn", href: "/refer-and-earn" },
-  { label: "All Courses", href: "/courses" },
+  { label: "Student Registration", href: "/register" },
   { label: "Free Internship Kit", href: "/free-internship-kit" },
-  { label: "One Click Refund", href: "/refund" },
   { label: "Demo Certificates", href: "/demo-certificates" },
-  { label: "Verify Certificate", href: "/verify-certificate" },
-  { label: "Placement Material", href: "/placement-material" },
-  { label: "Blog & Career Guides", href: "/blog" },
+  { label: "Placements & Drives", href: "/placements" },
+  { label: "Refer & Earn", href: "/refer-and-earn" },
+  { label: "One Click Refund", href: "/refund" },
   { label: "About Us", href: "/about" },
   { label: "Admin Panel", href: "/admin" },
 ];
@@ -42,7 +33,6 @@ export function Header() {
   const { data: session } = useSession();
   const { count } = useCart();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [regOpen, setRegOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
 
@@ -56,8 +46,8 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 w-full border-b border-[#242936] bg-[#0E1015]/95 backdrop-blur-md">
       <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10">
-        <div className="flex h-[70px] sm:h-[74px] items-center justify-between gap-2 sm:gap-4">
-          {/* Left: Brand + Search */}
+        <div className="flex h-[70px] items-center justify-between gap-2 sm:gap-4">
+          {/* Brand + Search */}
           <div className="flex items-center gap-3 sm:gap-4 min-w-0">
             <Link
               href="/"
@@ -67,11 +57,11 @@ export function Header() {
                 <GraduationCap className="h-4 w-4 sm:h-5 sm:w-5" />
               </div>
               <div className="leading-tight min-w-0">
-                <span className="font-heading text-xs sm:text-base font-bold text-slate-50 tracking-tight block truncate max-w-[150px] sm:max-w-none">
+                <span className="font-heading text-xs sm:text-base font-bold text-slate-50 tracking-tight block truncate max-w-[155px] sm:max-w-none">
                   {BRAND_CONFIG.name}
                 </span>
                 <span className="hidden sm:block text-[10px] font-medium text-brand-400 uppercase tracking-wider">
-                  Hazaribag • Tech &amp; Internships
+                  Internships &amp; Digital Services
                 </span>
               </div>
             </Link>
@@ -86,79 +76,36 @@ export function Header() {
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Search internships..."
-                aria-label="Search internships and courses"
+                aria-label="Search internships"
                 className="w-full rounded-xl border border-[#242936] bg-[#161922] pl-9 pr-3 py-1.5 text-xs text-slate-100 placeholder:text-slate-500 focus:border-brand-500 focus:outline-none"
               />
             </form>
           </div>
 
-          {/* Center Desktop Navigation */}
+          {/* Simple Primary Navigation */}
           <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-1">
-            <Link
-              href="/"
-              className={`px-3 py-2 rounded-lg text-xs font-semibold transition-colors ${
-                pathname === "/"
-                  ? "bg-brand-500/15 text-brand-400"
-                  : "text-slate-300 hover:bg-[#1A1E29] hover:text-white"
-              }`}
-            >
-              Home
-            </Link>
-
-            {/* Registration Dropdown */}
-            <div
-              className="relative"
-              onMouseEnter={() => setRegOpen(true)}
-              onMouseLeave={() => setRegOpen(false)}
-            >
-              <button
-                type="button"
-                aria-expanded={regOpen}
-                onClick={() => setRegOpen((v) => !v)}
-                className="flex items-center gap-1 px-3 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:bg-[#1A1E29] hover:text-white transition-colors"
-              >
-                Registration
-                <ChevronDown className="h-3.5 w-3.5" />
-              </button>
-              {regOpen && (
-                <div className="absolute left-0 top-full pt-1 w-56 z-50">
-                  <div className="rounded-xl border border-[#242936] bg-[#12151C] p-1.5 shadow-card">
-                    {REGISTRATION_LINKS.map((item) => (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        onClick={() => setRegOpen(false)}
-                        className="block rounded-lg px-3 py-2 text-xs font-medium text-slate-300 hover:bg-brand-500/15 hover:text-brand-300"
-                      >
-                        {item.label}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-
-            <Link
-              href="/internships"
-              className={`px-3 py-2 rounded-lg text-xs font-semibold transition-colors ${
-                pathname === "/internships"
-                  ? "bg-brand-500/15 text-brand-400"
-                  : "text-slate-300 hover:bg-[#1A1E29] hover:text-white"
-              }`}
-            >
-              Internships
-            </Link>
-
-            <Link
-              href="/contact"
-              className={`px-3 py-2 rounded-lg text-xs font-semibold transition-colors ${
-                pathname === "/contact"
-                  ? "bg-brand-500/15 text-brand-400"
-                  : "text-slate-300 hover:bg-[#1A1E29] hover:text-white"
-              }`}
-            >
-              Contact Us
-            </Link>
+            {[
+              { label: "Home", href: "/" },
+              { label: "Internships", href: "/internships" },
+              { label: "Digital Services", href: "/services" },
+              { label: "Verify Certificate", href: "/verify-certificate" },
+              { label: "Contact", href: "/contact" },
+            ].map((item) => {
+              const active = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`px-3 py-2 rounded-lg text-xs font-semibold transition-colors ${
+                    active
+                      ? "bg-brand-500/15 text-brand-400"
+                      : "text-slate-300 hover:bg-[#1A1E29] hover:text-white"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
 
             {/* More Dropdown */}
             <div
@@ -199,10 +146,10 @@ export function Header() {
           </nav>
 
           {/* Right Utility Controls */}
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             <Link
               href="/checkout"
-              aria-label={`View your shopping cart (${count} items)`}
+              aria-label={`View cart (${count} items)`}
               className="relative inline-flex items-center justify-center rounded-xl border border-[#242936] bg-[#12151C] p-2.5 text-brand-400 hover:border-brand-500/50 hover:bg-[#181C25] transition-colors"
             >
               <ShoppingCart className="h-4 w-4" />
@@ -215,10 +162,10 @@ export function Header() {
 
             <Link
               href={session ? "/dashboard" : "/login"}
-              className="inline-flex items-center gap-1.5 rounded-full border border-violet-500/60 bg-gradient-to-r from-brand-600 to-violet-600 px-3 sm:px-4 py-2 text-[11px] sm:text-xs font-semibold text-white shadow-sm hover:opacity-95 transition-opacity"
+              className="inline-flex items-center gap-1.5 rounded-full bg-brand-600 hover:bg-brand-700 px-3.5 sm:px-4 py-2 text-[11px] sm:text-xs font-semibold text-white shadow-sm transition-colors"
             >
               <LayoutDashboard className="h-3.5 w-3.5" />
-              <span>Dashboard</span>
+              <span>{session ? "Dashboard" : "Login / Portal"}</span>
             </Link>
 
             <button
@@ -243,16 +190,17 @@ export function Header() {
               type="search"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="Search internships or courses..."
+              placeholder="Search internships..."
               className="w-full rounded-xl border border-[#242936] bg-[#181C25] pl-10 pr-3 py-2 text-sm"
             />
           </form>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
             {[
               { label: "Home", href: "/" },
-              { label: "Internships", href: "/internships" },
+              { label: "Internships (Free)", href: "/internships" },
+              { label: "Digital Services", href: "/services" },
+              { label: "Verify Certificate", href: "/verify-certificate" },
               { label: "Contact Us", href: "/contact" },
-              ...REGISTRATION_LINKS,
               ...MORE_LINKS,
             ].map((item) => (
               <Link

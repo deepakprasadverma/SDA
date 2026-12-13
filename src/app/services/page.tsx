@@ -1,174 +1,145 @@
 import React from "react";
 import Link from "next/link";
 import {
-  Award,
   BarChart3,
-  BookOpen,
   Bot,
-  Briefcase,
+  CheckCircle2,
   Cloud,
   Code2,
-  FileText,
-  Headphones,
-  Layers,
+  GraduationCap,
+  Palette,
   Shield,
   Smartphone,
 } from "lucide-react";
 import { BRAND_CONFIG } from "@/config/brand";
+import { ServicesQuoteForm } from "@/components/ServicesQuoteForm";
 
 export const metadata = {
-  title: "IT Services, Training & Consultancy",
-  description: `Explore software development, cloud integration, AI automation, cyber security, and practical internship services at ${BRAND_CONFIG.name}.`,
+  title: "Digital Services & IT Architecture",
+  description: `Web development, mobile apps, cloud DevOps, AI automation, cyber security, and UI/UX design services by ${BRAND_CONFIG.name} in Hazaribag, Jharkhand.`,
 };
 
-const IT_SERVICES = [
+const DIGITAL_SERVICES = [
   {
     icon: Code2,
-    title: "Software & Full Stack Development",
-    desc: "Custom web platforms, Next.js/MERN applications, APIs, and scalable PostgreSQL architectures.",
-  },
-  {
-    icon: Cloud,
-    title: "Cloud Integration & DevOps",
-    desc: "Managed cloud deployments, CI/CD pipelines, Docker/Kubernetes automation, and high-availability hosting.",
-  },
-  {
-    icon: Bot,
-    title: "AI & Workflow Automation",
-    desc: "Applied LLM integrations, intelligent document workflows, and predictive analytics tooling.",
-  },
-  {
-    icon: Shield,
-    title: "Cyber Security & Audits",
-    desc: "OWASP hardening, authentication audits, role-based access control, and security testing.",
+    title: "Website & Web Portal Development",
+    desc: "Responsive Next.js websites, SaaS dashboards, student/admin portals, e-commerce, and PostgreSQL APIs.",
+    deliverables: ["Mobile-first UI", "SEO & Fast Edge Hosting", "Admin CMS & Auth"],
   },
   {
     icon: Smartphone,
     title: "Mobile App Development",
-    desc: "Cross-platform Flutter, React Native, and native Kotlin consumer and enterprise apps.",
+    desc: "Cross-platform Flutter and React Native apps plus native Android/Kotlin builds ready for Play Store.",
+    deliverables: ["Android & iOS builds", "Push Notifications", "Payment & API Sync"],
   },
   {
-    icon: BarChart3,
-    title: "Data Analytics & BI",
-    desc: "Interactive KPI dashboards, SQL pipelines, and executive reporting systems.",
-  },
-];
-
-const TRAINING_SERVICES = [
-  {
-    icon: Layers,
-    title: "Online Mentored Internships (1, 2 & 3 Months)",
-    desc: "Structured technical internships across 16+ domains with real capstone projects and QR-verified certificates.",
-    cta: { label: "Browse Internships", href: "/internships" },
+    icon: Cloud,
+    title: "Cloud Integration & DevOps",
+    desc: "Vercel, AWS, Docker, CI/CD automation, database pooling, and zero-downtime deployment pipelines.",
+    deliverables: ["High Availability", "SSL & Security Hardening", "Database Optimization"],
   },
   {
-    icon: Briefcase,
-    title: "Placement Readiness & Hiring Drives",
-    desc: "Campus and off-campus placement drives, ATS resume clinics, DSA roadmaps, and mock interviews.",
-    cta: { label: "Placement Portal", href: "/placements" },
+    icon: Bot,
+    title: "AI & Workflow Automation",
+    desc: "LLM-powered support assistants, automated PDF/invoice pipelines, and business workflow tools.",
+    deliverables: ["Custom AI Agents", "Document Parsing", "WhatsApp & Email Sync"],
   },
   {
-    icon: FileText,
-    title: "College Documentation & Academic Letters",
-    desc: "Official offer letters, progress reports, and verifiable certificates formatted for university credit.",
-    cta: { label: "Verify Credentials", href: "/verify-certificate" },
+    icon: Shield,
+    title: "Cyber Security & Audits",
+    desc: "OWASP hardening, role-based access reviews, rate limiting, and application security testing.",
+    deliverables: ["Vulnerability Review", "Auth & Session Hardening", "Compliance Checklist"],
   },
   {
-    icon: BookOpen,
-    title: "Placement Material & Career Toolkits",
-    desc: "Curated DSA sheets, core CS notes, system design primers, and resume templates in one bundle.",
-    cta: { label: "View Bundle", href: "/placement-material" },
+    icon: Palette,
+    title: "UI/UX & Brand Systems",
+    desc: "Clean Figma prototypes, design systems, and responsive component libraries built for speed.",
+    deliverables: ["Figma Wireframes", "Component Systems", "Accessibility Ready"],
   },
 ];
 
 export default function ServicesPage() {
   return (
-    <div className="py-14 bg-[#0B0D11]">
-      <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10 space-y-14">
-        <div className="max-w-3xl space-y-3">
-          <span className="text-xs font-semibold uppercase tracking-wider text-brand-400">
-            IT Consultancy &amp; Technical Training
-          </span>
-          <h1 className="font-heading text-3xl sm:text-4xl font-bold text-slate-50">
-            Engineering Services &amp; Student Career Programs
-          </h1>
-          <p className="text-base text-slate-400 leading-relaxed">
-            Headquartered in Hazaribag, Jharkhand (Near Vinoba Bhave University),{" "}
-            {BRAND_CONFIG.name} delivers both modern IT solutions and practical mentored
-            internships.
-          </p>
-        </div>
-
-        {/* IT & Consultancy Services */}
-        <section className="space-y-6">
-          <h2 className="font-heading text-2xl font-bold text-slate-50">
-            IT &amp; Digital Architecture Services
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {IT_SERVICES.map((s) => (
-              <div
-                key={s.title}
-                className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft hover:border-brand-500/40 transition-colors"
-              >
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500/15 text-brand-400 mb-4">
-                  <s.icon className="h-5 w-5" />
-                </div>
-                <h3 className="font-heading text-lg font-bold text-slate-50">{s.title}</h3>
-                <p className="mt-2 text-sm text-slate-400 leading-relaxed">{s.desc}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Training & Academic Services */}
-        <section className="space-y-6">
-          <h2 className="font-heading text-2xl font-bold text-slate-50">
-            Internship &amp; Placement Services
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {TRAINING_SERVICES.map((s) => (
-              <div
-                key={s.title}
-                className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500/15 text-brand-400 mb-4">
-                    <s.icon className="h-5 w-5" />
-                  </div>
-                  <h3 className="font-heading text-lg font-bold text-slate-50">{s.title}</h3>
-                  <p className="mt-2 text-sm text-slate-400 leading-relaxed">{s.desc}</p>
-                </div>
-                <Link
-                  href={s.cta.href}
-                  className="mt-6 inline-flex items-center text-xs font-semibold text-brand-400 hover:underline"
-                >
-                  {s.cta.label} →
-                </Link>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <div className="rounded-3xl bg-brand-700 text-white p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="flex items-start gap-4">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15 shrink-0">
-              <Award className="h-6 w-6" />
-            </div>
-            <div>
-              <h2 className="font-heading text-xl font-bold">
-                Looking for Institutional Cohorts or Custom Software?
-              </h2>
-              <p className="text-sm text-brand-100 mt-1">
-                Connect with our Hazaribag desk for university MoUs or IT architecture projects.
-              </p>
-            </div>
+    <div className="py-12 bg-[#0B0D11]">
+      <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10 space-y-12">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div className="max-w-3xl space-y-3">
+            <span className="text-xs font-semibold uppercase tracking-wider text-sky-400">
+              Digital Services • {BRAND_CONFIG.name}
+            </span>
+            <h1 className="font-heading text-3xl sm:text-4xl font-bold text-slate-50">
+              Custom Digital Services for Startups, Businesses &amp; Institutions
+            </h1>
+            <p className="text-sm sm:text-base text-slate-400 leading-relaxed">
+              Headquartered Near Vinoba Bhave University, Hazaribag, Jharkhand — we design and
+              ship fast websites, mobile apps, cloud systems, and AI tools.
+            </p>
           </div>
           <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-brand-700 hover:bg-brand-50 shrink-0"
+            href="/internships"
+            className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-5 py-3 text-xs font-semibold text-white hover:bg-brand-700 shrink-0 self-start"
           >
-            <Headphones className="h-4 w-4" /> Talk to Our Team
+            <GraduationCap className="h-4 w-4" /> Looking for Student Internships? →
           </Link>
+        </div>
+
+        {/* Services Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {DIGITAL_SERVICES.map((s) => (
+            <div
+              key={s.title}
+              className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft space-y-4 hover:border-sky-500/40 transition-colors"
+            >
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-500/15 text-sky-400">
+                <s.icon className="h-5 w-5" />
+              </div>
+              <div>
+                <h2 className="font-heading text-lg font-bold text-slate-50">{s.title}</h2>
+                <p className="mt-2 text-sm text-slate-400 leading-relaxed">{s.desc}</p>
+              </div>
+              <ul className="space-y-1.5 pt-2 border-t border-[#1E2330] text-xs text-slate-300">
+                {s.deliverables.map((d) => (
+                  <li key={d} className="flex items-center gap-2">
+                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
+                    <span>{d}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        {/* Service Quote Form + Analytics/Campus Card */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="lg:col-span-7">
+            <ServicesQuoteForm />
+          </div>
+          <div className="lg:col-span-5 rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft space-y-4">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500/15 text-brand-400">
+              <BarChart3 className="h-5 w-5" />
+            </div>
+            <h2 className="font-heading text-xl font-bold text-slate-50">
+              Campus Workshops &amp; Institutional MoUs
+            </h2>
+            <p className="text-sm text-slate-400 leading-relaxed">
+              We also partner with colleges and university departments for practical hackathons,
+              summer/winter internship cohorts, and placement readiness bootcamps.
+            </p>
+            <div className="flex flex-wrap gap-3 pt-2">
+              <Link
+                href="/internships"
+                className="rounded-xl bg-brand-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-brand-700"
+              >
+                Explore Free Internships
+              </Link>
+              <Link
+                href="/placements"
+                className="rounded-xl border border-[#242936] px-4 py-2.5 text-xs font-semibold text-slate-300 hover:bg-[#1A1E29]"
+              >
+                Placement Drives
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
     </div>
