@@ -409,7 +409,14 @@ export default function StudentDashboardPage() {
 
                       {activeLesson.type === "VIDEO" && activeLesson.videoUrl && (
                         <video
+                          key={activeLesson.videoUrl}
                           controls
+                          playsInline
+                          preload="auto"
+                          poster={
+                            activeEnrollment.course.thumbnailUrl ||
+                            `/images/domains/${activeEnrollment.course.category.slug}.svg`
+                          }
                           className="w-full rounded-xl bg-slate-950 aspect-video"
                           src={activeLesson.videoUrl}
                         />

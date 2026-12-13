@@ -417,7 +417,7 @@ async function main() {
                       {
                         title: "Program Orientation & Career Roadmap",
                         type: LessonType.VIDEO,
-                        videoUrl: "https://media.w3.org/2010/05/bunny/trailer.mp4",
+                        videoUrl: "https://vjs.zencdn.net/v/oceans.mp4",
                         content: "Overview of the internship milestones, project expectations, and assessment rubric.",
                         durationMinutes: 18,
                         sortOrder: 1,
@@ -619,7 +619,7 @@ async function main() {
                 {
                   title: "Structured Prompting & Tool-Calling Architecture",
                   type: LessonType.VIDEO,
-                  videoUrl: "https://media.w3.org/2010/05/bunny/trailer.mp4",
+                  videoUrl: "https://vjs.zencdn.net/v/oceans.mp4",
                   durationMinutes: 28,
                   sortOrder: 1,
                   isFreePreview: true,

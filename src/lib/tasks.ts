@@ -7,10 +7,10 @@ export interface DefaultSubtask {
 }
 
 export const DEFAULT_TASK_VIDEOS = [
-  "https://media.w3.org/2010/05/bunny/trailer.mp4",
+  "https://vjs.zencdn.net/v/oceans.mp4",
+  "https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-576p.mp4",
   "https://media.w3.org/2010/05/sintel/trailer.mp4",
   "https://media.w3.org/2010/05/video/movie_300.mp4",
-  "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
 ];
 
 export function buildDefaultTasksForCourse(courseTitle: string, durationMonths: number) {

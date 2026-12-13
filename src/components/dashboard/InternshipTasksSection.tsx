@@ -228,7 +228,7 @@ export function InternshipTasksSection({
   };
 
   const videoUrl =
-    activeTask?.videoUrl || "https://media.w3.org/2010/05/bunny/trailer.mp4";
+    activeTask?.videoUrl || "https://vjs.zencdn.net/v/oceans.mp4";
   const ytEmbed = getYouTubeEmbedUrl(videoUrl);
 
   return (
@@ -452,7 +452,7 @@ export function InternshipTasksSection({
                   key={videoUrl}
                   controls
                   playsInline
-                  preload="metadata"
+                  preload="auto"
                   poster={courseThumbnail || undefined}
                   onEnded={handleMarkVideoWatched}
                   className="w-full aspect-video bg-black"
