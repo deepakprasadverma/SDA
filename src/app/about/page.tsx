@@ -65,20 +65,28 @@ export default function AboutPage() {
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
             <div className="rounded-xl bg-[#F8FAFC] p-4 border border-slate-200">
-              <strong className="block text-xs text-slate-600">Company Registration</strong>
-              {BRAND_CONFIG.accreditation.companyRegistrationId}
+              <strong className="block text-xs text-slate-600">CIN / Registration ID</strong>
+              <span className="text-slate-900 font-medium">
+                {BRAND_CONFIG.compliance.cin || "Updating soon"}
+              </span>
             </div>
             <div className="rounded-xl bg-[#F8FAFC] p-4 border border-slate-200">
               <strong className="block text-xs text-slate-600">Approval ID</strong>
-              {BRAND_CONFIG.accreditation.approvalId}
+              <span className="text-slate-900 font-medium">
+                {BRAND_CONFIG.compliance.approvalId || "Updating soon"}
+              </span>
             </div>
             <div className="rounded-xl bg-[#F8FAFC] p-4 border border-slate-200">
-              <strong className="block text-xs text-slate-600">ISO Certificate</strong>
-              {BRAND_CONFIG.accreditation.isoNumber}
+              <strong className="block text-xs text-slate-600">ISO Certificate No.</strong>
+              <span className="text-slate-900 font-medium">
+                {BRAND_CONFIG.compliance.isoNumber || "Updating soon"}
+              </span>
             </div>
             <div className="rounded-xl bg-[#F8FAFC] p-4 border border-slate-200">
-              <strong className="block text-xs text-slate-600">Education Partner</strong>
-              {BRAND_CONFIG.accreditation.educationPartner}
+              <strong className="block text-xs text-slate-600">Official Support Contact</strong>
+              <span className="text-slate-900 font-medium">
+                {BRAND_CONFIG.supportEmail} • {BRAND_CONFIG.supportPhone}
+              </span>
             </div>
           </div>
           <div className="pt-2">

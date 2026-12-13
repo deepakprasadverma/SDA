@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
-import { BRAND_CONFIG } from "@/config/brand";
+import { SITE_CONFIG } from "@/config/site";
 import { BrandLogo } from "@/components/BrandLogo";
 
 const QUICK_LINKS = [
@@ -25,6 +25,8 @@ const LEGAL_PAGES = [
 ];
 
 export function Footer() {
+  const { compliance } = SITE_CONFIG;
+
   return (
     <footer className="bg-white text-[#475569] border-t border-slate-200">
       <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-14 pb-24 sm:py-16">
@@ -36,11 +38,11 @@ export function Footer() {
             </Link>
             <p className="text-sm text-[#475569] max-w-md leading-relaxed">
               Empowering students with practical, mentor-reviewed internships and delivering clean,
-              scalable software and digital solutions from Hazaribag, Jharkhand.
+              scalable software and digital solutions from Hazaribagh, Jharkhand.
             </p>
 
             <div className="space-y-3">
-              {BRAND_CONFIG.offices.map((office) => (
+              {SITE_CONFIG.offices.map((office) => (
                 <div
                   key={office.label}
                   className="text-xs space-y-1 border-l-2 border-[#2563EB] pl-3.5"
@@ -59,23 +61,42 @@ export function Footer() {
                       <Phone className="h-3 w-3 text-[#10B981]" />
                       {office.phone}
                     </span>
-                    <span className="inline-flex items-center gap-1">
+                    <a
+                      href={`mailto:${office.email}`}
+                      className="inline-flex items-center gap-1 hover:text-[#2563EB]"
+                    >
                       <Mail className="h-3 w-3 text-[#2563EB]" />
                       {office.email}
-                    </span>
+                    </a>
                   </p>
                 </div>
               ))}
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-4 text-xs space-y-1">
+            {/* Registration & Compliance IDs: labels shown, values remain empty/Updating soon until filled in src/config/site.ts */}
+            <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-4 text-xs space-y-1.5">
               <div className="flex items-center gap-1.5 font-semibold text-[#0F172A]">
                 <ShieldCheck className="h-4 w-4 text-[#2563EB]" />
                 Registration &amp; Compliance IDs
               </div>
-              <p className="text-[#475569]">{BRAND_CONFIG.accreditation.companyRegistrationId}</p>
-              <p className="text-[#475569]">{BRAND_CONFIG.accreditation.isoNumber}</p>
-              <p className="text-[#475569]">{BRAND_CONFIG.accreditation.approvalId}</p>
+              <p className="text-[#475569]">
+                CIN / Registration ID:{" "}
+                <span className="font-medium text-[#0F172A]">
+                  {compliance.cin || "Updating soon"}
+                </span>
+              </p>
+              <p className="text-[#475569]">
+                ISO Certificate No.:{" "}
+                <span className="font-medium text-[#0F172A]">
+                  {compliance.isoNumber || "Updating soon"}
+                </span>
+              </p>
+              <p className="text-[#475569]">
+                Approval ID:{" "}
+                <span className="font-medium text-[#0F172A]">
+                  {compliance.approvalId || "Updating soon"}
+                </span>
+              </p>
             </div>
           </div>
 
@@ -121,7 +142,7 @@ export function Footer() {
 
         <div className="mt-12 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#475569]">
           <div className="flex flex-wrap gap-2">
-            {BRAND_CONFIG.socials.map((s) => (
+            {SITE_CONFIG.socials.map((s) => (
               <a
                 key={s.name}
                 href={s.href}
@@ -134,7 +155,7 @@ export function Footer() {
             ))}
           </div>
           <p>
-            © {new Date().getFullYear()} {BRAND_CONFIG.name}. All rights reserved.
+            © {new Date().getFullYear()} {SITE_CONFIG.name}. All rights reserved.
           </p>
         </div>
       </div>

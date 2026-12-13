@@ -17,8 +17,8 @@ const FAQS = [
     a: "Yes! Every domain offers 1-month foundation tracks, 2-month applied internships, and 3-month advanced capstone tracks with flexible self-paced plus mentor-guided schedules.",
   },
   {
-    q: "How does the One Click Refund Guarantee work?",
-    a: "If you are unsatisfied within our published eligibility window, submit your Order ID and UPI/bank details on the One Click Refund page and track the status transparently.",
+    q: "How does the 7-day 100% money-back guarantee work?",
+    a: "All courses are currently free during our limited trial period. For any paid enrollment, we offer a 100% money-back guarantee within 7 days of purchase. Submit your Order ID and UPI or bank details on the One Click Refund page — approved refunds take 5–7 business days.",
   },
   {
     q: "How do I earn rewards with Refer & Earn?",

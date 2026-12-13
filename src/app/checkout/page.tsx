@@ -375,12 +375,12 @@ export default function CheckoutPage() {
                   {loading
                     ? "Processing..."
                     : totalAmount === 0
-                    ? "Complete Free Enrollment (₹0)"
+                    ? "Start Free Trial Now (₹0)"
                     : `Pay ${formatINR(totalAmount)} & Unlock Courses`}
                 </button>
 
                 <p className="flex items-center justify-center gap-1.5 text-[11px] text-slate-600">
-                  <Lock className="h-3.5 w-3.5" /> Encrypted checkout • Instant GST Invoice
+                  <Lock className="h-3.5 w-3.5" /> Encrypted checkout • 100% money back within 7 days
                 </p>
               </div>
             </aside>

@@ -98,8 +98,8 @@ internship-training-platform/
 
 ## Demo Accounts (Created by `npm run db:seed`)
 
-- **Admin Panel (`/admin`):** `admin@sparkdigitalarchitecture.com` / `Admin@12345`
-- **Student Portal (`/dashboard`):** `student@sparkdigitalarchitecture.com` / `Student@123`
+- **Admin Panel (`/admin`):** `syntrixad+admin@gmail.com` / `Admin@12345`
+- **Student Portal (`/dashboard`):** `syntrixad+student@gmail.com` / `Student@123`
 - **Sample Coupons:** `WELCOME20` (20% off), `CAMPUS200` (₹200 off)
 - **Sample Certificate ID (`/verify-certificate`):** `CERT-2026-DEMO01`
 

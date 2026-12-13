@@ -80,13 +80,13 @@ export function EnrollButton({
           <ShoppingCart className="h-4 w-4" />
         )}
         {enrolling
-          ? "Unlocking Course & Offer Letter..."
+          ? "Unlocking Trial & Offer Letter..."
           : isFree
           ? session?.user
-            ? "Enroll Free & Unlock Offer Letter"
-            : "Sign In to Enroll Free"
+            ? "Start Free Trial & Unlock Offer Letter"
+            : "Sign In to Start Free Trial"
           : inCart
-          ? "Go to Checkout"
+          ? "Go to Trial Checkout"
           : "Enroll Now"}
       </button>
       <button
@@ -94,7 +94,13 @@ export function EnrollButton({
         onClick={() => addItem(course)}
         className="w-full rounded-xl border border-slate-200 py-2.5 text-xs font-semibold text-slate-700 hover:bg-[#F8FAFC]"
       >
-        {inCart ? "Added to Cart" : "Add to Cart & Continue Browsing"}
+        {inCart
+          ? isFree
+            ? "Added to Cart (Trial)"
+            : "Added to Cart"
+          : isFree
+          ? "Add to Cart (Free Trial)"
+          : "Add to Cart & Continue Browsing"}
       </button>
     </div>
   );

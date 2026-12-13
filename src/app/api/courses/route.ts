@@ -41,7 +41,7 @@ export async function GET(req: NextRequest) {
     }
 
     if (maxPrice && !Number.isNaN(Number(maxPrice))) {
-      where.discountPrice = { lte: Number(maxPrice) };
+      where.strikePrice = { lte: Number(maxPrice) };
     }
 
     if (featured === "true") {
@@ -49,8 +49,8 @@ export async function GET(req: NextRequest) {
     }
 
     let orderBy: Prisma.CourseOrderByWithRelationInput = { enrolledCount: "desc" };
-    if (sort === "price-asc") orderBy = { discountPrice: "asc" };
-    else if (sort === "price-desc") orderBy = { discountPrice: "desc" };
+    if (sort === "price-asc") orderBy = { strikePrice: "asc" };
+    else if (sort === "price-desc") orderBy = { strikePrice: "desc" };
     else if (sort === "rating") orderBy = { rating: "desc" };
     else if (sort === "newest") orderBy = { createdAt: "desc" };
 

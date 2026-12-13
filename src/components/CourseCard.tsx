@@ -7,6 +7,7 @@ import { useSession } from "next-auth/react";
 import { Clock, ShoppingCart, Sparkles, Star, Users, Check, ArrowUpRight } from "lucide-react";
 import { useCart } from "@/components/providers";
 import { formatINR } from "@/lib/format";
+import { SITE_CONFIG } from "@/config/site";
 
 export interface CourseCardData {
   id: string;
@@ -32,11 +33,12 @@ export function CourseCard({ course }: { course: CourseCardData }) {
   const router = useRouter();
   const [enrolling, setEnrolling] = useState(false);
   const inCart = isInCart(course.id);
-  const isFree = course.discountPrice === 0;
+  const isTrialFree = course.discountPrice === 0;
   const imgSrc = course.thumbnailUrl || `/images/domains/${course.category.slug}.svg`;
+  const originalFee = course.strikePrice || course.discountPrice;
 
   const handleEnroll = async () => {
-    if (isFree) {
+    if (isTrialFree) {
       if (session?.user) {
         setEnrolling(true);
         const res = await fetch("/api/enroll/free", {
@@ -94,9 +96,9 @@ export function CourseCard({ course }: { course: CourseCardData }) {
             <span className="inline-flex items-center rounded-lg bg-[#2563EB]/95 backdrop-blur-sm px-2.5 py-1 text-[10px] font-bold text-white uppercase tracking-wide shadow-sm">
               {course.level}
             </span>
-            {isFree && (
-              <span className="inline-flex items-center gap-1 rounded-lg bg-[#10B981] px-2.5 py-1 text-[10px] font-bold text-white uppercase tracking-wide shadow-sm">
-                <Sparkles className="h-3 w-3" /> 100% FREE
+            {isTrialFree && (
+              <span className="inline-flex items-center gap-1 rounded-lg bg-[#10B981] px-2.5 py-1 text-[10px] font-bold text-white tracking-wide shadow-sm">
+                <Sparkles className="h-3 w-3" /> {SITE_CONFIG.trial.badgeText}
               </span>
             )}
           </div>
@@ -107,11 +109,17 @@ export function CourseCard({ course }: { course: CourseCardData }) {
 
         <div className="p-5 sm:p-6">
           <div className="flex items-center justify-between gap-2 text-xs mb-2.5">
-            <div className="flex items-center gap-1.5">
-              <Star className="h-3.5 w-3.5 fill-[#F97316] text-[#F97316]" />
-              <span className="font-bold text-[#0F172A]">{course.rating.toFixed(1)}</span>
-              <span className="text-[#475569]">({course.reviewCount})</span>
-            </div>
+            {course.reviewCount > 0 ? (
+              <div className="flex items-center gap-1.5">
+                <Star className="h-3.5 w-3.5 fill-[#F97316] text-[#F97316]" />
+                <span className="font-bold text-[#0F172A]">{course.rating.toFixed(1)}</span>
+                <span className="text-[#475569]">({course.reviewCount})</span>
+              </div>
+            ) : (
+              <span className="text-[11px] font-medium text-slate-500">
+                No reviews yet
+              </span>
+            )}
             <span className="rounded-full bg-[#EEF4FF] px-2.5 py-0.5 text-[11px] font-semibold text-[#2563EB]">
               {course.category.name}
             </span>
@@ -130,7 +138,9 @@ export function CourseCard({ course }: { course: CourseCardData }) {
           <div className="mt-3.5 flex flex-wrap items-center gap-4 text-xs text-[#475569]">
             <span className="inline-flex items-center gap-1">
               <Users className="h-3.5 w-3.5 text-[#2563EB]" />
-              {course.enrolledCount} learners
+              {course.enrolledCount === 0
+                ? "0 enrolled so far"
+                : `${course.enrolledCount} enrolled`}
             </span>
             <span className="inline-flex items-center gap-1">
               <Clock className="h-3.5 w-3.5 text-[#10B981]" />
@@ -152,12 +162,12 @@ export function CourseCard({ course }: { course: CourseCardData }) {
 
       <div className="px-5 sm:px-6 pb-5 pt-3.5 border-t border-slate-100 flex items-center justify-between gap-3">
         <div>
-          <span className="text-xs text-slate-400 line-through block">
-            {formatINR(course.strikePrice)}
+          <span className="text-xs font-medium text-slate-600 block">
+            Program fee: <strong className="text-[#0F172A]">{formatINR(originalFee)}</strong>
           </span>
-          {isFree ? (
-            <span className="font-heading text-lg font-extrabold text-[#10B981]">
-              FREE <span className="text-xs font-normal text-[#475569]">(₹0)</span>
+          {isTrialFree ? (
+            <span className="font-heading text-sm font-extrabold text-[#10B981] block mt-0.5">
+              {SITE_CONFIG.trial.badgeText}
             </span>
           ) : (
             <span className="font-heading text-lg font-bold text-[#0F172A]">
@@ -170,25 +180,25 @@ export function CourseCard({ course }: { course: CourseCardData }) {
           type="button"
           disabled={enrolling}
           onClick={handleEnroll}
-          className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 min-h-[40px] text-xs font-semibold text-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 disabled:opacity-60 ${
-            isFree
+          className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 min-h-[40px] text-xs font-semibold text-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 disabled:opacity-60 shrink-0 ${
+            isTrialFree
               ? "bg-[#2563EB] hover:bg-[#1D4ED8]"
               : inCart
               ? "bg-[#10B981] hover:bg-emerald-600"
               : "bg-[#2563EB] hover:bg-[#1D4ED8]"
           }`}
         >
-          {inCart && !isFree ? (
+          {inCart && !isTrialFree ? (
             <Check className="h-3.5 w-3.5" />
-          ) : isFree ? (
+          ) : isTrialFree ? (
             <ArrowUpRight className="h-3.5 w-3.5" />
           ) : (
             <ShoppingCart className="h-3.5 w-3.5" />
           )}
           {enrolling
             ? "Unlocking..."
-            : isFree
-            ? "Enroll Free"
+            : isTrialFree
+            ? "Start Free Trial"
             : inCart
             ? "In Cart"
             : "Enroll Now"}

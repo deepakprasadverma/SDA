@@ -25,6 +25,9 @@ export default async function InstructorProfilePage({
 
   if (!instructor) notFound();
 
+  const realEnrolled = instructor.courses.reduce((sum, c) => sum + c.enrolledCount, 0);
+  const realReviews = instructor.courses.reduce((sum, c) => sum + c.reviewCount, 0);
+
   return (
     <div className="py-12 bg-[#F8FAFC]">
       <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10 space-y-10">
@@ -56,16 +59,22 @@ export default async function InstructorProfilePage({
             <div className="flex flex-wrap items-center gap-6 pt-3 text-xs font-medium text-slate-600">
               <span className="inline-flex items-center gap-1.5">
                 <Briefcase className="h-4 w-4 text-brand-600" />
-                {instructor.experienceYears}+ Years Industry Experience
+                {instructor.experienceYears}+ Years Experience
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Users className="h-4 w-4 text-brand-600" />
-                {instructor.totalStudents.toLocaleString("en-IN")} Students Mentored
+                {realEnrolled === 0
+                  ? "0 enrolled so far"
+                  : `${realEnrolled.toLocaleString("en-IN")} Learners Enrolled`}
               </span>
-              <span className="inline-flex items-center gap-1.5 text-amber-600 font-semibold">
-                <Star className="h-4 w-4 fill-amber-400 text-amber-500" />
-                {instructor.rating.toFixed(1)} Mentor Rating
-              </span>
+              {realReviews > 0 ? (
+                <span className="inline-flex items-center gap-1.5 text-amber-600 font-semibold">
+                  <Star className="h-4 w-4 fill-amber-400 text-amber-500" />
+                  {instructor.rating.toFixed(1)} Mentor Rating ({realReviews} reviews)
+                </span>
+              ) : (
+                <span className="text-slate-500">No reviews yet</span>
+              )}
               <span className="inline-flex items-center gap-1.5">
                 <Award className="h-4 w-4 text-brand-600" />
                 {instructor.courses.length} Active Programs

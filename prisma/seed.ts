@@ -29,11 +29,11 @@ const INSTRUCTORS = [
     name: "Aarav Mehta",
     slug: "aarav-mehta",
     title: "Principal Full Stack Architect",
-    bio: "10+ years building high-scale SaaS and fintech systems. Mentored 4,500+ engineering students across India.",
+    bio: "10+ years building high-scale SaaS and fintech systems and guiding practical engineering internships.",
     expertise: ["Full Stack", "MERN", "Web Dev", "Cloud"],
     experienceYears: 10,
-    rating: 4.9,
-    totalStudents: 4820,
+    rating: 0,
+    totalStudents: 0,
     linkedinUrl: "https://www.linkedin.com",
     githubUrl: "https://github.com",
   },
@@ -44,8 +44,8 @@ const INSTRUCTORS = [
     bio: "PhD in Applied Machine Learning with hands-on research in NLP, computer vision, and production MLOps.",
     expertise: ["AI", "Data Science", "Python", "Data Analytics"],
     experienceYears: 9,
-    rating: 4.9,
-    totalStudents: 3910,
+    rating: 0,
+    totalStudents: 0,
     linkedinUrl: "https://www.linkedin.com",
     githubUrl: "https://github.com",
   },
@@ -56,8 +56,8 @@ const INSTRUCTORS = [
     bio: "Certified cloud security practitioner specializing in DevSecOps, penetration testing, and Kubernetes hardening.",
     expertise: ["Cyber Security", "Cloud", "Java"],
     experienceYears: 8,
-    rating: 4.8,
-    totalStudents: 2760,
+    rating: 0,
+    totalStudents: 0,
     linkedinUrl: "https://www.linkedin.com",
     githubUrl: "https://github.com",
   },
@@ -68,8 +68,8 @@ const INSTRUCTORS = [
     bio: "Cross-platform mobile architect and design systems specialist focused on accessible, fast consumer apps.",
     expertise: ["App Dev", "Graphic Design", "Web Dev"],
     experienceYears: 7,
-    rating: 4.8,
-    totalStudents: 2490,
+    rating: 0,
+    totalStudents: 0,
     linkedinUrl: "https://www.linkedin.com",
     githubUrl: "https://github.com",
   },
@@ -80,8 +80,8 @@ const INSTRUCTORS = [
     bio: "Former automotive powertrain and semiconductor verification lead guiding core engineering internships.",
     expertise: ["EV", "VLSI", "Robotics"],
     experienceYears: 12,
-    rating: 4.9,
-    totalStudents: 2150,
+    rating: 0,
+    totalStudents: 0,
     linkedinUrl: "https://www.linkedin.com",
     githubUrl: "https://github.com",
   },
@@ -92,8 +92,8 @@ const INSTRUCTORS = [
     bio: "Enterprise Java microservices engineer and Solidity auditor helping students build production-grade backends.",
     expertise: ["Java", "Blockchain", "Full Stack"],
     experienceYears: 8,
-    rating: 4.8,
-    totalStudents: 2340,
+    rating: 0,
+    totalStudents: 0,
     linkedinUrl: "https://www.linkedin.com",
     githubUrl: "https://github.com",
   },
@@ -275,30 +275,30 @@ async function main() {
   const studentPasswordHash = await bcrypt.hash("Student@123", 10);
 
   const adminUser = await prisma.user.upsert({
-    where: { email: "admin@sparkdigitalarchitecture.com" },
+    where: { email: "syntrixad+admin@gmail.com" },
     update: {},
     create: {
       name: "Platform Administrator",
       username: "admin",
-      email: "admin@sparkdigitalarchitecture.com",
+      email: "syntrixad+admin@gmail.com",
       passwordHash: adminPasswordHash,
       role: UserRole.SUPER_ADMIN,
-      phone: "+919876543210",
+      phone: "+917631740228",
       referralCode: "ADMIN2026",
       consentAcceptedAt: new Date(),
     },
   });
 
   const demoStudent = await prisma.user.upsert({
-    where: { email: "student@sparkdigitalarchitecture.com" },
+    where: { email: "syntrixad+student@gmail.com" },
     update: {},
     create: {
       name: "Ananya Verma",
       username: "ananya_verma",
-      email: "student@sparkdigitalarchitecture.com",
+      email: "syntrixad+student@gmail.com",
       passwordHash: studentPasswordHash,
       role: UserRole.STUDENT,
-      phone: "+919811223344",
+      phone: "+917631740228",
       college: "Vinoba Bhave University, Hazaribag",
       year: "3rd Year",
       branch: "Computer Science & Engineering",
@@ -310,15 +310,15 @@ async function main() {
   });
 
   const referredStudent = await prisma.user.upsert({
-    where: { email: "rahul.demo@sparkdigitalarchitecture.com" },
+    where: { email: "syntrixad+rahul@gmail.com" },
     update: {},
     create: {
       name: "Rahul Nair",
       username: "rahul_nair",
-      email: "rahul.demo@sparkdigitalarchitecture.com",
+      email: "syntrixad+rahul@gmail.com",
       passwordHash: studentPasswordHash,
       role: UserRole.STUDENT,
-      phone: "+919822334455",
+      phone: "+917631740228",
       college: "PSG College of Technology",
       year: "Final Year",
       branch: "Information Technology",
@@ -371,9 +371,9 @@ async function main() {
     for (let k = 0; k < template.tracks.length; k++) {
       const track = template.tracks[k];
       const slug = slugify(`${track.title}-${track.durationMonths}m`);
-      const enrolledCount = 45 + ((tIdx * 17 + k * 23) % 180);
-      const reviewCount = 12 + ((tIdx * 5 + k * 7) % 45);
-      const rating = Number((4.6 + ((tIdx + k) % 4) * 0.1).toFixed(1));
+      const enrolledCount = 0;
+      const reviewCount = 0;
+      const rating = 0;
 
       const existing = await prisma.course.findUnique({ where: { slug } });
       if (!existing) {
@@ -543,9 +543,9 @@ async function main() {
       isInternship: false,
       isBundle: true,
       thumbnailUrl: "/images/domains/bundle.svg",
-      rating: 4.9,
-      reviewCount: 64,
-      enrolledCount: 310,
+      rating: 0,
+      reviewCount: 0,
+      enrolledCount: 0,
       outcomes: [
         "ATS-friendly resume templates & cold-email outreach scripts",
         "Topic-wise DSA, DBMS, OS, and Computer Networks cheat sheets",
@@ -602,9 +602,9 @@ async function main() {
       isInternship: true,
       isBundle: false,
       thumbnailUrl: "/images/domains/ai.svg",
-      rating: 4.9,
-      reviewCount: 28,
-      enrolledCount: 142,
+      rating: 0,
+      reviewCount: 0,
+      enrolledCount: 0,
       outcomes: [
         "Design deterministic tool-calling AI workflows",
         "Build evaluation benchmarks to prevent hallucinations",
@@ -819,38 +819,7 @@ async function main() {
     });
   }
 
-  // 7. Testimonials
-  const existingTestimonials = await prisma.testimonial.count();
-  if (existingTestimonials === 0) {
-    await prisma.testimonial.createMany({
-      data: [
-        {
-          name: "Karthik Subramanian",
-          role: "Software Engineer Intern",
-          collegeOrCompany: "VIT Vellore",
-          quote: "The mentor code reviews on my MERN capstone helped me turn a basic CRUD project into a clean, deployed app I proudly demoed in interviews.",
-          rating: 5,
-          courseTitle: "MERN Stack E-Commerce & Auth Engineering",
-        },
-        {
-          name: "Ishita Banerjee",
-          role: "Data Analyst Trainee",
-          collegeOrCompany: "Jadavpur University",
-          quote: "Very structured syllabus with practical SQL and Power BI datasets. College documentation and verification certificate arrived right on time.",
-          rating: 5,
-          courseTitle: "Power BI, Tableau & Business Intelligence Track",
-        },
-        {
-          name: "Aditya Deshpande",
-          role: "Final Year ECE Student",
-          collegeOrCompany: "COEP Pune",
-          quote: "Finding a genuinely practical VLSI and EV internship with working simulation assignments was tough until I joined here.",
-          rating: 5,
-          courseTitle: "RTL Design, Testbenches & SystemVerilog",
-        },
-      ],
-    });
-  }
+  // 7. Testimonials (leave empty in seed so only real submitted/approved testimonials render)
 
   // 8. Blog Posts
   const blogPosts = [
@@ -911,7 +880,7 @@ async function main() {
         {
           title: "Student Success & Placement Coordinator",
           department: "Placements",
-          location: "Noida / Hybrid",
+          location: "Hazaribagh, Jharkhand / Remote",
           employmentType: "Full-Time",
           experience: "1–3 Years",
           description: "Coordinate campus placement drives, resume workshops, and employer hiring pipelines.",
@@ -957,9 +926,9 @@ async function main() {
 
   const metrics = [
     { key: "instructors_count", label: "Industry Mentors & Instructors", value: totalInstructors, suffix: "", isAutoComputed: true },
-    { key: "material_gb", label: "GB Structured Study Material", value: 120, suffix: " GB", isAutoComputed: false },
+    { key: "material_gb", label: "GB Structured Study Material", value: 0, suffix: " GB", isAutoComputed: true },
     { key: "courses_count", label: "Internship & Training Tracks", value: totalCourses, suffix: "", isAutoComputed: true },
-    { key: "libraries_count", label: "Curated Project Labs & Toolkits", value: 48, suffix: "", isAutoComputed: false },
+    { key: "libraries_count", label: "Curated Project Labs & Toolkits", value: 0, suffix: "", isAutoComputed: true },
     { key: "total_interns", label: "Active & Enrolled Learners", value: totalEnrollments, suffix: "", isAutoComputed: true },
     { key: "certificates_issued", label: "Verifiable Certificates Issued", value: totalCertificates, suffix: "", isAutoComputed: true },
     { key: "referral_reward_inr", label: "Referral Reward (INR)", value: 250, suffix: "", isAutoComputed: false },

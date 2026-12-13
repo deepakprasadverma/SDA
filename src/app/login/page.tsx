@@ -67,7 +67,7 @@ export default function LoginPage() {
               required
               value={identifier}
               onChange={(e) => setIdentifier(e.target.value)}
-              placeholder="student@sparkdigitalarchitecture.com"
+              placeholder="you@example.com"
               className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
             />
           </div>

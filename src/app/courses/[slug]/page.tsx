@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { formatDate, formatINR } from "@/lib/format";
+import { SITE_CONFIG } from "@/config/site";
 import { CourseCard } from "@/components/CourseCard";
 import { CourseReviewForm, EnrollButton } from "@/components/CourseDetailActions";
 
@@ -83,13 +84,21 @@ export default async function CourseDetailPage({
             </p>
 
             <div className="flex flex-wrap items-center gap-5 pt-2 text-xs sm:text-sm text-slate-700">
-              <span className="inline-flex items-center gap-1.5 text-amber-500 font-semibold">
-                <Star className="h-4 w-4 fill-amber-400" />
-                {course.rating.toFixed(1)} ({course.reviewCount} reviews)
-              </span>
+              {course.reviewCount > 0 ? (
+                <span className="inline-flex items-center gap-1.5 text-amber-600 font-semibold">
+                  <Star className="h-4 w-4 fill-amber-400 text-amber-500" />
+                  {course.rating.toFixed(1)} ({course.reviewCount} reviews)
+                </span>
+              ) : (
+                <span className="text-slate-600 font-medium">
+                  No reviews yet. Be the first to review
+                </span>
+              )}
               <span className="inline-flex items-center gap-1.5">
                 <Users className="h-4 w-4 text-brand-600" />
-                {course.enrolledCount} learners enrolled
+                {course.enrolledCount === 0
+                  ? "0 enrolled so far"
+                  : `${course.enrolledCount} learners enrolled`}
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Clock className="h-4 w-4 text-brand-600" />
@@ -119,32 +128,30 @@ export default async function CourseDetailPage({
               />
             </div>
             <div className="p-6 space-y-5">
-            <div>
-              <div className="flex items-baseline gap-3">
+            <div className="space-y-1.5">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
                 {course.discountPrice === 0 ? (
-                  <span className="font-heading text-3xl font-extrabold text-emerald-700">
-                    FREE <span className="text-sm font-normal text-slate-600">(₹0)</span>
+                  <span className="font-heading text-2xl font-extrabold text-emerald-700">
+                    {SITE_CONFIG.trial.badgeText}
                   </span>
                 ) : (
                   <span className="font-heading text-3xl font-extrabold text-slate-900">
                     {formatINR(course.discountPrice)}
                   </span>
                 )}
-                <span className="text-sm text-slate-600 line-through">
-                  {formatINR(course.strikePrice)}
-                </span>
-                <span className="rounded-full bg-emerald-500/20 border border-emerald-500/30 px-2.5 py-0.5 text-xs font-bold text-emerald-700">
-                  {course.discountPrice === 0
-                    ? "100% FREE"
-                    : `${Math.round(
-                        ((course.strikePrice - course.discountPrice) / course.strikePrice) * 100
-                      )}% OFF`}
+                <span className="rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">
+                  {SITE_CONFIG.trial.refundPolicySummary}
                 </span>
               </div>
-              <p className="text-xs text-slate-600 mt-1">
+              <p className="text-sm font-semibold text-slate-800">
+                Original fee: {formatINR(course.strikePrice)}
+              </p>
+              <p className="text-xs text-slate-600">
                 {course.discountPrice === 0
-                  ? "Limited-time free enrollment • Instant Offer Letter & Tasks"
-                  : "+ 18% GST invoice at checkout"}
+                  ? SITE_CONFIG.trial.endDate
+                    ? `Trial ends ${SITE_CONFIG.trial.endDate} • Instant Offer Letter & Tasks`
+                    : "Limited-time trial offer • Instant Offer Letter & Tasks"
+                  : "+ 18% GST invoice at checkout • 100% money back within 7 days"}
               </p>
             </div>
 
@@ -301,7 +308,11 @@ export default async function CourseDetailPage({
                 <div className="pt-1 flex flex-wrap gap-2 text-xs text-slate-600">
                   <span>{course.instructor.experienceYears}+ yrs experience</span>
                   <span>•</span>
-                  <span>{course.instructor.totalStudents.toLocaleString("en-IN")} students mentored</span>
+                  <span>
+                    {course.instructor.totalStudents === 0
+                      ? "0 mentored so far"
+                      : `${course.instructor.totalStudents.toLocaleString("en-IN")} mentored`}
+                  </span>
                 </div>
               </div>
             </div>

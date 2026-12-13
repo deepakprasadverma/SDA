@@ -4,6 +4,7 @@ import {
   ArrowRight,
   Award,
   Bot,
+  Briefcase,
   CheckCircle2,
   Clock,
   Cloud,
@@ -24,7 +25,7 @@ import {
   Video,
 } from "lucide-react";
 import { prisma } from "@/lib/prisma";
-import { BRAND_CONFIG, getWhatsAppUrl } from "@/config/brand";
+import { SITE_CONFIG, getWhatsAppUrl } from "@/config/site";
 import { getLiveMetrics } from "@/lib/metrics";
 import { AnimatedCounter } from "@/components/AnimatedCounter";
 import { FeaturedInternshipsGrid } from "@/components/home/FeaturedInternshipsGrid";
@@ -38,13 +39,13 @@ const WHY_CHOOSE_US = [
     icon: Rocket,
     tone: "blue",
     title: "Sequential Task Unlock Flow",
-    desc: "Enroll free to unlock your Offer Letter, then progress step-by-step from Task 1 to Task 4.",
+    desc: "Start your free trial to unlock your Offer Letter, then progress step-by-step from Task 1 to Task 4.",
   },
   {
     icon: Video,
     tone: "emerald",
     title: "Domain Roadmap Video Guides",
-    desc: "Every course and task includes curated roadmap and hands-on engineering walkthrough videos.",
+    desc: "Every internship and task includes domain roadmap tutorials and hands-on walkthrough videos.",
   },
   {
     icon: Users,
@@ -67,8 +68,8 @@ const WHY_CHOOSE_US = [
   {
     icon: Clock,
     tone: "orange",
-    title: "100% Free & Student-Friendly",
-    desc: "Pick 1, 2, or 3-month tracks tailored to semester calendars with flexible study hours.",
+    title: "Limited Trial + 7-Day Guarantee",
+    desc: "Access programs free during the limited trial period, backed by 100% money back within 7 days.",
   },
 ];
 
@@ -120,13 +121,12 @@ const DIGITAL_SERVICES = [
   },
 ];
 
-const PARTNER_ECOSYSTEM = [
+const BASE_ECOSYSTEM_ITEMS = [
   "Vinoba Bhave University Ecosystem",
   "Next.js & React Architecture",
   "Python & Applied AI Labs",
   "GitHub Version Control Workflow",
   "AWS & Docker Cloud Stack",
-  "ISO 9001:2015 Aligned Process",
 ];
 
 const STUDENT_AVATARS = [
@@ -135,42 +135,9 @@ const STUDENT_AVATARS = [
   "/images/showcase/student-3.jpg",
 ];
 
-const FALLBACK_STORIES = [
-  {
-    id: "fallback-1",
-    name: "Karthik Subramanian",
-    role: "Software Engineer Intern",
-    collegeOrCompany: "VIT Vellore",
-    quote:
-      "The mentor code reviews on my MERN capstone helped me turn a basic CRUD project into a clean, deployed app I proudly demoed in interviews.",
-    rating: 5,
-    courseTitle: "MERN Stack Engineering",
-  },
-  {
-    id: "fallback-2",
-    name: "Ishita Banerjee",
-    role: "Data Analyst Trainee",
-    collegeOrCompany: "Jadavpur University",
-    quote:
-      "Very structured syllabus with practical SQL and Power BI datasets. College documentation and verification certificate arrived right on time.",
-    rating: 5,
-    courseTitle: "Data Analytics & Power BI",
-  },
-  {
-    id: "fallback-3",
-    name: "Aditya Deshpande",
-    role: "Final Year ECE Student",
-    collegeOrCompany: "COEP Pune",
-    quote:
-      "Finding a genuinely practical VLSI and EV internship with working simulation assignments was tough until I joined Spark Digital Architecture.",
-    rating: 5,
-    courseTitle: "VLSI & Embedded Systems",
-  },
-];
-
 async function getHomepageData() {
   try {
-    const [featuredCourses, categories, metrics, testimonials, avgRatingAgg] = await Promise.all([
+    const [featuredCourses, categories, metrics, testimonials, instructors] = await Promise.all([
       prisma.course.findMany({
         where: { status: "PUBLISHED", isFeatured: true, isInternship: true },
         orderBy: { enrolledCount: "desc" },
@@ -199,51 +166,66 @@ async function getHomepageData() {
       }),
       getLiveMetrics(),
       prisma.testimonial.findMany({
+        where: { isApproved: true, isFeatured: true },
         orderBy: { createdAt: "desc" },
         take: 3,
       }),
-      prisma.course.aggregate({
-        where: { status: "PUBLISHED" },
-        _avg: { rating: true },
+      prisma.instructor.findMany({
+        orderBy: { experienceYears: "desc" },
+        take: 6,
+        select: {
+          id: true,
+          name: true,
+          slug: true,
+          title: true,
+          expertise: true,
+          experienceYears: true,
+          rating: true,
+          totalStudents: true,
+          _count: { select: { courses: true } },
+        },
       }),
     ]);
 
-    const averageRating = Number((avgRatingAgg._avg.rating || 4.8).toFixed(1));
     return {
       featuredCourses,
       categories,
       metrics,
-      testimonials: testimonials.length > 0 ? testimonials : FALLBACK_STORIES,
-      averageRating,
+      testimonials,
+      instructors,
     };
   } catch {
     return {
       featuredCourses: [],
       categories: [],
       metrics: {
-        ecosystem: { instructors: 6, materialGb: 120, courses: 50, libraries: 48 },
-        stats: { totalInterns: 0, certificatesIssued: 0 },
-        referralRewardInr: BRAND_CONFIG.defaultReferralRewardInr,
+        ecosystem: { instructors: 0, materialGb: 0, courses: 0, libraries: 0 },
+        stats: { totalInterns: 0, certificatesIssued: 0, totalReviews: 0, averageRating: null },
+        referralRewardInr: SITE_CONFIG.defaultReferralRewardInr,
       },
-      testimonials: FALLBACK_STORIES,
-      averageRating: 4.8,
+      testimonials: [],
+      instructors: [],
     };
   }
 }
 
 export default async function HomePage() {
-  const { featuredCourses, categories, metrics, testimonials, averageRating } =
+  const { featuredCourses, categories, metrics, testimonials, instructors } =
     await getHomepageData();
+
+  const partnerStrip = SITE_CONFIG.compliance.isoNumber
+    ? [...BASE_ECOSYSTEM_ITEMS, `ISO ${SITE_CONFIG.compliance.isoNumber}`]
+    : [...BASE_ECOSYSTEM_ITEMS, "TypeScript & PostgreSQL Stack"];
 
   return (
     <div className="bg-[#F8FAFC] text-[#475569]">
-      {/* 1. HERO SECTION (White -> #EEF4FF soft gradient + Real Student Collaboration Photo) */}
+      {/* 1. HERO SECTION */}
       <section className="relative overflow-hidden bg-gradient-to-br from-white via-[#F6F9FF] to-[#EEF4FF] py-16 sm:py-24 border-b border-slate-200/80">
         <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-6 space-y-6 animate-fade-in-up">
             <span className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-4 py-1.5 text-xs font-semibold text-[#2563EB] shadow-xs">
               <Sparkles className="h-3.5 w-3.5 text-[#F97316]" />
-              {BRAND_CONFIG.name} • Hazaribag, Jharkhand
+              {SITE_CONFIG.name} • Hazaribagh, Jharkhand
             </span>
 
             <h1 className="font-heading text-4xl sm:text-5xl xl:text-[54px] font-extrabold tracking-tight text-[#0F172A] leading-[1.12]">
@@ -252,9 +234,8 @@ export default async function HomePage() {
             </h1>
 
             <p className="text-base sm:text-lg text-[#475569] max-w-xl leading-relaxed">
-              Enroll free across 16+ engineering domains, follow guided roadmap videos, complete
-              sequential tasks with mentor feedback, and earn your official Offer Letter, LOR &amp;
-              QR-verified Certificate.
+              Free during our limited trial across 16+ domains. Complete sequential tasks with
+              roadmap videos and mentor feedback, backed by a 100% money-back guarantee within 7 days.
             </p>
 
             {/* Primary CTA Royal Blue (#2563EB) + Digital Services CTA */}
@@ -264,7 +245,7 @@ export default async function HomePage() {
                 className="group inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-7 py-3.5 min-h-[48px] text-sm font-semibold text-white shadow-md hover:bg-[#1D4ED8] hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200"
               >
                 <GraduationCap className="h-4 w-4" />
-                Explore Free Internships
+                Start Free Trial
                 <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
               </Link>
 
@@ -279,13 +260,14 @@ export default async function HomePage() {
 
             <div className="flex flex-wrap items-center gap-5 pt-2 text-xs font-medium text-[#475569]">
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4 text-[#10B981]" /> Free ₹0 Enrollment
+                <CheckCircle2 className="h-4 w-4 text-[#10B981]" /> {SITE_CONFIG.trial.badgeText}
+                {SITE_CONFIG.trial.endDate ? ` (ends ${SITE_CONFIG.trial.endDate})` : ""}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="h-4 w-4 text-[#10B981]" /> {SITE_CONFIG.trial.refundPolicySummary}
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <CheckCircle2 className="h-4 w-4 text-[#10B981]" /> Instant Offer Letter PDF
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4 text-[#10B981]" /> Task 1 → 4 + LOR + Certificate
               </span>
             </div>
           </div>
@@ -301,7 +283,6 @@ export default async function HomePage() {
                 />
               </div>
 
-              {/* Clean Floating Proof Pills */}
               <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3 px-1 pb-1">
                 <div className="flex items-center gap-3 rounded-2xl border border-slate-100 bg-[#F8FAFC] p-3">
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-[#10B981] shrink-0">
@@ -327,27 +308,31 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 2. SOCIAL PROOF BAR BELOW HERO */}
+      {/* 2. SOCIAL PROOF BAR BELOW HERO (100% Real DB Data) */}
       <section aria-label="Social Proof" className="bg-white border-b border-slate-200 py-5">
         <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="flex flex-wrap items-center justify-between gap-4 sm:gap-6 text-xs sm:text-sm font-medium text-[#0F172A]">
             <div className="flex items-center gap-2">
-              <div className="flex items-center text-[#F97316]">
-                <Star className="h-4 w-4 fill-[#F97316]" />
-                <Star className="h-4 w-4 fill-[#F97316]" />
-                <Star className="h-4 w-4 fill-[#F97316]" />
-                <Star className="h-4 w-4 fill-[#F97316]" />
-                <Star className="h-4 w-4 fill-[#F97316]" />
-              </div>
-              <span className="font-bold">{averageRating}/5</span>
-              <span className="text-[#475569]">Program Rating</span>
+              {metrics.stats.averageRating !== null && metrics.stats.totalReviews > 0 ? (
+                <>
+                  <Star className="h-4 w-4 fill-[#F97316] text-[#F97316]" />
+                  <span className="font-bold">{metrics.stats.averageRating}/5</span>
+                  <span className="text-[#475569]">
+                    ({metrics.stats.totalReviews} verified reviews)
+                  </span>
+                </>
+              ) : (
+                <span className="text-[#475569]">No reviews yet. Be the first to review</span>
+              )}
             </div>
 
             <div className="h-4 w-px bg-slate-200 hidden sm:block" />
 
             <div>
               <span className="font-bold text-[#2563EB]">{metrics.stats.totalInterns}</span>{" "}
-              <span className="text-[#475569]">Students Enrolled (Live DB)</span>
+              <span className="text-[#475569]">
+                {metrics.stats.totalInterns === 0 ? "enrolled so far" : "Students Enrolled"}
+              </span>
             </div>
 
             <div className="h-4 w-px bg-slate-200 hidden sm:block" />
@@ -368,20 +353,20 @@ export default async function HomePage() {
 
             <div className="inline-flex items-center gap-1.5 text-[#475569]">
               <ShieldCheck className="h-4 w-4 text-[#2563EB]" />
-              <span>Trusted by Students &amp; Professionals</span>
+              <span>100% Money Back Within 7 Days</span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. PARTNER ECOSYSTEM & CREDIBILITY LOGOS */}
+      {/* 3. PARTNER ECOSYSTEM STRIP */}
       <section className="bg-[#F8FAFC] py-8 border-b border-slate-200/80">
         <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
           <p className="text-center text-[11px] font-bold uppercase tracking-[0.18em] text-slate-400 mb-5">
-            Academic Ecosystem, Industry Tooling &amp; Process Standards
+            Academic Ecosystem &amp; Industry Engineering Stack
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-            {PARTNER_ECOSYSTEM.map((partner) => (
+            {partnerStrip.map((partner) => (
               <div
                 key={partner}
                 className="flex items-center justify-center rounded-xl border border-slate-200 bg-white px-3 py-3 text-center text-xs font-semibold text-[#475569] shadow-xs"
@@ -393,12 +378,12 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 4. WHY CHOOSE US? (6 Modern Feature Cards) */}
+      {/* 4. WHY CHOOSE US? */}
       <section className="py-16 sm:py-24 bg-[#F8FAFC]">
         <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-12">
           <div className="text-center max-w-2xl mx-auto space-y-3">
             <span className="inline-block rounded-full bg-[#EEF4FF] px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
-              Why Choose {BRAND_CONFIG.name}
+              Why Choose {SITE_CONFIG.name}
             </span>
             <h2 className="font-heading text-3xl sm:text-4xl font-bold text-[#0F172A]">
               Built Like a Real Engineering Team
@@ -434,7 +419,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 5. REAL PHOTOGRAPHY SHOWCASE (Workshops, Projects, Certificates) */}
+      {/* 5. REAL PHOTOGRAPHY SHOWCASE */}
       <section className="py-16 sm:py-24 bg-white border-y border-slate-200">
         <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-12">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -486,7 +471,7 @@ export default async function HomePage() {
         <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-4">
           <div className="flex items-center justify-between gap-3">
             <h2 className="font-heading text-base font-bold text-[#0F172A]">
-              Browse by Internship Domain (16+ Tracks)
+              Browse by Internship Domain ({categories.length} Categories)
             </h2>
             <Link href="/internships" className="text-xs font-semibold text-[#2563EB] hover:underline">
               View All Domains →
@@ -512,29 +497,28 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 7. FEATURED FREE INTERNSHIPS GRID */}
+      {/* 7. FEATURED TRIAL INTERNSHIPS GRID */}
       <FeaturedInternshipsGrid courses={featuredCourses} />
 
-      {/* 8. STATISTICS BANNER (Live DB Counts) */}
+      {/* 8. STATISTICS BANNER (Shared Live DB Source) */}
       <section className="py-16 sm:py-20 bg-gradient-to-r from-[#1E3A8A] via-[#2563EB] to-[#1D4ED8] text-white">
         <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-10">
           <div className="text-center max-w-2xl mx-auto space-y-2">
             <h2 className="font-heading text-2xl sm:text-3xl font-bold text-white">
-              Transparent Platform Metrics
+              Live Platform Statistics
             </h2>
             <p className="text-sm text-blue-100">
-              Live database counters tracking active enrollments, mentorship tracks, and issued
-              credentials.
+              Real-time database counters synchronized directly across enrollments, mentors,
+              reviews, and issued credentials.
             </p>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {[
               { label: "Students Enrolled", value: metrics.stats.totalInterns, suffix: "" },
-              { label: "Internship Programs", value: metrics.ecosystem.courses, suffix: "+" },
+              { label: "Internship Programs", value: metrics.ecosystem.courses, suffix: "" },
               { label: "Industry Mentors", value: metrics.ecosystem.instructors, suffix: "" },
               { label: "Certificates Issued", value: metrics.stats.certificatesIssued, suffix: "" },
-              { label: "Study Material (GB)", value: metrics.ecosystem.materialGb, suffix: "+" },
             ].map((stat) => (
               <div
                 key={stat.label}
@@ -550,7 +534,76 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 9. REDESIGNED DIGITAL SERVICES SECTION */}
+      {/* 9. MENTORS SECTION (Rendered Strictly From DB) */}
+      <section className="py-16 sm:py-24 bg-white border-b border-slate-200">
+        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-12">
+          <div className="text-center max-w-2xl mx-auto space-y-2.5">
+            <span className="inline-block rounded-full bg-[#EEF4FF] px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
+              Our Mentors
+            </span>
+            <h2 className="font-heading text-3xl font-bold text-[#0F172A]">
+              Learn from Experienced Industry Practitioners
+            </h2>
+            <p className="text-sm sm:text-base text-[#475569]">
+              Every track is designed and reviewed by working engineering mentors.
+            </p>
+          </div>
+
+          {instructors.length === 0 ? (
+            <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-10 text-center text-sm text-[#475569]">
+              Mentor profiles are being updated and will appear here shortly.
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {instructors.map((inst) => (
+                <Link
+                  key={inst.id}
+                  href={`/instructors/${inst.slug}`}
+                  className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 shadow-soft saas-card-hover flex flex-col justify-between space-y-4"
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-3.5">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#2563EB] text-white font-heading text-base font-bold shrink-0">
+                        {inst.name.slice(0, 2).toUpperCase()}
+                      </div>
+                      <div className="min-w-0">
+                        <h3 className="font-heading text-base font-bold text-[#0F172A] truncate">
+                          {inst.name}
+                        </h3>
+                        <p className="text-xs font-medium text-[#2563EB] truncate">{inst.title}</p>
+                      </div>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {inst.expertise.slice(0, 3).map((skill) => (
+                        <span
+                          key={skill}
+                          className="rounded-lg border border-slate-200 bg-white px-2.5 py-0.5 text-[11px] font-medium text-[#475569]"
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between pt-3 border-t border-slate-200 text-xs text-[#475569]">
+                    <span className="inline-flex items-center gap-1">
+                      <Briefcase className="h-3.5 w-3.5 text-[#2563EB]" />
+                      {inst.experienceYears}+ yrs exp
+                    </span>
+                    <span>
+                      {inst.totalStudents === 0
+                        ? "0 enrolled so far"
+                        : `${inst.totalStudents} enrolled`}
+                    </span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* 10. REDESIGNED DIGITAL SERVICES SECTION */}
       <section className="py-16 sm:py-24 bg-[#F8FAFC]">
         <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-12">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -562,7 +615,7 @@ export default async function HomePage() {
                 Custom Software, Apps, Cloud &amp; AI Solutions
               </h2>
               <p className="text-sm sm:text-base text-[#475569]">
-                Partner with our Hazaribag engineering desk to design, build, and scale reliable
+                Partner with our Hazaribagh engineering desk to design, build, and scale reliable
                 digital products.
               </p>
             </div>
@@ -607,7 +660,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 10. STUDENT TESTIMONIALS & SUCCESS STORIES */}
+      {/* 11. STUDENT TESTIMONIALS & SUCCESS STORIES (DB-Only + Clean Empty State) */}
       <section
         id="success-stories"
         className="py-16 sm:py-24 bg-white border-y border-slate-200 scroll-mt-20"
@@ -618,61 +671,77 @@ export default async function HomePage() {
               Success Stories
             </span>
             <h2 className="font-heading text-3xl font-bold text-[#0F172A]">
-              Hear From Our Internship Graduates
+              Student Testimonials &amp; Reviews
             </h2>
             <p className="text-sm sm:text-base text-[#475569]">
-              Verified learners who completed capstone tasks, earned certificates, and built real
-              engineering confidence.
+              Verified stories published by students who have completed our internship tracks.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-            {testimonials.map((t, idx) => (
-              <div
-                key={t.id}
-                className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-7 shadow-soft saas-card-hover flex flex-col justify-between space-y-5"
+          {testimonials.length === 0 ? (
+            <div className="max-w-2xl mx-auto rounded-3xl border border-slate-200 bg-[#F8FAFC] p-8 sm:p-10 text-center space-y-4">
+              <p className="font-heading text-lg font-bold text-[#0F172A]">
+                Success stories coming soon
+              </p>
+              <p className="text-sm text-[#475569]">
+                No approved student testimonials have been published yet. Start your free trial
+                track today and be among the first to share your verified experience!
+              </p>
+              <Link
+                href="/internships"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#2563EB] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#1D4ED8] transition-colors"
               >
-                <div className="space-y-4">
-                  <div className="flex items-center gap-1 text-[#F97316]">
-                    {Array.from({ length: t.rating || 5 }).map((_, starIdx) => (
-                      <Star key={starIdx} className="h-4 w-4 fill-[#F97316]" />
-                    ))}
+                Start Free Trial <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+              {testimonials.map((t, idx) => (
+                <div
+                  key={t.id}
+                  className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-7 shadow-soft saas-card-hover flex flex-col justify-between space-y-5"
+                >
+                  <div className="space-y-4">
+                    <div className="flex items-center gap-1 text-[#F97316]">
+                      {Array.from({ length: t.rating || 5 }).map((_, starIdx) => (
+                        <Star key={starIdx} className="h-4 w-4 fill-[#F97316]" />
+                      ))}
+                    </div>
+                    <p className="text-sm text-[#0F172A] leading-relaxed italic">
+                      &ldquo;{t.quote}&rdquo;
+                    </p>
                   </div>
-                  <p className="text-sm text-[#0F172A] leading-relaxed italic">
-                    &ldquo;{t.quote}&rdquo;
-                  </p>
-                </div>
 
-                <div className="flex items-center gap-3.5 pt-4 border-t border-slate-200">
-                  <img
-                    src={STUDENT_AVATARS[idx % STUDENT_AVATARS.length]}
-                    alt={t.name}
-                    className="h-12 w-12 rounded-full object-cover border-2 border-white shadow-xs shrink-0"
-                  />
-                  <div className="min-w-0">
-                    <p className="font-heading text-sm font-bold text-[#0F172A] truncate">
-                      {t.name}
-                    </p>
-                    <p className="text-xs text-[#475569] truncate">
-                      {t.role} • {t.collegeOrCompany}
-                    </p>
-                    {t.courseTitle && (
-                      <span className="inline-block mt-1 rounded-full bg-[#EEF4FF] px-2 py-0.5 text-[10px] font-semibold text-[#2563EB] truncate max-w-full">
-                        {t.courseTitle}
-                      </span>
-                    )}
+                  <div className="flex items-center gap-3.5 pt-4 border-t border-slate-200">
+                    <img
+                      src={t.avatarUrl || STUDENT_AVATARS[idx % STUDENT_AVATARS.length]}
+                      alt={t.name}
+                      className="h-12 w-12 rounded-full object-cover border-2 border-white shadow-xs shrink-0"
+                    />
+                    <div className="min-w-0">
+                      <p className="font-heading text-sm font-bold text-[#0F172A] truncate">
+                        {t.name}
+                      </p>
+                      <p className="text-xs text-[#475569] truncate">
+                        {t.role} • {t.collegeOrCompany}
+                      </p>
+                      {t.courseTitle && (
+                        <span className="inline-block mt-1 rounded-full bg-[#EEF4FF] px-2 py-0.5 text-[10px] font-semibold text-[#2563EB] truncate max-w-full">
+                          {t.courseTitle}
+                        </span>
+                      )}
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
-      {/* 11. QUICK TOOLS, INLINE SIGN-IN & FAQ */}
+      {/* 12. QUICK TOOLS, INLINE SIGN-IN & FAQ */}
       <section id="faq" className="py-16 sm:py-24 bg-[#F8FAFC] scroll-mt-20">
         <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-16">
-          {/* Quick Utilities */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <Link
               href="/verify-certificate"
@@ -715,10 +784,10 @@ export default async function HomePage() {
               </div>
               <div>
                 <h3 className="font-heading text-base font-bold text-[#0F172A]">
-                  24/7 WhatsApp Helpline
+                  WhatsApp Support
                 </h3>
                 <p className="text-xs text-[#10B981] font-semibold mt-0.5">
-                  {BRAND_CONFIG.supportPhone}
+                  {SITE_CONFIG.supportPhone}
                 </p>
               </div>
             </a>
@@ -742,8 +811,8 @@ export default async function HomePage() {
             <div className="flex items-center gap-2.5">
               <ShieldCheck className="h-5 w-5 text-[#2563EB] shrink-0" />
               <span>
-                {BRAND_CONFIG.name} • HQ: Near Vinoba Bhave University, Hazaribag, Jharkhand •{" "}
-                {BRAND_CONFIG.accreditation.companyRegistrationId}
+                {SITE_CONFIG.name} • HQ: Near Vinoba Bhave University, Hazaribagh, Jharkhand •{" "}
+                {SITE_CONFIG.supportEmail}
               </span>
             </div>
             <div className="flex gap-4 shrink-0">

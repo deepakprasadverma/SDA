@@ -250,7 +250,7 @@ export default function PlacementsPage() {
               },
               {
                 title: "Student Success & Placement Coordinator",
-                meta: "Placements • Noida / Hybrid • Full-Time",
+                meta: "Placements • Hazaribagh, Jharkhand / Remote • Full-Time",
                 desc: "Coordinate hiring drives, mock interview panels, and college T&P partnerships.",
               },
             ].map((job) => (

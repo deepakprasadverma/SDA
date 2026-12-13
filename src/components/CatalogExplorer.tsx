@@ -181,9 +181,9 @@ export function CatalogExplorer({
             </div>
 
             <div className="space-y-2">
-              <label className="block text-xs font-bold text-slate-700">Price Range</label>
+              <label className="block text-xs font-bold text-slate-700">Original Program Fee</label>
               <select
-                aria-label="Filter by price"
+                aria-label="Filter by program fee"
                 value={maxPrice}
                 onChange={(e) => {
                   setMaxPrice(e.target.value);
@@ -191,10 +191,10 @@ export function CatalogExplorer({
                 }}
                 className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs"
               >
-                <option value="all">Any Price</option>
-                <option value="1200">Under ₹1,200</option>
-                <option value="2000">Under ₹2,000</option>
-                <option value="3000">Under ₹3,000</option>
+                <option value="all">Any Program Fee</option>
+                <option value="3500">Under ₹3,500</option>
+                <option value="5500">Under ₹5,500</option>
+                <option value="8000">Under ₹8,000</option>
               </select>
             </div>
 

@@ -244,10 +244,18 @@ export default function OneClickRefundPage() {
             <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft space-y-2 text-xs text-slate-600">
               <h3 className="font-heading text-sm font-bold text-slate-900">Refund Policy Summary</h3>
               <p>
-                • Eligible within 7 days of purchase if less than 20% of course content has been
-                completed and no certificate has been issued.
+                • 100% money back within 7 days of purchase for paid enrollments — no course completion percentage restriction.
               </p>
-              <p>• Approved refunds are processed within 5–7 business days to your UPI or bank.</p>
+              <p>
+                • Approved refunds are processed within 5–7 business days directly to your submitted UPI ID or bank account.
+              </p>
+              <p>
+                • Questions? Email us at{" "}
+                <a href="mailto:syntrixad@gmail.com" className="font-semibold text-brand-600 hover:underline">
+                  syntrixad@gmail.com
+                </a>
+                .
+              </p>
               <Link href="/refund-policy" className="inline-block font-semibold text-brand-600 hover:underline pt-1">
                 Read Full Refund Policy →
               </Link>
