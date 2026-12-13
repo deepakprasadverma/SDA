@@ -52,12 +52,14 @@ export function CatalogExplorer({
       if (category !== "all" && c.category.slug !== category) return false;
       if (level !== "all" && c.level !== level) return false;
       if (duration !== "all" && String(c.durationMonths) !== duration) return false;
-      if (maxPrice !== "all" && c.discountPrice > Number(maxPrice)) return false;
+      const originalFee = c.strikePrice > 0 ? c.strikePrice : c.discountPrice;
+      if (maxPrice !== "all" && originalFee > Number(maxPrice)) return false;
       return true;
     });
 
-    if (sort === "price-asc") list.sort((a, b) => a.discountPrice - b.discountPrice);
-    else if (sort === "price-desc") list.sort((a, b) => b.discountPrice - a.discountPrice);
+    const getFee = (c: CourseCardData) => (c.strikePrice > 0 ? c.strikePrice : c.discountPrice);
+    if (sort === "price-asc") list.sort((a, b) => getFee(a) - getFee(b));
+    else if (sort === "price-desc") list.sort((a, b) => getFee(b) - getFee(a));
     else if (sort === "rating") list.sort((a, b) => b.rating - a.rating);
     else list.sort((a, b) => b.enrolledCount - a.enrolledCount);
 
@@ -247,8 +249,8 @@ export function CatalogExplorer({
                 >
                   <option value="popular">Most Popular</option>
                   <option value="rating">Highest Rated</option>
-                  <option value="price-asc">Price: Low to High</option>
-                  <option value="price-desc">Price: High to Low</option>
+                  <option value="price-asc">Program Fee: Low to High</option>
+                  <option value="price-desc">Program Fee: High to Low</option>
                 </select>
               </div>
             </div>
