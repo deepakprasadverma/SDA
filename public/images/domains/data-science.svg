@@ -25,7 +25,7 @@
       <line x1="450" y1="260" x2="710" y2="260" stroke="#334155" stroke-width="2"/>
     
   <rect x="44" y="135" width="90" height="5" rx="2.5" fill="#10B981"/>
-  <text x="44" y="185" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="800">DATA SCIENCE & ML</text>
+  <text x="44" y="185" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="800">DATA SCIENCE &amp; ML</text>
   <text x="44" y="220" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600">Models • Statistics • MLOps</text>
   <text x="44" y="395" fill="#60A5FA" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">SPARK DIGITAL ARCHITECTURE • FREE INTERNSHIP</text>
 </svg>

@@ -27,7 +27,7 @@
       <text x="452" y="248" fill="#E2E8F0" font-family="monospace" font-size="15">@RestController /api/v1</text>
     
   <rect x="44" y="135" width="90" height="5" rx="2.5" fill="#3B82F6"/>
-  <text x="44" y="185" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="800">JAVA & SPRING BOOT</text>
+  <text x="44" y="185" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="800">JAVA &amp; SPRING BOOT</text>
   <text x="44" y="220" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600">Core Java • Microservices • APIs</text>
   <text x="44" y="395" fill="#60A5FA" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">SPARK DIGITAL ARCHITECTURE • FREE INTERNSHIP</text>
 </svg>

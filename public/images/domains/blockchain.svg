@@ -28,7 +28,7 @@
       <text x="674" y="168" fill="#BAE6FD" font-family="monospace" font-size="14">BLK3</text>
     
   <rect x="44" y="135" width="90" height="5" rx="2.5" fill="#A855F7"/>
-  <text x="44" y="185" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="800">BLOCKCHAIN & WEB3</text>
+  <text x="44" y="185" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="800">BLOCKCHAIN &amp; WEB3</text>
   <text x="44" y="220" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600">Solidity • Smart Contracts</text>
   <text x="44" y="395" fill="#60A5FA" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">SPARK DIGITAL ARCHITECTURE • FREE INTERNSHIP</text>
 </svg>

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
@@ -41,6 +41,35 @@ export function Header() {
   const [regOpen, setRegOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
+  const navRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    setRegOpen(false);
+    setMoreOpen(false);
+    setMobileOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    const handleOutside = (e: MouseEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+        setRegOpen(false);
+        setMoreOpen(false);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setRegOpen(false);
+        setMoreOpen(false);
+        setMobileOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -79,7 +108,7 @@ export function Header() {
           </div>
 
           {/* Primary Navigation (Codec clean style) */}
-          <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-5">
+          <nav ref={navRef} aria-label="Main navigation" className="hidden lg:flex items-center gap-5">
             <Link
               href="/"
               className={`py-2 text-xs sm:text-sm font-medium transition-colors border-b-2 ${
@@ -91,16 +120,15 @@ export function Header() {
               Home
             </Link>
 
-            {/* Registration Dropdown */}
-            <div
-              className="relative"
-              onMouseEnter={() => setRegOpen(true)}
-              onMouseLeave={() => setRegOpen(false)}
-            >
+            {/* Registration Dropdown (Click toggles cleanly + CSS hover support) */}
+            <div className="relative group">
               <button
                 type="button"
                 aria-expanded={regOpen}
-                onClick={() => setRegOpen((v) => !v)}
+                onClick={() => {
+                  setRegOpen((v) => !v);
+                  setMoreOpen(false);
+                }}
                 className={`flex items-center gap-1 py-2 text-xs sm:text-sm font-medium transition-colors border-b-2 ${
                   pathname === "/register" || pathname === "/placements"
                     ? "border-brand-600 text-brand-700 font-semibold"
@@ -110,22 +138,24 @@ export function Header() {
                 Registration
                 <ChevronDown className="h-3.5 w-3.5" />
               </button>
-              {regOpen && (
-                <div className="absolute left-0 top-full pt-1 w-60 z-50">
-                  <div className="rounded-xl border border-slate-200 bg-white p-1.5 shadow-card">
-                    {REGISTRATION_LINKS.map((item) => (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        onClick={() => setRegOpen(false)}
-                        className="block rounded-lg px-3 py-2 text-xs font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition-colors"
-                      >
-                        {item.label}
-                      </Link>
-                    ))}
-                  </div>
+              <div
+                className={`absolute left-0 top-full pt-1 w-60 z-50 ${
+                  regOpen ? "block" : "hidden lg:group-hover:block"
+                }`}
+              >
+                <div className="rounded-xl border border-slate-200 bg-white p-1.5 shadow-card">
+                  {REGISTRATION_LINKS.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setRegOpen(false)}
+                      className="block rounded-lg px-3 py-2 text-xs font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition-colors"
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
                 </div>
-              )}
+              </div>
             </div>
 
             <Link
@@ -150,41 +180,42 @@ export function Header() {
               Contact Us
             </Link>
 
-            {/* More Dropdown (Admin inside More) */}
-            <div
-              className="relative"
-              onMouseEnter={() => setMoreOpen(true)}
-              onMouseLeave={() => setMoreOpen(false)}
-            >
+            {/* More Dropdown (Admin inside More; Click toggles cleanly + CSS hover support) */}
+            <div className="relative group">
               <button
                 type="button"
                 aria-expanded={moreOpen}
-                onClick={() => setMoreOpen((v) => !v)}
+                onClick={() => {
+                  setMoreOpen((v) => !v);
+                  setRegOpen(false);
+                }}
                 className="flex items-center gap-1 py-2 text-xs sm:text-sm font-medium text-slate-600 hover:text-brand-700 transition-colors"
               >
                 More
                 <ChevronDown className="h-3.5 w-3.5" />
               </button>
-              {moreOpen && (
-                <div className="absolute right-0 top-full pt-1 w-56 z-50">
-                  <div className="rounded-xl border border-slate-200 bg-white p-1.5 shadow-card">
-                    {MORE_LINKS.map((m) => (
-                      <Link
-                        key={m.href}
-                        href={m.href}
-                        onClick={() => setMoreOpen(false)}
-                        className={`block rounded-lg px-3 py-2 text-xs font-medium transition-colors ${
-                          m.href === "/admin"
-                            ? "mt-1 border-t border-slate-100 pt-2 text-emerald-700 font-semibold hover:bg-emerald-50"
-                            : "text-slate-700 hover:bg-brand-50 hover:text-brand-700"
-                        }`}
-                      >
-                        {m.label}
-                      </Link>
-                    ))}
-                  </div>
+              <div
+                className={`absolute right-0 top-full pt-1 w-56 z-50 ${
+                  moreOpen ? "block" : "hidden lg:group-hover:block"
+                }`}
+              >
+                <div className="rounded-xl border border-slate-200 bg-white p-1.5 shadow-card">
+                  {MORE_LINKS.map((m) => (
+                    <Link
+                      key={m.href}
+                      href={m.href}
+                      onClick={() => setMoreOpen(false)}
+                      className={`block rounded-lg px-3 py-2 text-xs font-medium transition-colors ${
+                        m.href === "/admin"
+                          ? "mt-1 border-t border-slate-100 pt-2 text-emerald-700 font-semibold hover:bg-emerald-50"
+                          : "text-slate-700 hover:bg-brand-50 hover:text-brand-700"
+                      }`}
+                    >
+                      {m.label}
+                    </Link>
+                  ))}
                 </div>
-              )}
+              </div>
             </div>
           </nav>
 

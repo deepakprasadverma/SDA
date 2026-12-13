@@ -25,7 +25,7 @@
       <line x1="670" y1="130" x2="705" y2="130" stroke="#60A5FA" stroke-width="4"/><line x1="670" y1="185" x2="705" y2="185" stroke="#60A5FA" stroke-width="4"/><line x1="670" y1="240" x2="705" y2="240" stroke="#60A5FA" stroke-width="4"/>
     
   <rect x="44" y="135" width="90" height="5" rx="2.5" fill="#14B8A6"/>
-  <text x="44" y="185" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="800">VLSI & RTL DESIGN</text>
+  <text x="44" y="185" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="800">VLSI &amp; RTL DESIGN</text>
   <text x="44" y="220" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600">Verilog • SystemVerilog • ASIC</text>
   <text x="44" y="395" fill="#60A5FA" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">SPARK DIGITAL ARCHITECTURE • FREE INTERNSHIP</text>
 </svg>

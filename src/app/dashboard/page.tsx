@@ -205,7 +205,7 @@ export default function StudentDashboardPage() {
   const referralUrl = `${BRAND_CONFIG.siteUrl}/register?ref=${data.user.referralCode}`;
 
   return (
-    <div className="min-h-[calc(100dvh-70px)] bg-[#F8F7FC] py-6 sm:py-8">
+    <div className="min-h-[calc(100dvh-70px)] bg-[#F8F7FC] py-6 sm:py-8 pb-24">
       <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10 space-y-6">
         {/* Top bar */}
         <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -231,7 +231,7 @@ export default function StudentDashboardPage() {
         </div>
 
         {/* Navigation Tabs */}
-        <div className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap gap-2 pb-1">
+        <div className="flex flex-wrap gap-2 pb-1">
           {[
             { id: "courses" as const, label: "My Courses & LMS", icon: BookOpen },
             { id: "tasks" as const, label: "Internship Tasks & Offer / LOR", icon: Rocket },

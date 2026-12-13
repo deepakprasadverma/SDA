@@ -336,7 +336,7 @@ export function InternshipTasksSection({
       </div>
 
       {/* 2. Sequential Task Selector Pills */}
-      <div className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap gap-2 pb-1">
+      <div className="flex flex-wrap gap-2 pb-1">
         {tasks.map((t) => {
           const unlocked = isTaskUnlocked(t);
           const done = completedTaskIds.has(t.id);

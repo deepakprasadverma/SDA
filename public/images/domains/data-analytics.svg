@@ -26,7 +26,7 @@
       <rect x="667" y="105" width="36" height="160" rx="6" fill="#38BDF8"/>
     
   <rect x="44" y="135" width="90" height="5" rx="2.5" fill="#F59E0B"/>
-  <text x="44" y="185" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="800">DATA ANALYTICS & BI</text>
+  <text x="44" y="185" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="800">DATA ANALYTICS &amp; BI</text>
   <text x="44" y="220" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600">SQL • Power BI • Dashboards</text>
   <text x="44" y="395" fill="#60A5FA" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">SPARK DIGITAL ARCHITECTURE • FREE INTERNSHIP</text>
 </svg>
