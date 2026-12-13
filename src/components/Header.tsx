@@ -92,7 +92,7 @@ export function Header() {
 
             <form
               onSubmit={handleSearch}
-              className="hidden xl:flex items-center relative w-52"
+              className="hidden 2xl:flex items-center relative w-56"
             >
               <Search className="h-3.5 w-3.5 text-slate-400 absolute left-3 pointer-events-none" />
               <input

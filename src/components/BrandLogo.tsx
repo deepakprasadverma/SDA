@@ -47,9 +47,9 @@ export function BrandLogo({ compact = false, darkText = true }: BrandLogoProps) 
       </svg>
 
       {!compact && (
-        <span className="leading-none min-w-0">
+        <span className="leading-none shrink-0">
           <span
-            className={`font-heading text-sm sm:text-base font-extrabold tracking-wide block truncate ${
+            className={`font-heading text-sm sm:text-base font-extrabold tracking-wide block ${
               darkText
                 ? "text-[#0F172A]"
                 : "text-white"
@@ -58,7 +58,7 @@ export function BrandLogo({ compact = false, darkText = true }: BrandLogoProps) 
             SPARK
           </span>
           <span
-            className={`block text-[8.5px] sm:text-[9.5px] font-bold uppercase tracking-[0.14em] mt-0.5 truncate ${
+            className={`block text-[7.5px] sm:text-[9px] font-bold uppercase tracking-[0.09em] sm:tracking-[0.14em] mt-0.5 whitespace-nowrap ${
               darkText ? "text-[#2563EB]" : "text-blue-200"
             }`}
             title={BRAND_CONFIG.name}

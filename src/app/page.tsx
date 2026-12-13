@@ -585,9 +585,9 @@ export default async function HomePage() {
               return (
                 <div
                   key={srv.title}
-                  className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft saas-card-hover flex flex-col justify-between space-y-5"
+                  className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft saas-card-hover flex flex-col justify-between h-full space-y-5"
                 >
-                  <div className="space-y-3">
+                  <div className="space-y-3 flex-1">
                     <div className={`flex h-12 w-12 items-center justify-center rounded-2xl ${tone}`}>
                       <srv.icon className="h-6 w-6" />
                     </div>
@@ -647,7 +647,6 @@ export default async function HomePage() {
                   <img
                     src={STUDENT_AVATARS[idx % STUDENT_AVATARS.length]}
                     alt={t.name}
-                    loading="lazy"
                     className="h-12 w-12 rounded-full object-cover border-2 border-white shadow-xs shrink-0"
                   />
                   <div className="min-w-0">

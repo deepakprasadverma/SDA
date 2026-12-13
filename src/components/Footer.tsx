@@ -27,7 +27,7 @@ const LEGAL_PAGES = [
 export function Footer() {
   return (
     <footer className="bg-white text-[#475569] border-t border-slate-200">
-      <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-16">
+      <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-14 pb-24 sm:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
           {/* Brand + Offices + Compliance */}
           <div className="lg:col-span-6 space-y-5">

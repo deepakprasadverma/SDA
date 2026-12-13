@@ -123,7 +123,7 @@ export function CourseCard({ course }: { course: CourseCardData }) {
             </h3>
           </Link>
 
-          <p className="mt-2 text-xs text-[#475569] line-clamp-2 leading-relaxed">
+          <p className="mt-2 text-xs text-[#475569] line-clamp-2 min-h-[38px] leading-relaxed">
             {course.shortDescription}
           </p>
 
