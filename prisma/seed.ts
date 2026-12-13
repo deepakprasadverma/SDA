@@ -388,6 +388,7 @@ async function main() {
             totalHours: track.hours,
             strikePrice: track.strikePrice,
             discountPrice: track.discountPrice,
+            thumbnailUrl: `/images/domains/${template.categorySlug}.svg`,
             isFeatured: Boolean(track.isFeatured),
             isInternship: true,
             isBundle: false,
@@ -416,7 +417,7 @@ async function main() {
                       {
                         title: "Program Orientation & Career Roadmap",
                         type: LessonType.VIDEO,
-                        videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+                        videoUrl: "https://media.w3.org/2010/05/bunny/trailer.mp4",
                         content: "Overview of the internship milestones, project expectations, and assessment rubric.",
                         durationMinutes: 18,
                         sortOrder: 1,
@@ -441,7 +442,7 @@ async function main() {
                       {
                         title: "Building Core Components & Real Workflows",
                         type: LessonType.VIDEO,
-                        videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
+                        videoUrl: "https://media.w3.org/2010/05/sintel/trailer.mp4",
                         content: "Deep-dive implementation walkthrough covering clean architecture, testing, and debugging.",
                         durationMinutes: 42,
                         sortOrder: 1,
@@ -539,6 +540,7 @@ async function main() {
       isFeatured: false,
       isInternship: false,
       isBundle: true,
+      thumbnailUrl: "/images/domains/bundle.svg",
       rating: 4.9,
       reviewCount: 64,
       enrolledCount: 310,
@@ -597,6 +599,7 @@ async function main() {
       isFeatured: true,
       isInternship: true,
       isBundle: false,
+      thumbnailUrl: "/images/domains/ai.svg",
       rating: 4.9,
       reviewCount: 28,
       enrolledCount: 142,
@@ -606,6 +609,33 @@ async function main() {
         "Deploy a working AI assistant capstone project",
       ],
       prerequisites: ["Basic Python or JavaScript familiarity"],
+      modules: {
+        create: [
+          {
+            title: "Prompt Engineering & Agent Workflows",
+            sortOrder: 1,
+            lessons: {
+              create: [
+                {
+                  title: "Structured Prompting & Tool-Calling Architecture",
+                  type: LessonType.VIDEO,
+                  videoUrl: "https://media.w3.org/2010/05/bunny/trailer.mp4",
+                  durationMinutes: 28,
+                  sortOrder: 1,
+                  isFreePreview: true,
+                },
+                {
+                  title: "Building & Evaluating Multi-Step AI Agents",
+                  type: LessonType.VIDEO,
+                  videoUrl: "https://media.w3.org/2010/05/sintel/trailer.mp4",
+                  durationMinutes: 35,
+                  sortOrder: 2,
+                },
+              ],
+            },
+          },
+        ],
+      },
     },
   });
   createdCourses.push(promptCourse);

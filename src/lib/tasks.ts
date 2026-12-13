@@ -6,6 +6,13 @@ export interface DefaultSubtask {
   maxMarks: number;
 }
 
+export const DEFAULT_TASK_VIDEOS = [
+  "https://media.w3.org/2010/05/bunny/trailer.mp4",
+  "https://media.w3.org/2010/05/sintel/trailer.mp4",
+  "https://media.w3.org/2010/05/video/movie_300.mp4",
+  "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+];
+
 export function buildDefaultTasksForCourse(courseTitle: string, durationMonths: number) {
   const daysScale = Math.max(1, durationMonths);
   return [
@@ -13,6 +20,8 @@ export function buildDefaultTasksForCourse(courseTitle: string, durationMonths: 
       taskNumber: 1,
       title: "Task 1: Environment Setup & Architecture Blueprint",
       description: `Set up your development workspace for ${courseTitle}, initialize Git version control, and submit your project folder structure + setup README.`,
+      videoTitle: "Task 1 Video Guide: Workspace Setup & Git Structure",
+      videoUrl: DEFAULT_TASK_VIDEOS[0],
       guideTitle: "Setup & Architecture Guide",
       guideUrl: "/free-internship-kit",
       subtasks: [
@@ -28,6 +37,8 @@ export function buildDefaultTasksForCourse(courseTitle: string, durationMonths: 
       taskNumber: 2,
       title: "Task 2: Core Module Implementation & Practical Labs",
       description: `Build the core working modules for ${courseTitle} with clean modular code, validation, and verified sample test outputs.`,
+      videoTitle: "Task 2 Video Guide: Building Core Modules & Labs",
+      videoUrl: DEFAULT_TASK_VIDEOS[1],
       guideTitle: "Core Engineering Handbook",
       guideUrl: "/placement-material",
       subtasks: [
@@ -44,6 +55,8 @@ export function buildDefaultTasksForCourse(courseTitle: string, durationMonths: 
       taskNumber: 3,
       title: "Task 3: Capstone Integration, Performance & Security",
       description: `Connect all modules end-to-end, optimize performance, ensure responsive UI/API reliability, and record a live demo or deployment URL.`,
+      videoTitle: "Task 3 Video Guide: Integration, QA & Staging",
+      videoUrl: DEFAULT_TASK_VIDEOS[2],
       guideTitle: "Deployment & QA Checklist",
       guideUrl: "/placements",
       subtasks: [
@@ -59,6 +72,8 @@ export function buildDefaultTasksForCourse(courseTitle: string, durationMonths: 
       taskNumber: 4,
       title: "Task 4: Final Production Submission & Documentation",
       description: `Finalize production deployment, complete technical documentation, and submit your final capstone links to unlock your LOR and Completion Certificate.`,
+      videoTitle: "Task 4 Video Guide: Final Production Launch & LOR",
+      videoUrl: DEFAULT_TASK_VIDEOS[3],
       guideTitle: "Final Submission & LOR Guide",
       guideUrl: "/demo-certificates",
       subtasks: [
@@ -94,6 +109,8 @@ export async function ensureTasksForCourse(
         taskNumber: t.taskNumber,
         title: t.title,
         description: t.description,
+        videoTitle: t.videoTitle,
+        videoUrl: t.videoUrl,
         guideTitle: t.guideTitle,
         guideUrl: t.guideUrl,
         subtasks: t.subtasks as unknown as object,

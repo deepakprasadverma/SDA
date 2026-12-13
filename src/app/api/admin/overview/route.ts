@@ -28,6 +28,7 @@ export async function GET() {
     templates,
     notificationLogs,
     taskSubmissions,
+    internshipTasks,
     revenueAgg,
   ] = await Promise.all([
     prisma.course.findMany({
@@ -91,6 +92,11 @@ export async function GET() {
         task: { select: { taskNumber: true, title: true } },
       },
     }),
+    prisma.internshipTask.findMany({
+      orderBy: [{ courseId: "asc" }, { taskNumber: "asc" }],
+      take: 80,
+      include: { course: { select: { title: true } } },
+    }),
     prisma.order.aggregate({
       where: { status: "PAID" },
       _sum: { totalAmount: true },
@@ -128,5 +134,6 @@ export async function GET() {
     templates,
     notificationLogs,
     taskSubmissions,
+    internshipTasks,
   });
 }

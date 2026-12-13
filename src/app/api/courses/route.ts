@@ -66,6 +66,7 @@ export async function GET(req: NextRequest) {
           title: true,
           slug: true,
           shortDescription: true,
+          thumbnailUrl: true,
           level: true,
           durationMonths: true,
           totalHours: true,

@@ -13,6 +13,7 @@ import {
   FileText,
   Lock,
   MessageSquare,
+  PlayCircle,
   Rocket,
   Scale,
   Sparkles,
@@ -31,6 +32,8 @@ export interface TaskItem {
   taskNumber: number;
   title: string;
   description: string;
+  videoTitle: string | null;
+  videoUrl: string | null;
   guideTitle: string | null;
   guideUrl: string | null;
   subtasks: SubtaskDef[];
@@ -61,9 +64,11 @@ interface Props {
   enrollmentId: string;
   courseId: string;
   courseTitle: string;
+  courseThumbnail?: string | null;
   enrolledAt: string;
   offerLetterCode: string | null;
   lorCode: string | null;
+  watchedTaskIds?: string[];
   studentName: string;
   tasks: TaskItem[];
   submissions: TaskSubmissionItem[];
@@ -71,13 +76,22 @@ interface Props {
   onSubmitted: () => Promise<void>;
 }
 
+function getYouTubeEmbedUrl(url: string): string | null {
+  const match = url.match(
+    /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{6,})/
+  );
+  return match ? `https://www.youtube.com/embed/${match[1]}` : null;
+}
+
 export function InternshipTasksSection({
   enrollmentId,
   courseId,
   courseTitle,
+  courseThumbnail,
   enrolledAt,
   offerLetterCode,
   lorCode,
+  watchedTaskIds = [],
   studentName,
   tasks,
   submissions,
@@ -115,6 +129,7 @@ export function InternshipTasksSection({
   const [liveUrl, setLiveUrl] = useState("");
   const [notes, setNotes] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [markingVideo, setMarkingVideo] = useState(false);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
@@ -134,6 +149,7 @@ export function InternshipTasksSection({
     .reduce((sum, s) => sum + s.marksAwarded, 0);
 
   const activeTaskMaxMarks = activeTask?.maxMarks || 100;
+  const activeVideoWatched = activeTask ? watchedTaskIds.includes(activeTask.id) : false;
 
   const addDays = (baseIso: string, days: number) => {
     const d = new Date(baseIso);
@@ -157,6 +173,25 @@ export function InternshipTasksSection({
     setSubtaskCode(subs[0]?.code || "A");
   };
 
+  const handleMarkVideoWatched = async () => {
+    if (!activeTask || activeVideoWatched) return;
+    setMarkingVideo(true);
+    const res = await fetch("/api/student/tasks", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "MARK_VIDEO_WATCHED",
+        courseId,
+        taskId: activeTask.id,
+      }),
+    });
+    setMarkingVideo(false);
+    if (res.ok) {
+      setStatusMsg(`Task ${activeTask.taskNumber} video guide marked as watched!`);
+      await onSubmitted();
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!activeTask) return;
@@ -168,6 +203,7 @@ export function InternshipTasksSection({
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
+        action: "SUBMIT",
         courseId,
         taskId: activeTask.id,
         subtaskCode,
@@ -191,6 +227,10 @@ export function InternshipTasksSection({
     await onSubmitted();
   };
 
+  const videoUrl =
+    activeTask?.videoUrl || "https://media.w3.org/2010/05/bunny/trailer.mp4";
+  const ytEmbed = getYouTubeEmbedUrl(videoUrl);
+
   return (
     <div className="space-y-6">
       {/* 1. Milestone & Document Unlock Bar (Enroll -> Offer Letter -> Tasks -> LOR & Certificate) */}
@@ -208,7 +248,6 @@ export function InternshipTasksSection({
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          {/* Step 1: Course Unlocked */}
           <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3.5 text-xs">
             <p className="font-bold text-emerald-300 flex items-center gap-1.5">
               <CheckCircle2 className="h-4 w-4" /> 1. Course Unlocked
@@ -216,7 +255,6 @@ export function InternshipTasksSection({
             <p className="text-slate-300 mt-1">Active since {formatDate(enrolledAt)}</p>
           </div>
 
-          {/* Step 2: Offer Letter Download (Immediately Open!) */}
           <div className="rounded-xl border border-brand-500/40 bg-brand-500/10 p-3.5 text-xs flex flex-col justify-between gap-2">
             <div>
               <p className="font-bold text-brand-300 flex items-center gap-1.5">
@@ -234,7 +272,6 @@ export function InternshipTasksSection({
             </a>
           </div>
 
-          {/* Step 3: Letter of Recommendation (LOR) */}
           <div
             className={`rounded-xl border p-3.5 text-xs flex flex-col justify-between gap-2 ${
               allCompleted
@@ -269,7 +306,6 @@ export function InternshipTasksSection({
             )}
           </div>
 
-          {/* Step 4: Completion Certificate */}
           <div
             className={`rounded-xl border p-3.5 text-xs flex flex-col justify-between gap-2 ${
               allCompleted && certificateCode
@@ -349,31 +385,122 @@ export function InternshipTasksSection({
         </div>
       )}
 
-      {/* 3. Active Task Workspace (Matching Reference Screenshot Layout) */}
+      {/* 3. Active Task Workspace with Embedded Video Guide + Subtask Checklist + Submission */}
       {activeTask && (
         <div className="space-y-5">
-          {/* Breadcrumb & Header */}
-          <div className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft space-y-4">
+          {/* Header + Video Tutorial Player */}
+          <div className="rounded-2xl border border-[#242936] bg-[#12151C] p-5 sm:p-6 shadow-soft space-y-5">
             <p className="text-xs text-slate-400">
-              Dashboard / <span className="text-brand-400 font-semibold">Task {activeTask.taskNumber}</span>
+              Dashboard /{" "}
+              <span className="text-brand-400 font-semibold">Task {activeTask.taskNumber}</span>
             </p>
             <div className="flex items-start gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-500/15 text-brand-400 shrink-0">
                 <Rocket className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="font-heading text-xl font-bold text-slate-50">
-                  {activeTask.title}
-                </h3>
+                <h3 className="font-heading text-xl font-bold text-slate-50">{activeTask.title}</h3>
                 <p className="text-xs text-slate-400 mt-0.5">
                   {completedTaskIds.has(activeTask.id)
                     ? "Work submitted — resubmit any time before the deadline to improve your score."
-                    : "Complete this task to unlock Task " + (activeTask.taskNumber + 1) + "."}
+                    : `Watch the tutorial video and submit below to unlock Task ${
+                        activeTask.taskNumber + 1
+                      }.`}
                 </p>
               </div>
             </div>
 
             <p className="text-sm text-slate-300 leading-relaxed">{activeTask.description}</p>
+
+            {/* Task Tutorial Video Player */}
+            <div className="rounded-2xl border border-[#242936] bg-[#0B0D11] overflow-hidden">
+              <div className="px-4 py-3 border-b border-[#1E2330] flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-2 text-xs font-bold text-slate-100">
+                  <PlayCircle className="h-4 w-4 text-brand-400" />
+                  {activeTask.videoTitle || `Task ${activeTask.taskNumber} Video Walkthrough`}
+                </span>
+                <button
+                  type="button"
+                  disabled={markingVideo || activeVideoWatched}
+                  onClick={handleMarkVideoWatched}
+                  className={`rounded-lg px-3 py-1 text-[11px] font-semibold transition-colors ${
+                    activeVideoWatched
+                      ? "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"
+                      : "bg-brand-600/20 text-brand-300 border border-brand-500/40 hover:bg-brand-600 hover:text-white"
+                  }`}
+                >
+                  {activeVideoWatched
+                    ? "✓ Video Watched"
+                    : markingVideo
+                    ? "Saving..."
+                    : "Mark Video Watched"}
+                </button>
+              </div>
+
+              {ytEmbed ? (
+                <div className="aspect-video w-full">
+                  <iframe
+                    src={ytEmbed}
+                    title={activeTask.videoTitle || activeTask.title}
+                    className="w-full h-full border-0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  />
+                </div>
+              ) : (
+                <video
+                  key={videoUrl}
+                  controls
+                  playsInline
+                  preload="metadata"
+                  poster={courseThumbnail || undefined}
+                  onEnded={handleMarkVideoWatched}
+                  className="w-full aspect-video bg-black"
+                  src={videoUrl}
+                />
+              )}
+            </div>
+
+            {/* Interactive Subtask Checklist (Click any subtask to submit it) */}
+            <div className="space-y-2">
+              <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                Subtasks Checklist (Click to select for submission)
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                {subtasks.map((st) => {
+                  const subDone = activeTaskSubs.some(
+                    (s) => s.subtaskCode === st.code && s.status === "APPROVED"
+                  );
+                  const bestSub = activeTaskSubs.find(
+                    (s) => s.subtaskCode === st.code && s.isBest
+                  );
+                  return (
+                    <button
+                      key={st.code}
+                      type="button"
+                      onClick={() => setSubtaskCode(st.code)}
+                      className={`text-left rounded-xl border p-3 text-xs transition-all ${
+                        subtaskCode === st.code
+                          ? "border-brand-500 bg-brand-500/15"
+                          : "border-[#242936] bg-[#161922] hover:border-brand-500/40"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-bold text-slate-100">Task {st.code}</span>
+                        {subDone ? (
+                          <span className="text-emerald-400 font-bold">
+                            ✓ {bestSub ? `${bestSub.marksAwarded}/${st.maxMarks}` : "Done"}
+                          </span>
+                        ) : (
+                          <span className="text-slate-400">{st.maxMarks} marks</span>
+                        )}
+                      </div>
+                      <p className="text-slate-400 mt-1 line-clamp-1">{st.title}</p>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
 
             {/* All Deadlines Dropdown */}
             <div className="rounded-xl border border-[#242936] bg-[#161922] overflow-hidden">
@@ -430,7 +557,7 @@ export function InternshipTasksSection({
           </div>
 
           {/* Task Submission & Penalty Policy */}
-          <div className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft space-y-4">
+          <div className="rounded-2xl border border-[#242936] bg-[#12151C] p-5 sm:p-6 shadow-soft space-y-4">
             <div className="flex items-start gap-3">
               <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-rose-500/15 text-rose-400 shrink-0">
                 <Scale className="h-4 w-4" />
@@ -445,21 +572,21 @@ export function InternshipTasksSection({
               </div>
             </div>
 
-            <div className="rounded-xl border border-[#242936] overflow-hidden text-xs">
+            <div className="rounded-xl border border-[#242936] overflow-hidden text-[11px] sm:text-xs">
               <div className="grid grid-cols-2 bg-[#161922] px-4 py-2.5 font-bold uppercase tracking-wider text-slate-400">
                 <span>When You Submit</span>
                 <span>Penalty</span>
               </div>
               <div className="divide-y divide-[#1E2330]">
-                <div className="grid grid-cols-2 px-4 py-2.5">
+                <div className="grid grid-cols-2 px-4 py-2.5 gap-2">
                   <span className="text-slate-300">Before Soft / Hard Deadline</span>
                   <span className="font-semibold text-emerald-400">No penalty + Bonus Points</span>
                 </div>
-                <div className="grid grid-cols-2 px-4 py-2.5">
+                <div className="grid grid-cols-2 px-4 py-2.5 gap-2">
                   <span className="text-slate-300">Up to 7 days after hard deadline</span>
                   <span className="font-semibold text-amber-400">10% of task marks</span>
                 </div>
-                <div className="grid grid-cols-2 px-4 py-2.5">
+                <div className="grid grid-cols-2 px-4 py-2.5 gap-2">
                   <span className="text-slate-300">More than 7 days after hard deadline</span>
                   <span className="font-semibold text-rose-400">25% of task marks</span>
                 </div>
@@ -506,7 +633,7 @@ export function InternshipTasksSection({
           {/* Submit Work Form */}
           <form
             onSubmit={handleSubmit}
-            className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft space-y-4"
+            className="rounded-2xl border border-[#242936] bg-[#12151C] p-5 sm:p-6 shadow-soft space-y-4"
           >
             <div className="flex items-center justify-between gap-2">
               <h4 className="font-heading text-base font-bold text-slate-50 flex items-center gap-2">
@@ -570,12 +697,14 @@ export function InternshipTasksSection({
               className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-6 py-2.5 text-xs font-semibold text-white hover:bg-brand-700 disabled:opacity-60"
             >
               <UploadCloud className="h-4 w-4" />
-              {submitting ? "Submitting & Verifying..." : `Submit Task ${activeTask.taskNumber}`}
+              {submitting
+                ? "Submitting & Verifying..."
+                : `Submit Task ${subtaskCode}`}
             </button>
           </form>
 
-          {/* Submission History (Exact e-Yantra Card Styling in Matte Black) */}
-          <div className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft space-y-4">
+          {/* Submission History */}
+          <div className="rounded-2xl border border-[#242936] bg-[#12151C] p-5 sm:p-6 shadow-soft space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h4 className="font-heading text-base font-bold text-slate-50">
@@ -594,8 +723,8 @@ export function InternshipTasksSection({
 
             {activeTaskSubs.length === 0 ? (
               <p className="text-xs text-slate-400 py-4 text-center border border-dashed border-[#242936] rounded-xl">
-                No submissions for Task {activeTask.taskNumber} yet. Submit your link above to
-                complete this task and unlock the next one.
+                No submissions for Task {activeTask.taskNumber} yet. Watch the tutorial video and
+                submit your link above to unlock the next task.
               </p>
             ) : (
               <div className="space-y-3">

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bg-web-dev" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B0D11"/>
+      <stop offset="100%" stop-color="#141926"/>
+    </linearGradient>
+    <radialGradient id="glow-web-dev" cx="0.75" cy="0.45" r="0.6">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg-web-dev)"/>
+  <rect width="800" height="450" fill="url(#glow-web-dev)"/>
+  <g opacity="0.16" stroke="#64748B" stroke-width="1">
+    <line x1="0" y1="90" x2="800" y2="90"/><line x1="0" y1="180" x2="800" y2="180"/>
+    <line x1="0" y1="270" x2="800" y2="270"/><line x1="0" y1="360" x2="800" y2="360"/>
+    <line x1="160" y1="0" x2="160" y2="450"/><line x1="320" y1="0" x2="320" y2="450"/>
+    <line x1="480" y1="0" x2="480" y2="450"/><line x1="640" y1="0" x2="640" y2="450"/>
+  </g>
+  
+      <rect x="420" y="75" width="320" height="220" rx="14" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="2"/>
+      <rect x="420" y="75" width="320" height="32" rx="14" fill="#1E293B"/>
+      <circle cx="442" cy="91" r="5" fill="#F43F5E"/><circle cx="458" cy="91" r="5" fill="#F59E0B"/><circle cx="474" cy="91" r="5" fill="#10B981"/>
+      <rect x="440" y="124" width="120" height="64" rx="8" fill="#1D4ED8" fill-opacity="0.45" stroke="#60A5FA" stroke-opacity="0.5"/>
+      <rect x="572" y="124" width="148" height="28" rx="6" fill="#1E293B"/>
+      <rect x="572" y="160" width="110" height="28" rx="6" fill="#1E293B"/>
+      <rect x="440" y="202" width="280" height="72" rx="8" fill="#162033"/>
+      <text x="458" y="244" fill="#38BDF8" font-family="monospace" font-size="22" font-weight="700">&lt;App /&gt;</text>
+    
+  <rect x="44" y="135" width="90" height="5" rx="2.5" fill="#38BDF8"/>
+  <text x="44" y="185" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="800">WEB DEVELOPMENT</text>
+  <text x="44" y="220" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600">HTML5 • CSS3 • TypeScript • UI</text>
+  <text x="44" y="395" fill="#60A5FA" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">SPARK DIGITAL ARCHITECTURE • FREE INTERNSHIP</text>
+</svg>

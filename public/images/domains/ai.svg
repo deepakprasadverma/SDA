@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bg-ai" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B0D11"/>
+      <stop offset="100%" stop-color="#141926"/>
+    </linearGradient>
+    <radialGradient id="glow-ai" cx="0.75" cy="0.45" r="0.6">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg-ai)"/>
+  <rect width="800" height="450" fill="url(#glow-ai)"/>
+  <g opacity="0.16" stroke="#64748B" stroke-width="1">
+    <line x1="0" y1="90" x2="800" y2="90"/><line x1="0" y1="180" x2="800" y2="180"/>
+    <line x1="0" y1="270" x2="800" y2="270"/><line x1="0" y1="360" x2="800" y2="360"/>
+    <line x1="160" y1="0" x2="160" y2="450"/><line x1="320" y1="0" x2="320" y2="450"/>
+    <line x1="480" y1="0" x2="480" y2="450"/><line x1="640" y1="0" x2="640" y2="450"/>
+  </g>
+  
+      <circle cx="470" cy="115" r="14" fill="#7C3AED"/><circle cx="470" cy="185" r="14" fill="#7C3AED"/><circle cx="470" cy="255" r="14" fill="#7C3AED"/>
+      <circle cx="585" cy="145" r="16" fill="#3B82F6"/><circle cx="585" cy="225" r="16" fill="#3B82F6"/>
+      <circle cx="700" cy="185" r="20" fill="#38BDF8"/>
+      <line x1="484" y1="115" x2="569" y2="145" stroke="#8B5CF6" stroke-width="2" stroke-opacity="0.6"/>
+      <line x1="484" y1="185" x2="569" y2="145" stroke="#8B5CF6" stroke-width="2" stroke-opacity="0.6"/>
+      <line x1="484" y1="185" x2="569" y2="225" stroke="#8B5CF6" stroke-width="2" stroke-opacity="0.6"/>
+      <line x1="484" y1="255" x2="569" y2="225" stroke="#8B5CF6" stroke-width="2" stroke-opacity="0.6"/>
+      <line x1="601" y1="145" x2="680" y2="185" stroke="#38BDF8" stroke-width="2.5"/>
+      <line x1="601" y1="225" x2="680" y2="185" stroke="#38BDF8" stroke-width="2.5"/>
+    
+  <rect x="44" y="135" width="90" height="5" rx="2.5" fill="#38BDF8"/>
+  <text x="44" y="185" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="800">ARTIFICIAL INTELLIGENCE</text>
+  <text x="44" y="220" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600">LLMs • Deep Learning • Agents</text>
+  <text x="44" y="395" fill="#60A5FA" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">SPARK DIGITAL ARCHITECTURE • FREE INTERNSHIP</text>
+</svg>

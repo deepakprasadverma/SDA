@@ -146,6 +146,16 @@ interface AdminOverviewData {
     course: { title: string };
     task: { taskNumber: number; title: string };
   }[];
+  internshipTasks?: {
+    id: string;
+    courseId: string;
+    taskNumber: number;
+    title: string;
+    description: string;
+    videoTitle: string | null;
+    videoUrl: string | null;
+    course: { title: string };
+  }[];
   metrics: { id: string; key: string; label: string; value: number }[];
   blogs: { id: string; title: string; category: string; authorName: string; publishedAt: string }[];
   testimonials: { id: string; name: string; collegeOrCompany: string; quote: string; rating: number }[];
@@ -195,6 +205,26 @@ export default function AdminPanelPage() {
   const [certForm, setCertForm] = useState({ studentName: "", email: "", courseTitle: "", durationText: "2 Months", grade: "A+", isDemo: false });
   const [blogForm, setBlogForm] = useState({ title: "", category: "Career Advice", excerpt: "", content: "" });
   const [testimonialForm, setTestimonialForm] = useState({ name: "", role: "Student", collegeOrCompany: "", quote: "" });
+  const [selectedTaskId, setSelectedTaskId] = useState("");
+  const [taskVideoForm, setTaskVideoForm] = useState({
+    title: "",
+    videoTitle: "",
+    videoUrl: "",
+    description: "",
+  });
+
+  const handleSelectTask = (taskId: string, tasksList = data?.internshipTasks || []) => {
+    setSelectedTaskId(taskId);
+    const found = tasksList.find((t) => t.id === taskId);
+    if (found) {
+      setTaskVideoForm({
+        title: found.title,
+        videoTitle: found.videoTitle || "",
+        videoUrl: found.videoUrl || "",
+        description: found.description,
+      });
+    }
+  };
 
   const loadOverview = useCallback(async () => {
     const res = await fetch("/api/admin/overview");
@@ -211,8 +241,18 @@ export default function AdminPanelPage() {
         instructorId: json.instructors[0]?.id || "",
       }));
     }
+    if (json.internshipTasks?.[0] && !selectedTaskId) {
+      const firstTask = json.internshipTasks[0];
+      setSelectedTaskId(firstTask.id);
+      setTaskVideoForm({
+        title: firstTask.title,
+        videoTitle: firstTask.videoTitle || "",
+        videoUrl: firstTask.videoUrl || "",
+        description: firstTask.description,
+      });
+    }
     setLoading(false);
-  }, [router, courseForm.categoryId]);
+  }, [router, courseForm.categoryId, selectedTaskId]);
 
   useEffect(() => {
     if (status === "unauthenticated") router.push("/login");
@@ -855,6 +895,79 @@ export default function AdminPanelPage() {
                 ))}
               </div>
             </div>
+
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (!selectedTaskId) return;
+                runAdminAction(
+                  "UPDATE_TASK_VIDEO",
+                  {
+                    id: selectedTaskId,
+                    title: taskVideoForm.title,
+                    videoTitle: taskVideoForm.videoTitle || null,
+                    videoUrl: taskVideoForm.videoUrl || null,
+                    description: taskVideoForm.description,
+                  },
+                  "Internship task & video walkthrough updated!"
+                );
+              }}
+              className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft space-y-4"
+            >
+              <div>
+                <h3 className="font-heading text-lg font-bold">Internship Tasks &amp; Video Walkthrough Editor</h3>
+                <p className="text-xs text-slate-400">
+                  Select any internship task to attach or update its MP4 / YouTube walkthrough video and instructions.
+                </p>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <select
+                  value={selectedTaskId}
+                  onChange={(e) => handleSelectTask(e.target.value)}
+                  className="rounded-xl border border-[#242936] bg-[#0B0D11] px-3 py-2 text-sm text-white"
+                >
+                  {(data.internshipTasks || []).map((t) => (
+                    <option key={t.id} value={t.id}>
+                      {t.course.title} — Task {t.taskNumber}: {t.title}
+                    </option>
+                  ))}
+                </select>
+                <input
+                  required
+                  placeholder="Task Title"
+                  value={taskVideoForm.title}
+                  onChange={(e) => setTaskVideoForm({ ...taskVideoForm, title: e.target.value })}
+                  className="rounded-xl border border-[#242936] bg-[#0B0D11] px-3 py-2 text-sm text-white"
+                />
+                <input
+                  placeholder="Video Title (e.g. Architecture & Setup Walkthrough)"
+                  value={taskVideoForm.videoTitle}
+                  onChange={(e) => setTaskVideoForm({ ...taskVideoForm, videoTitle: e.target.value })}
+                  className="rounded-xl border border-[#242936] bg-[#0B0D11] px-3 py-2 text-sm text-white"
+                />
+                <input
+                  placeholder="Video URL (MP4 or YouTube URL)"
+                  value={taskVideoForm.videoUrl}
+                  onChange={(e) => setTaskVideoForm({ ...taskVideoForm, videoUrl: e.target.value })}
+                  className="rounded-xl border border-[#242936] bg-[#0B0D11] px-3 py-2 text-sm text-white"
+                />
+              </div>
+              <textarea
+                rows={2}
+                required
+                placeholder="Task Description / Implementation Instructions"
+                value={taskVideoForm.description}
+                onChange={(e) => setTaskVideoForm({ ...taskVideoForm, description: e.target.value })}
+                className="w-full rounded-xl border border-[#242936] bg-[#0B0D11] px-3 py-2 text-sm text-white"
+              />
+              <button
+                type="submit"
+                disabled={!selectedTaskId}
+                className="rounded-xl bg-brand-600 px-5 py-2 text-xs font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
+              >
+                Save Task &amp; Video Guide
+              </button>
+            </form>
           </div>
         )}
 
@@ -1047,6 +1160,79 @@ export default function AdminPanelPage() {
                 ))}
               </div>
             </div>
+
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (!selectedTaskId) return;
+                runAdminAction(
+                  "UPDATE_TASK_VIDEO",
+                  {
+                    id: selectedTaskId,
+                    title: taskVideoForm.title,
+                    videoTitle: taskVideoForm.videoTitle || null,
+                    videoUrl: taskVideoForm.videoUrl || null,
+                    description: taskVideoForm.description,
+                  },
+                  "Internship task & video walkthrough updated!"
+                );
+              }}
+              className="rounded-2xl border border-[#242936] bg-[#12151C] p-6 shadow-soft space-y-4"
+            >
+              <div>
+                <h3 className="font-heading text-lg font-bold">Internship Tasks &amp; Video Walkthrough Editor</h3>
+                <p className="text-xs text-slate-400">
+                  Select any internship task to attach or update its MP4 / YouTube walkthrough video and instructions.
+                </p>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <select
+                  value={selectedTaskId}
+                  onChange={(e) => handleSelectTask(e.target.value)}
+                  className="rounded-xl border border-[#242936] bg-[#0B0D11] px-3 py-2 text-sm text-white"
+                >
+                  {(data.internshipTasks || []).map((t) => (
+                    <option key={t.id} value={t.id}>
+                      {t.course.title} — Task {t.taskNumber}: {t.title}
+                    </option>
+                  ))}
+                </select>
+                <input
+                  required
+                  placeholder="Task Title"
+                  value={taskVideoForm.title}
+                  onChange={(e) => setTaskVideoForm({ ...taskVideoForm, title: e.target.value })}
+                  className="rounded-xl border border-[#242936] bg-[#0B0D11] px-3 py-2 text-sm text-white"
+                />
+                <input
+                  placeholder="Video Title (e.g. Architecture & Setup Walkthrough)"
+                  value={taskVideoForm.videoTitle}
+                  onChange={(e) => setTaskVideoForm({ ...taskVideoForm, videoTitle: e.target.value })}
+                  className="rounded-xl border border-[#242936] bg-[#0B0D11] px-3 py-2 text-sm text-white"
+                />
+                <input
+                  placeholder="Video URL (MP4 or YouTube URL)"
+                  value={taskVideoForm.videoUrl}
+                  onChange={(e) => setTaskVideoForm({ ...taskVideoForm, videoUrl: e.target.value })}
+                  className="rounded-xl border border-[#242936] bg-[#0B0D11] px-3 py-2 text-sm text-white"
+                />
+              </div>
+              <textarea
+                rows={2}
+                required
+                placeholder="Task Description / Implementation Instructions"
+                value={taskVideoForm.description}
+                onChange={(e) => setTaskVideoForm({ ...taskVideoForm, description: e.target.value })}
+                className="w-full rounded-xl border border-[#242936] bg-[#0B0D11] px-3 py-2 text-sm text-white"
+              />
+              <button
+                type="submit"
+                disabled={!selectedTaskId}
+                className="rounded-xl bg-brand-600 px-5 py-2 text-xs font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
+              >
+                Save Task &amp; Video Guide
+              </button>
+            </form>
           </div>
         )}
       </div>

@@ -92,6 +92,7 @@ async function getHomepageData() {
           title: true,
           slug: true,
           shortDescription: true,
+          thumbnailUrl: true,
           level: true,
           durationMonths: true,
           totalHours: true,

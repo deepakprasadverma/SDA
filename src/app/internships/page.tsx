@@ -16,6 +16,7 @@ export default async function InternshipsPage() {
     title: string;
     slug: string;
     shortDescription: string;
+    thumbnailUrl: string | null;
     level: string;
     durationMonths: number;
     totalHours: number;
@@ -39,6 +40,7 @@ export default async function InternshipsPage() {
           title: true,
           slug: true,
           shortDescription: true,
+          thumbnailUrl: true,
           level: true,
           durationMonths: true,
           totalHours: true,

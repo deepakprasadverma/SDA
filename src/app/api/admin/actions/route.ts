@@ -298,6 +298,19 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ taskSubmission });
       }
 
+      case "UPDATE_TASK_VIDEO": {
+        const task = await prisma.internshipTask.update({
+          where: { id: payload.id },
+          data: {
+            title: payload.title,
+            videoTitle: payload.videoTitle || null,
+            videoUrl: payload.videoUrl || null,
+            description: payload.description,
+          },
+        });
+        return NextResponse.json({ task });
+      }
+
       default:
         return NextResponse.json({ error: "Unsupported admin action" }, { status: 400 });
     }

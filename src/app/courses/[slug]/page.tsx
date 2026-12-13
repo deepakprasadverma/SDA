@@ -110,7 +110,15 @@ export default async function CourseDetailPage({
           </div>
 
           {/* Floating Enrollment Card */}
-          <div className="lg:col-span-4 rounded-2xl border border-[#242936] bg-[#12151C] text-slate-50 p-6 shadow-card space-y-5">
+          <div className="lg:col-span-4 rounded-2xl border border-[#242936] bg-[#12151C] text-slate-50 overflow-hidden shadow-card">
+            <div className="aspect-[16/9] bg-[#0B0D11] border-b border-[#242936]">
+              <img
+                src={course.thumbnailUrl || `/images/domains/${course.category.slug}.svg`}
+                alt={`${course.category.name} — ${course.title}`}
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="p-6 space-y-5">
             <div>
               <div className="flex items-baseline gap-3">
                 {course.discountPrice === 0 ? (
@@ -167,6 +175,7 @@ export default async function CourseDetailPage({
                 3. LOR PDF &amp; QR-Verified Completion Certificate
               </li>
             </ul>
+            </div>
           </div>
         </div>
       </section>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bg-app-dev" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B0D11"/>
+      <stop offset="100%" stop-color="#141926"/>
+    </linearGradient>
+    <radialGradient id="glow-app-dev" cx="0.75" cy="0.45" r="0.6">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg-app-dev)"/>
+  <rect width="800" height="450" fill="url(#glow-app-dev)"/>
+  <g opacity="0.16" stroke="#64748B" stroke-width="1">
+    <line x1="0" y1="90" x2="800" y2="90"/><line x1="0" y1="180" x2="800" y2="180"/>
+    <line x1="0" y1="270" x2="800" y2="270"/><line x1="0" y1="360" x2="800" y2="360"/>
+    <line x1="160" y1="0" x2="160" y2="450"/><line x1="320" y1="0" x2="320" y2="450"/>
+    <line x1="480" y1="0" x2="480" y2="450"/><line x1="640" y1="0" x2="640" y2="450"/>
+  </g>
+  
+      <rect x="515" y="72" width="140" height="235" rx="22" fill="#0F172A" stroke="#38BDF8" stroke-width="3"/>
+      <rect x="530" y="102" width="110" height="50" rx="10" fill="#1D4ED8" fill-opacity="0.5"/>
+      <rect x="530" y="164" width="110" height="44" rx="10" fill="#1E293B"/>
+      <rect x="530" y="218" width="110" height="44" rx="10" fill="#1E293B"/>
+      <circle cx="585" cy="285" r="6" fill="#64748B"/>
+    
+  <rect x="44" y="135" width="90" height="5" rx="2.5" fill="#8B5CF6"/>
+  <text x="44" y="185" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="800">MOBILE APP DEV</text>
+  <text x="44" y="220" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600">Flutter • React Native • Kotlin</text>
+  <text x="44" y="395" fill="#60A5FA" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">SPARK DIGITAL ARCHITECTURE • FREE INTERNSHIP</text>
+</svg>

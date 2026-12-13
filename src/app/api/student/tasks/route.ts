@@ -7,10 +7,11 @@ import { sendTemplatedNotification } from "@/lib/notifications";
 import { ensureTasksForCourse } from "@/lib/tasks";
 
 const submitTaskSchema = z.object({
+  action: z.enum(["SUBMIT", "MARK_VIDEO_WATCHED"]).default("SUBMIT"),
   courseId: z.string().min(1),
   taskId: z.string().min(1),
   subtaskCode: z.string().min(1).default("A"),
-  submissionUrl: z.string().url("Please enter a valid GitHub/Drive/Project URL"),
+  submissionUrl: z.string().url("Please enter a valid GitHub/Drive/Project URL").optional(),
   liveUrl: z.string().optional(),
   notes: z.string().optional(),
 });
@@ -32,7 +33,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const { courseId, taskId, subtaskCode, submissionUrl, liveUrl, notes } = parsed.data;
+    const { action, courseId, taskId, subtaskCode, submissionUrl, liveUrl, notes } = parsed.data;
 
     const enrollment = await prisma.enrollment.findUnique({
       where: { userId_courseId: { userId, courseId } },
@@ -40,8 +41,28 @@ export async function POST(req: NextRequest) {
     });
     if (!enrollment) {
       return NextResponse.json(
-        { error: "You must enroll in this internship before submitting tasks." },
+        { error: "You must enroll in this internship before accessing tasks." },
         { status: 403 }
+      );
+    }
+
+    if (action === "MARK_VIDEO_WATCHED") {
+      const watched = new Set(enrollment.watchedTaskIds || []);
+      watched.add(taskId);
+      const updated = await prisma.enrollment.update({
+        where: { id: enrollment.id },
+        data: { watchedTaskIds: Array.from(watched) },
+      });
+      return NextResponse.json({
+        watchedTaskIds: updated.watchedTaskIds,
+        message: "Task tutorial video marked as watched.",
+      });
+    }
+
+    if (!submissionUrl) {
+      return NextResponse.json(
+        { error: "Please enter a valid GitHub/Drive/Project URL" },
+        { status: 400 }
       );
     }
 
@@ -195,7 +216,7 @@ export async function POST(req: NextRequest) {
       certificateIssued,
       message: allCompleted
         ? "All tasks completed! Your LOR and Completion Certificate are now unlocked."
-        : `Task ${targetTask.taskNumber} completed! Next task is now unlocked.`,
+        : `Task ${targetTask.taskNumber} (${subtaskCode}) completed! Next task is now unlocked.`,
     });
   } catch (err) {
     console.error("Task submission error:", err);

@@ -45,13 +45,15 @@ interface Enrollment {
   enrolledAt: string;
   progressPercent: number;
   completedLessonIds: string[];
+  watchedTaskIds?: string[];
   status: string;
   course: {
     id: string;
     title: string;
     slug: string;
+    thumbnailUrl?: string | null;
     durationMonths: number;
-    category: { name: string };
+    category: { name: string; slug: string };
     instructor: { name: string };
     tasks: TaskItem[];
     modules: { id: string; title: string; lessons: Lesson[] }[];
@@ -604,9 +606,14 @@ export default function StudentDashboardPage() {
                     enrollmentId={activeEnrollment.id}
                     courseId={activeEnrollment.courseId}
                     courseTitle={activeEnrollment.course.title}
+                    courseThumbnail={
+                      activeEnrollment.course.thumbnailUrl ||
+                      `/images/domains/${activeEnrollment.course.category.slug}.svg`
+                    }
                     enrolledAt={activeEnrollment.enrolledAt}
                     offerLetterCode={activeEnrollment.offerLetterCode}
                     lorCode={activeEnrollment.lorCode}
+                    watchedTaskIds={activeEnrollment.watchedTaskIds || []}
                     studentName={data.user.name}
                     tasks={activeEnrollment.course.tasks || []}
                     submissions={(data.taskSubmissions || []).filter(

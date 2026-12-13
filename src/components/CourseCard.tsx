@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
-import { Clock, Code2, ShoppingCart, Sparkles, Star, Users, Check } from "lucide-react";
+import { Clock, ShoppingCart, Sparkles, Star, Users, Check } from "lucide-react";
 import { useCart } from "@/components/providers";
 import { formatINR } from "@/lib/format";
 
@@ -13,6 +13,7 @@ export interface CourseCardData {
   title: string;
   slug: string;
   shortDescription: string;
+  thumbnailUrl?: string | null;
   level: string;
   durationMonths: number;
   totalHours: number;
@@ -32,6 +33,7 @@ export function CourseCard({ course }: { course: CourseCardData }) {
   const [enrolling, setEnrolling] = useState(false);
   const inCart = isInCart(course.id);
   const isFree = course.discountPrice === 0;
+  const imgSrc = course.thumbnailUrl || `/images/domains/${course.category.slug}.svg`;
 
   const handleEnroll = async () => {
     if (isFree) {
@@ -78,37 +80,33 @@ export function CourseCard({ course }: { course: CourseCardData }) {
   return (
     <article className="group flex flex-col justify-between rounded-2xl border border-[#242936] bg-[#12151C] overflow-hidden shadow-soft hover:shadow-card hover:border-brand-500/40 transition-all">
       <div>
-        {/* 16:9 Matte visual thumbnail header with level & FREE pills */}
+        {/* Domain Artwork Thumbnail with Level & FREE pills */}
         <Link
           href={`/courses/${course.slug}`}
-          className="relative block aspect-[16/9] bg-gradient-to-br from-[#172138] via-[#121726] to-[#0B0D11] p-5 border-b border-[#242936]"
+          className="relative block aspect-[16/9] bg-[#0B0D11] border-b border-[#242936] overflow-hidden"
         >
-          <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center rounded-lg bg-brand-600 px-2.5 py-1 text-[10px] font-bold text-white uppercase tracking-wide shadow-sm">
+          <img
+            src={imgSrc}
+            alt={`${course.category.name} — ${course.title}`}
+            loading="lazy"
+            className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+          />
+          <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+            <span className="inline-flex items-center rounded-lg bg-brand-600/95 backdrop-blur-sm px-2.5 py-1 text-[10px] font-bold text-white uppercase tracking-wide shadow-sm">
               {course.level}
             </span>
             {isFree && (
-              <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-2.5 py-1 text-[10px] font-bold text-white uppercase tracking-wide">
+              <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-600/95 backdrop-blur-sm px-2.5 py-1 text-[10px] font-bold text-white uppercase tracking-wide shadow-sm">
                 <Sparkles className="h-3 w-3" /> 100% FREE
               </span>
             )}
           </div>
-          <div className="mt-4 flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500/20 border border-brand-400/30 text-brand-300 shrink-0">
-              <Code2 className="h-5 w-5" />
-            </div>
-            <div>
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-brand-300 block">
-                {course.category.name}
-              </span>
-              <span className="text-xs text-slate-300">
-                {course.durationMonths}-{course.durationMonths === 1 ? "Month" : "Months"} Track
-              </span>
-            </div>
-          </div>
+          <span className="absolute bottom-2.5 right-3 rounded-md bg-[#0B0D11]/85 border border-white/10 px-2 py-0.5 text-[10px] font-semibold text-slate-200">
+            {course.durationMonths} {course.durationMonths === 1 ? "Month" : "Months"}
+          </span>
         </Link>
 
-        <div className="p-5">
+        <div className="p-4 sm:p-5">
           {/* Stars & review count */}
           <div className="flex items-center gap-1.5 text-xs mb-2">
             <div className="flex items-center gap-0.5 text-amber-400">
@@ -152,7 +150,7 @@ export function CourseCard({ course }: { course: CourseCardData }) {
         </div>
       </div>
 
-      <div className="px-5 pb-5 pt-3 border-t border-[#1E2330] flex items-center justify-between gap-3">
+      <div className="px-4 sm:px-5 pb-4 sm:pb-5 pt-3 border-t border-[#1E2330] flex items-center justify-between gap-3">
         <div>
           <span className="text-xs text-slate-500 line-through block">
             {formatINR(course.strikePrice)}

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bg-data-analytics" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B0D11"/>
+      <stop offset="100%" stop-color="#141926"/>
+    </linearGradient>
+    <radialGradient id="glow-data-analytics" cx="0.75" cy="0.45" r="0.6">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg-data-analytics)"/>
+  <rect width="800" height="450" fill="url(#glow-data-analytics)"/>
+  <g opacity="0.16" stroke="#64748B" stroke-width="1">
+    <line x1="0" y1="90" x2="800" y2="90"/><line x1="0" y1="180" x2="800" y2="180"/>
+    <line x1="0" y1="270" x2="800" y2="270"/><line x1="0" y1="360" x2="800" y2="360"/>
+    <line x1="160" y1="0" x2="160" y2="450"/><line x1="320" y1="0" x2="320" y2="450"/>
+    <line x1="480" y1="0" x2="480" y2="450"/><line x1="640" y1="0" x2="640" y2="450"/>
+  </g>
+  
+      <rect x="425" y="78" width="310" height="215" rx="14" fill="#111827" stroke="#F59E0B" stroke-opacity="0.45" stroke-width="2"/>
+      <rect x="455" y="195" width="36" height="70" rx="6" fill="#3B82F6"/>
+      <rect x="508" y="155" width="36" height="110" rx="6" fill="#60A5FA"/>
+      <rect x="561" y="120" width="36" height="145" rx="6" fill="#F59E0B"/>
+      <rect x="614" y="140" width="36" height="125" rx="6" fill="#10B981"/>
+      <rect x="667" y="105" width="36" height="160" rx="6" fill="#38BDF8"/>
+    
+  <rect x="44" y="135" width="90" height="5" rx="2.5" fill="#F59E0B"/>
+  <text x="44" y="185" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="800">DATA ANALYTICS & BI</text>
+  <text x="44" y="220" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600">SQL • Power BI • Dashboards</text>
+  <text x="44" y="395" fill="#60A5FA" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">SPARK DIGITAL ARCHITECTURE • FREE INTERNSHIP</text>
+</svg>
