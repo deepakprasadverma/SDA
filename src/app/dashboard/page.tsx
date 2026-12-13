@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { formatDate, formatINR } from "@/lib/format";
 import { BRAND_CONFIG } from "@/config/brand";
+import { VideoPlayer } from "@/components/VideoPlayer";
 import {
   InternshipTasksSection,
   TaskItem,
@@ -408,17 +409,14 @@ export default function StudentDashboardPage() {
                       </div>
 
                       {activeLesson.type === "VIDEO" && activeLesson.videoUrl && (
-                        <video
-                          key={activeLesson.videoUrl}
-                          controls
-                          playsInline
-                          preload="auto"
+                        <VideoPlayer
+                          url={activeLesson.videoUrl}
+                          title={activeLesson.title}
                           poster={
                             activeEnrollment.course.thumbnailUrl ||
                             `/images/domains/${activeEnrollment.course.category.slug}.svg`
                           }
                           className="w-full rounded-xl bg-slate-950 aspect-video"
-                          src={activeLesson.videoUrl}
                         />
                       )}
 

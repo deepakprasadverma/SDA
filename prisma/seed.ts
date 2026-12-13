@@ -1,6 +1,7 @@
 import { PrismaClient, CourseLevel, LessonType, UserRole, DiscountType, NotificationChannel } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import { ensureTasksForCourse } from "../src/lib/tasks";
+import { getDomainVideoSet } from "../src/lib/domainVideos";
 
 const prisma = new PrismaClient();
 
@@ -365,6 +366,7 @@ async function main() {
     const template = COURSE_TEMPLATES[tIdx];
     const categoryId = categoryMap.get(template.categorySlug)!;
     const instructorId = instructorMap.get(template.instructorSlug)!;
+    const domainVideos = getDomainVideoSet(template.categorySlug, false);
 
     for (let k = 0; k < template.tracks.length; k++) {
       const track = template.tracks[k];
@@ -415,10 +417,10 @@ async function main() {
                   lessons: {
                     create: [
                       {
-                        title: "Program Orientation & Career Roadmap",
+                        title: domainVideos.roadmap.title,
                         type: LessonType.VIDEO,
-                        videoUrl: "https://vjs.zencdn.net/v/oceans.mp4",
-                        content: "Overview of the internship milestones, project expectations, and assessment rubric.",
+                        videoUrl: domainVideos.roadmap.url,
+                        content: "Domain roadmap, internship milestones, project expectations, and assessment rubric.",
                         durationMinutes: 18,
                         sortOrder: 1,
                         isFreePreview: true,
@@ -440,9 +442,9 @@ async function main() {
                   lessons: {
                     create: [
                       {
-                        title: "Building Core Components & Real Workflows",
+                        title: domainVideos.core.title,
                         type: LessonType.VIDEO,
-                        videoUrl: "https://media.w3.org/2010/05/sintel/trailer.mp4",
+                        videoUrl: domainVideos.core.url,
                         content: "Deep-dive implementation walkthrough covering clean architecture, testing, and debugging.",
                         durationMinutes: 42,
                         sortOrder: 1,
@@ -619,7 +621,7 @@ async function main() {
                 {
                   title: "Structured Prompting & Tool-Calling Architecture",
                   type: LessonType.VIDEO,
-                  videoUrl: "https://vjs.zencdn.net/v/oceans.mp4",
+                  videoUrl: "https://www.youtube.com/watch?v=_ZvnD73m40o",
                   durationMinutes: 28,
                   sortOrder: 1,
                   isFreePreview: true,
@@ -627,7 +629,7 @@ async function main() {
                 {
                   title: "Building & Evaluating Multi-Step AI Agents",
                   type: LessonType.VIDEO,
-                  videoUrl: "https://media.w3.org/2010/05/sintel/trailer.mp4",
+                  videoUrl: "https://www.youtube.com/watch?v=B0TJC4lmzEM",
                   durationMinutes: 35,
                   sortOrder: 2,
                 },

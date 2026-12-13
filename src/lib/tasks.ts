@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { getDomainVideoSet } from "@/lib/domainVideos";
 
 export interface DefaultSubtask {
   code: string;
@@ -6,22 +7,21 @@ export interface DefaultSubtask {
   maxMarks: number;
 }
 
-export const DEFAULT_TASK_VIDEOS = [
-  "https://vjs.zencdn.net/v/oceans.mp4",
-  "https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-576p.mp4",
-  "https://media.w3.org/2010/05/sintel/trailer.mp4",
-  "https://media.w3.org/2010/05/video/movie_300.mp4",
-];
-
-export function buildDefaultTasksForCourse(courseTitle: string, durationMonths: number) {
+export function buildDefaultTasksForCourse(
+  courseTitle: string,
+  durationMonths: number,
+  categorySlug?: string | null,
+  isBundle?: boolean
+) {
   const daysScale = Math.max(1, durationMonths);
+  const videos = getDomainVideoSet(categorySlug, isBundle);
   return [
     {
       taskNumber: 1,
       title: "Task 1: Environment Setup & Architecture Blueprint",
       description: `Set up your development workspace for ${courseTitle}, initialize Git version control, and submit your project folder structure + setup README.`,
-      videoTitle: "Task 1 Video Guide: Workspace Setup & Git Structure",
-      videoUrl: DEFAULT_TASK_VIDEOS[0],
+      videoTitle: videos.roadmap.title,
+      videoUrl: videos.roadmap.url,
       guideTitle: "Setup & Architecture Guide",
       guideUrl: "/free-internship-kit",
       subtasks: [
@@ -37,8 +37,8 @@ export function buildDefaultTasksForCourse(courseTitle: string, durationMonths: 
       taskNumber: 2,
       title: "Task 2: Core Module Implementation & Practical Labs",
       description: `Build the core working modules for ${courseTitle} with clean modular code, validation, and verified sample test outputs.`,
-      videoTitle: "Task 2 Video Guide: Building Core Modules & Labs",
-      videoUrl: DEFAULT_TASK_VIDEOS[1],
+      videoTitle: videos.core.title,
+      videoUrl: videos.core.url,
       guideTitle: "Core Engineering Handbook",
       guideUrl: "/placement-material",
       subtasks: [
@@ -55,8 +55,8 @@ export function buildDefaultTasksForCourse(courseTitle: string, durationMonths: 
       taskNumber: 3,
       title: "Task 3: Capstone Integration, Performance & Security",
       description: `Connect all modules end-to-end, optimize performance, ensure responsive UI/API reliability, and record a live demo or deployment URL.`,
-      videoTitle: "Task 3 Video Guide: Integration, QA & Staging",
-      videoUrl: DEFAULT_TASK_VIDEOS[2],
+      videoTitle: videos.project.title,
+      videoUrl: videos.project.url,
       guideTitle: "Deployment & QA Checklist",
       guideUrl: "/placements",
       subtasks: [
@@ -72,8 +72,8 @@ export function buildDefaultTasksForCourse(courseTitle: string, durationMonths: 
       taskNumber: 4,
       title: "Task 4: Final Production Submission & Documentation",
       description: `Finalize production deployment, complete technical documentation, and submit your final capstone links to unlock your LOR and Completion Certificate.`,
-      videoTitle: "Task 4 Video Guide: Final Production Launch & LOR",
-      videoUrl: DEFAULT_TASK_VIDEOS[3],
+      videoTitle: videos.advanced.title,
+      videoUrl: videos.advanced.url,
       guideTitle: "Final Submission & LOR Guide",
       guideUrl: "/demo-certificates",
       subtasks: [
@@ -91,7 +91,9 @@ export function buildDefaultTasksForCourse(courseTitle: string, durationMonths: 
 export async function ensureTasksForCourse(
   courseId: string,
   courseTitle: string,
-  durationMonths: number
+  durationMonths: number,
+  categorySlug?: string | null,
+  isBundle?: boolean
 ) {
   const existing = await prisma.internshipTask.findMany({
     where: { courseId },
@@ -99,7 +101,23 @@ export async function ensureTasksForCourse(
   });
   if (existing.length > 0) return existing;
 
-  const templates = buildDefaultTasksForCourse(courseTitle, durationMonths);
+  let resolvedSlug = categorySlug;
+  let resolvedBundle = isBundle;
+  if (!resolvedSlug) {
+    const courseMeta = await prisma.course.findUnique({
+      where: { id: courseId },
+      select: { isBundle: true, category: { select: { slug: true } } },
+    });
+    resolvedSlug = courseMeta?.category?.slug;
+    resolvedBundle = courseMeta?.isBundle ?? resolvedBundle;
+  }
+
+  const templates = buildDefaultTasksForCourse(
+    courseTitle,
+    durationMonths,
+    resolvedSlug,
+    resolvedBundle
+  );
   for (const t of templates) {
     await prisma.internshipTask.upsert({
       where: { courseId_taskNumber: { courseId, taskNumber: t.taskNumber } },

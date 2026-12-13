@@ -20,6 +20,7 @@ import {
   UploadCloud,
 } from "lucide-react";
 import { formatDate } from "@/lib/format";
+import { VideoPlayer } from "@/components/VideoPlayer";
 
 export interface SubtaskDef {
   code: string;
@@ -74,13 +75,6 @@ interface Props {
   submissions: TaskSubmissionItem[];
   certificateCode?: string | null;
   onSubmitted: () => Promise<void>;
-}
-
-function getYouTubeEmbedUrl(url: string): string | null {
-  const match = url.match(
-    /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{6,})/
-  );
-  return match ? `https://www.youtube.com/embed/${match[1]}` : null;
 }
 
 export function InternshipTasksSection({
@@ -228,8 +222,7 @@ export function InternshipTasksSection({
   };
 
   const videoUrl =
-    activeTask?.videoUrl || "https://vjs.zencdn.net/v/oceans.mp4";
-  const ytEmbed = getYouTubeEmbedUrl(videoUrl);
+    activeTask?.videoUrl || "https://www.youtube.com/watch?v=8sXRyHI3bLw";
 
   return (
     <div className="space-y-6">
@@ -437,28 +430,15 @@ export function InternshipTasksSection({
                 </button>
               </div>
 
-              {ytEmbed ? (
-                <div className="aspect-video w-full">
-                  <iframe
-                    src={ytEmbed}
-                    title={activeTask.videoTitle || activeTask.title}
-                    className="w-full h-full border-0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                  />
-                </div>
-              ) : (
-                <video
-                  key={videoUrl}
-                  controls
-                  playsInline
-                  preload="auto"
+              <div className="p-2 sm:p-3">
+                <VideoPlayer
+                  url={videoUrl}
+                  title={activeTask.videoTitle || activeTask.title}
                   poster={courseThumbnail || undefined}
                   onEnded={handleMarkVideoWatched}
-                  className="w-full aspect-video bg-black"
-                  src={videoUrl}
+                  className="w-full aspect-video rounded-xl bg-black"
                 />
-              )}
+              </div>
             </div>
 
             {/* Interactive Subtask Checklist (Click any subtask to submit it) */}
