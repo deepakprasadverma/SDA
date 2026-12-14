@@ -121,7 +121,6 @@ const DIGITAL_SERVICES = [
 ];
 
 const BASE_ECOSYSTEM_ITEMS = [
-  "Vinoba Bhave University Ecosystem",
   "Next.js & React Architecture",
   "Python & Applied AI Labs",
   "GitHub Version Control Workflow",
@@ -359,7 +358,11 @@ export default async function HomePage() {
           <p className="text-center text-[11px] font-bold uppercase tracking-[0.18em] text-slate-400 mb-5">
             Academic Ecosystem &amp; Industry Engineering Stack
           </p>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div
+            className={`grid grid-cols-2 sm:grid-cols-3 ${
+              partnerStrip.length >= 6 ? "lg:grid-cols-6" : "lg:grid-cols-5"
+            } gap-3`}
+          >
             {partnerStrip.map((partner) => (
               <div
                 key={partner}
