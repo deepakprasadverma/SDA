@@ -22,6 +22,7 @@ import {
 import { formatDate, formatINR } from "@/lib/format";
 import { BRAND_CONFIG } from "@/config/brand";
 import { VideoPlayer } from "@/components/VideoPlayer";
+import { ChangePasswordCard } from "@/components/ChangePasswordCard";
 import {
   InternshipTasksSection,
   TaskItem,
@@ -886,54 +887,58 @@ export default function StudentDashboardPage() {
 
         {/* TAB: PROFILE */}
         {tab === "profile" && (
-          <form
-            onSubmit={async (e) => {
-              e.preventDefault();
-              await callAction({ action: "UPDATE_PROFILE", ...profileForm }, "Profile updated!");
-            }}
-            className="max-w-2xl rounded-2xl border border-slate-200 bg-white p-6 shadow-soft space-y-4"
-          >
-            <h2 className="font-heading text-lg font-bold text-slate-900">Student Profile</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <input
-                required
-                placeholder="Full Name"
-                value={profileForm.name}
-                onChange={(e) => setProfileForm({ ...profileForm, name: e.target.value })}
-                className="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
-              />
-              <input
-                placeholder="Phone"
-                value={profileForm.phone}
-                onChange={(e) => setProfileForm({ ...profileForm, phone: e.target.value })}
-                className="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
-              />
-              <input
-                placeholder="College"
-                value={profileForm.college}
-                onChange={(e) => setProfileForm({ ...profileForm, college: e.target.value })}
-                className="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
-              />
-              <input
-                placeholder="Year"
-                value={profileForm.year}
-                onChange={(e) => setProfileForm({ ...profileForm, year: e.target.value })}
-                className="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
-              />
-              <input
-                placeholder="Branch"
-                value={profileForm.branch}
-                onChange={(e) => setProfileForm({ ...profileForm, branch: e.target.value })}
-                className="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm sm:col-span-2"
-              />
-            </div>
-            <button
-              type="submit"
-              className="rounded-xl bg-brand-600 px-6 py-2.5 text-xs font-semibold text-white"
+          <div className="space-y-6">
+            <form
+              onSubmit={async (e) => {
+                e.preventDefault();
+                await callAction({ action: "UPDATE_PROFILE", ...profileForm }, "Profile updated!");
+              }}
+              className="max-w-2xl rounded-2xl border border-slate-200 bg-white p-6 shadow-soft space-y-4"
             >
-              Save Changes
-            </button>
-          </form>
+              <h2 className="font-heading text-lg font-bold text-slate-900">Student Profile</h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <input
+                  required
+                  placeholder="Full Name"
+                  value={profileForm.name}
+                  onChange={(e) => setProfileForm({ ...profileForm, name: e.target.value })}
+                  className="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
+                />
+                <input
+                  placeholder="Phone"
+                  value={profileForm.phone}
+                  onChange={(e) => setProfileForm({ ...profileForm, phone: e.target.value })}
+                  className="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
+                />
+                <input
+                  placeholder="College"
+                  value={profileForm.college}
+                  onChange={(e) => setProfileForm({ ...profileForm, college: e.target.value })}
+                  className="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
+                />
+                <input
+                  placeholder="Year"
+                  value={profileForm.year}
+                  onChange={(e) => setProfileForm({ ...profileForm, year: e.target.value })}
+                  className="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
+                />
+                <input
+                  placeholder="Branch"
+                  value={profileForm.branch}
+                  onChange={(e) => setProfileForm({ ...profileForm, branch: e.target.value })}
+                  className="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm sm:col-span-2"
+                />
+              </div>
+              <button
+                type="submit"
+                className="rounded-xl bg-brand-600 px-6 py-2.5 text-xs font-semibold text-white"
+              >
+                Save Changes
+              </button>
+            </form>
+
+            <ChangePasswordCard />
+          </div>
         )}
       </div>
     </div>

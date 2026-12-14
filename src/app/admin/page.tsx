@@ -9,6 +9,7 @@ import {
   BookOpen,
   Briefcase,
   FileText,
+  KeyRound,
   Mail,
   RefreshCw,
   Shield,
@@ -17,6 +18,7 @@ import {
   Wallet,
 } from "lucide-react";
 import { formatDate, formatINR } from "@/lib/format";
+import { ChangePasswordCard } from "@/components/ChangePasswordCard";
 
 type AdminTab =
   | "analytics"
@@ -27,7 +29,8 @@ type AdminTab =
   | "certificates"
   | "leads"
   | "content"
-  | "templates";
+  | "templates"
+  | "security";
 
 interface AdminOverviewData {
   analytics: {
@@ -319,6 +322,7 @@ export default function AdminPanelPage() {
             { id: "leads" as const, label: "Leads & Placements", icon: Briefcase },
             { id: "content" as const, label: "Metrics, Blog & Testimonials", icon: FileText },
             { id: "templates" as const, label: "Email / WhatsApp Templates", icon: Mail },
+            { id: "security" as const, label: "Security & Password", icon: KeyRound },
           ].map((t) => (
             <button
               key={t.id}
@@ -1160,6 +1164,13 @@ export default function AdminPanelPage() {
                 ))}
               </div>
             </div>
+          </div>
+        )}
+
+        {/* SECURITY & PASSWORD */}
+        {tab === "security" && (
+          <div className="space-y-4">
+            <ChangePasswordCard subtitle="Update your Admin / Super Admin login password. Changes take effect immediately for your next sign-in." />
           </div>
         )}
       </div>
