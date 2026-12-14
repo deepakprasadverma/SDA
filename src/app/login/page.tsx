@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { signIn } from "next-auth/react";
+import { getSession, signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { Lock, LogIn } from "lucide-react";
 import { BRAND_CONFIG } from "@/config/brand";
@@ -31,7 +31,9 @@ export default function LoginPage() {
       setError(res.error);
       return;
     }
-    router.push("/dashboard");
+    const updatedSession = await getSession();
+    const role = updatedSession?.user?.role;
+    router.push(role === "ADMIN" || role === "SUPER_ADMIN" ? "/admin" : "/dashboard");
     router.refresh();
   };
 
@@ -46,7 +48,7 @@ export default function LoginPage() {
             Sign in to {BRAND_CONFIG.name}
           </h1>
           <p className="text-xs text-slate-600">
-            Student LMS, Referral Wallet &amp; Admin Portal
+            Student LMS, Internship Tasks &amp; Referral Portal
           </p>
         </div>
 

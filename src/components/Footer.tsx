@@ -21,7 +21,6 @@ const LEGAL_PAGES = [
   { label: "Terms & Conditions", href: "/terms" },
   { label: "Refund Policy", href: "/refund-policy" },
   { label: "One Click Refund", href: "/refund" },
-  { label: "Admin Portal", href: "/admin" },
 ];
 
 export function Footer() {

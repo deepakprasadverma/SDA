@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { signIn, useSession } from "next-auth/react";
+import { getSession, signIn, useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Lock, UserCheck } from "lucide-react";
 
@@ -31,7 +31,9 @@ export function InlineSignInCard() {
       setError(res.error);
       return;
     }
-    router.push("/dashboard");
+    const updatedSession = await getSession();
+    const role = updatedSession?.user?.role;
+    router.push(role === "ADMIN" || role === "SUPER_ADMIN" ? "/admin" : "/dashboard");
     router.refresh();
   };
 

@@ -32,13 +32,14 @@ const MORE_LINKS = [
   { label: "Refer & Earn", href: "/refer-and-earn" },
   { label: "One Click Refund", href: "/refund" },
   { label: "Student Registration", href: "/register" },
-  { label: "Admin Panel", href: "/admin" },
 ];
 
 export function Header() {
   const pathname = usePathname();
   const router = useRouter();
   const { data: session } = useSession();
+  const isAdmin =
+    session?.user?.role === "ADMIN" || session?.user?.role === "SUPER_ADMIN";
   const { count } = useCart();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
@@ -147,11 +148,7 @@ export function Header() {
                       key={m.href}
                       href={m.href}
                       onClick={() => setMoreOpen(false)}
-                      className={`block rounded-xl px-3 py-2 text-xs font-medium transition-colors ${
-                        m.href === "/admin"
-                          ? "mt-1 border-t border-slate-100 pt-2.5 text-emerald-700 font-semibold hover:bg-emerald-50"
-                          : "text-[#475569] hover:bg-[#EEF4FF] hover:text-[#2563EB]"
-                      }`}
+                      className="block rounded-xl px-3 py-2 text-xs font-medium transition-colors text-[#475569] hover:bg-[#EEF4FF] hover:text-[#2563EB]"
                     >
                       {m.label}
                     </Link>
@@ -177,7 +174,7 @@ export function Header() {
             </Link>
 
             <Link
-              href={session ? "/dashboard" : "/login"}
+              href={session ? (isAdmin ? "/admin" : "/dashboard") : "/login"}
               className="hidden sm:inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white hover:bg-slate-50 px-3.5 min-h-[42px] text-xs font-semibold text-[#0F172A] transition-colors"
             >
               {session ? "Dashboard" : "Login"}
@@ -220,7 +217,10 @@ export function Header() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {[
               ...PRIMARY_NAV,
-              { label: session ? "Student Dashboard" : "Student Login", href: session ? "/dashboard" : "/login" },
+              {
+                label: session ? (isAdmin ? "Admin Dashboard" : "Student Dashboard") : "Student Login",
+                href: session ? (isAdmin ? "/admin" : "/dashboard") : "/login",
+              },
               ...MORE_LINKS,
             ].map((item) => (
               <Link
