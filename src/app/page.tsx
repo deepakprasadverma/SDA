@@ -19,7 +19,6 @@ import {
   Rocket,
   ShieldCheck,
   Smartphone,
-  Sparkles,
   Star,
   Users,
   Video,
@@ -223,11 +222,6 @@ export default async function HomePage() {
       <section className="relative overflow-hidden bg-gradient-to-br from-white via-[#F6F9FF] to-[#EEF4FF] py-16 sm:py-24 border-b border-slate-200/80">
         <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-6 space-y-6 animate-fade-in-up">
-            <span className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-4 py-1.5 text-xs font-semibold text-[#2563EB] shadow-xs">
-              <Sparkles className="h-3.5 w-3.5 text-[#F97316]" />
-              {SITE_CONFIG.name} • Hazaribagh, Jharkhand
-            </span>
-
             <h1 className="font-heading text-4xl sm:text-5xl xl:text-[54px] font-extrabold tracking-tight text-[#0F172A] leading-[1.12]">
               Launch Your Tech Career with{" "}
               <span className="text-[#2563EB]">Real-World Internships</span>
