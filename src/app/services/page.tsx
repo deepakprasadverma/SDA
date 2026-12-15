@@ -12,11 +12,15 @@ import {
   Smartphone,
 } from "lucide-react";
 import { BRAND_CONFIG } from "@/config/brand";
+import { SITE_CONFIG } from "@/config/site";
+import { absoluteUrl, buildBreadcrumbSchema } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 import { ServicesQuoteForm } from "@/components/ServicesQuoteForm";
 
 export const metadata = {
   title: "Digital Services & IT Architecture",
   description: `Web development, mobile apps, cloud DevOps, AI automation, cyber security, and UI/UX design services by ${BRAND_CONFIG.name} in Hazaribag, Jharkhand.`,
+  alternates: { canonical: absoluteUrl("/services") },
 };
 
 const DIGITAL_SERVICES = [
@@ -59,8 +63,39 @@ const DIGITAL_SERVICES = [
 ];
 
 export default function ServicesPage() {
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    serviceType: "Software Development, Web Portals, Mobile Apps, Cloud DevOps & AI Automation",
+    provider: {
+      "@type": "LocalBusiness",
+      name: SITE_CONFIG.name,
+      url: SITE_CONFIG.siteUrl,
+      telephone: SITE_CONFIG.supportPhone,
+      email: SITE_CONFIG.supportEmail,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Hazaribag",
+        addressRegion: "Jharkhand",
+        postalCode: "825301",
+        addressCountry: "IN",
+      },
+    },
+    areaServed: ["Hazaribagh", "Jharkhand", "India"],
+    url: absoluteUrl("/services"),
+  };
+
   return (
     <div className="py-12 bg-[#F8FAFC]">
+      <JsonLd
+        data={[
+          serviceSchema,
+          buildBreadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Services", path: "/services" },
+          ]),
+        ]}
+      />
       <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10 space-y-12">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-3xl space-y-3">

@@ -7,15 +7,33 @@ export interface OfficeLocation {
   email: string;
 }
 
+function resolveSiteUrl(): string {
+  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (configured) return configured.replace(/\/+$/, "");
+
+  const vercelProdUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  if (vercelProdUrl) {
+    const withProtocol = vercelProdUrl.startsWith("http")
+      ? vercelProdUrl
+      : `https://${vercelProdUrl}`;
+    return withProtocol.replace(/\/+$/, "");
+  }
+
+  return "https://sda-sand.vercel.app";
+}
+
 export const SITE_CONFIG = {
   name: process.env.NEXT_PUBLIC_BRAND_NAME || "Spark Digital Architecture",
   tagline: "Industry-Ready Online Internships & Practical Tech Training",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://sda-sand.vercel.app",
+  siteUrl: resolveSiteUrl(),
   supportEmail: process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "syntrixad@gmail.com",
   supportPhone: "+91 7631740228",
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "917631740228",
   defaultReferralRewardInr: Number(process.env.NEXT_PUBLIC_REFERRAL_REWARD_INR || 250),
   gstRatePercent: Number(process.env.GST_RATE_PERCENT || 18),
+  seo: {
+    googleVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "",
+  },
 
   // Owner to fill CIN, ISO number, Approval ID, and tax IDs via env vars or right here before launch.
   compliance: {

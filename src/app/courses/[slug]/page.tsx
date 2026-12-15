@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -14,10 +15,47 @@ import {
 import { prisma } from "@/lib/prisma";
 import { formatDate, formatINR } from "@/lib/format";
 import { SITE_CONFIG } from "@/config/site";
+import { absoluteUrl, buildBreadcrumbSchema, buildCourseSchema } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 import { CourseCard } from "@/components/CourseCard";
 import { CourseReviewForm, EnrollButton } from "@/components/CourseDetailActions";
 
 export const revalidate = 60;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const course = await prisma.course.findUnique({
+    where: { slug },
+    select: {
+      title: true,
+      shortDescription: true,
+      durationMonths: true,
+      totalHours: true,
+      category: { select: { name: true } },
+    },
+  });
+
+  if (!course) return { title: "Internship Program" };
+
+  const title = `${course.title} (${course.durationMonths}-Month Internship)`;
+  const description = `${course.shortDescription} ${course.totalHours} hours in ${course.category.name} — ${SITE_CONFIG.trial.badgeText}.`;
+
+  return {
+    title,
+    description,
+    alternates: { canonical: absoluteUrl(`/courses/${slug}`) },
+    openGraph: {
+      title,
+      description,
+      url: absoluteUrl(`/courses/${slug}`),
+      type: "website",
+    },
+  };
+}
 
 export default async function CourseDetailPage({
   params,
@@ -59,6 +97,16 @@ export default async function CourseDetailPage({
 
   return (
     <div className="bg-[#F8FAFC] pb-16">
+      <JsonLd
+        data={[
+          buildCourseSchema(course),
+          buildBreadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Internships", path: "/internships" },
+            { name: course.title, path: `/courses/${course.slug}` },
+          ]),
+        ]}
+      />
       {/* Light lavender-blue hero header matching Codec style */}
       <section className="bg-gradient-to-br from-[#EEF4FF] via-[#EEF4FF] to-[#EAF5FF] text-slate-900 py-12 border-b border-blue-100">
         <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">

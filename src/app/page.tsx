@@ -26,6 +26,8 @@ import {
 import { prisma } from "@/lib/prisma";
 import { SITE_CONFIG, getWhatsAppUrl } from "@/config/site";
 import { getLiveMetrics } from "@/lib/metrics";
+import { buildFaqSchema } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 import { AnimatedCounter } from "@/components/AnimatedCounter";
 import { FeaturedInternshipsGrid } from "@/components/home/FeaturedInternshipsGrid";
 import { InlineSignInCard } from "@/components/home/InlineSignInCard";
@@ -217,6 +219,7 @@ export default async function HomePage() {
 
   return (
     <div className="bg-[#F8FAFC] text-[#475569]">
+      <JsonLd data={buildFaqSchema()} />
       {/* 1. HERO SECTION */}
       <section className="relative overflow-hidden bg-gradient-to-br from-white via-[#F6F9FF] to-[#EEF4FF] py-16 sm:py-24 border-b border-slate-200/80">
         <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
