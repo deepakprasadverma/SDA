@@ -81,28 +81,18 @@ export default async function InstructorProfilePage({
               </span>
             </div>
 
-            <div className="flex items-center gap-3 pt-2">
-              {instructor.linkedinUrl && (
+            {instructor.linkedinUrl && (
+              <div className="flex items-center gap-3 pt-2">
                 <a
                   href={instructor.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-[#F8FAFC]"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-[#2563EB] hover:bg-blue-100"
                 >
-                  LinkedIn <ExternalLink className="h-3 w-3" />
+                  LinkedIn Profile <ExternalLink className="h-3 w-3" />
                 </a>
-              )}
-              {instructor.githubUrl && (
-                <a
-                  href={instructor.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-[#F8FAFC]"
-                >
-                  GitHub <ExternalLink className="h-3 w-3" />
-                </a>
-              )}
-            </div>
+              </div>
+            )}
           </div>
         </div>
 

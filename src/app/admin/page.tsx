@@ -47,14 +47,31 @@ interface AdminOverviewData {
     id: string;
     title: string;
     slug: string;
+    shortDescription: string;
+    description: string;
+    categoryId: string;
+    instructorId: string;
+    level: string;
     durationMonths: number;
+    totalHours: number;
+    strikePrice: number;
     discountPrice: number;
+    isFeatured: boolean;
+    status: string;
     enrolledCount: number;
     category: { name: string };
     instructor: { name: string };
   }[];
   categories: { id: string; name: string; slug: string }[];
-  instructors: { id: string; name: string; title: string }[];
+  instructors: {
+    id: string;
+    name: string;
+    title: string;
+    bio: string;
+    expertise: string[];
+    experienceYears: number;
+    linkedinUrl: string | null;
+  }[];
   users: {
     id: string;
     name: string;
@@ -77,8 +94,10 @@ interface AdminOverviewData {
   coupons: {
     id: string;
     code: string;
+    description?: string | null;
     discountType: string;
     discountValue: number;
+    minOrderAmount: number;
     usedCount: number;
     isActive: boolean;
   }[];
@@ -160,8 +179,26 @@ interface AdminOverviewData {
     course: { title: string };
   }[];
   metrics: { id: string; key: string; label: string; value: number }[];
-  blogs: { id: string; title: string; category: string; authorName: string; publishedAt: string }[];
-  testimonials: { id: string; name: string; collegeOrCompany: string; quote: string; rating: number }[];
+  blogs: {
+    id: string;
+    title: string;
+    category: string;
+    excerpt: string;
+    content: string;
+    authorName: string;
+    isPublished: boolean;
+    publishedAt: string;
+  }[];
+  testimonials: {
+    id: string;
+    name: string;
+    role: string;
+    collegeOrCompany: string;
+    quote: string;
+    rating: number;
+    isApproved: boolean;
+    isFeatured: boolean;
+  }[];
   templates: {
     id: string;
     key: string;
@@ -189,10 +226,12 @@ export default function AdminPanelPage() {
   const [loading, setLoading] = useState(true);
   const [notice, setNotice] = useState<string | null>(null);
 
-  // Forms
+  // Forms & Edit States
+  const [editingCourseId, setEditingCourseId] = useState<string | null>(null);
   const [courseForm, setCourseForm] = useState({
     title: "",
     shortDescription: "",
+    description: "",
     categoryId: "",
     instructorId: "",
     level: "BEGINNER",
@@ -202,12 +241,31 @@ export default function AdminPanelPage() {
     discountPrice: "999",
     isFeatured: true,
   });
+  const [editingCategoryId, setEditingCategoryId] = useState<string | null>(null);
   const [categoryName, setCategoryName] = useState("");
-  const [instructorForm, setInstructorForm] = useState({ name: "", title: "", bio: "", expertise: "" });
+  const [editingInstructorId, setEditingInstructorId] = useState<string | null>(null);
+  const [instructorForm, setInstructorForm] = useState({
+    name: "",
+    title: "",
+    bio: "",
+    expertise: "",
+    experienceYears: "5",
+    linkedinUrl: "",
+  });
+  const [editingCouponId, setEditingCouponId] = useState<string | null>(null);
   const [couponForm, setCouponForm] = useState({ code: "", discountType: "PERCENT", discountValue: "15", minOrderAmount: "499" });
   const [certForm, setCertForm] = useState({ studentName: "", email: "", courseTitle: "", durationText: "2 Months", grade: "A+", isDemo: false });
+  const [editingBlogId, setEditingBlogId] = useState<string | null>(null);
   const [blogForm, setBlogForm] = useState({ title: "", category: "Career Advice", excerpt: "", content: "" });
-  const [testimonialForm, setTestimonialForm] = useState({ name: "", role: "Student", collegeOrCompany: "", quote: "" });
+  const [editingTestimonialId, setEditingTestimonialId] = useState<string | null>(null);
+  const [testimonialForm, setTestimonialForm] = useState({
+    name: "",
+    role: "Student",
+    collegeOrCompany: "",
+    quote: "",
+    isApproved: true,
+    isFeatured: true,
+  });
   const [selectedTaskId, setSelectedTaskId] = useState("");
   const [taskVideoForm, setTaskVideoForm] = useState({
     title: "",
@@ -372,13 +430,49 @@ export default function AdminPanelPage() {
           <div className="space-y-6">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <form
-                onSubmit={(e) => {
+                onSubmit={async (e) => {
                   e.preventDefault();
-                  runAdminAction("CREATE_COURSE", courseForm, "Course created!");
+                  if (editingCourseId) {
+                    await runAdminAction(
+                      "UPDATE_COURSE",
+                      { id: editingCourseId, ...courseForm },
+                      "Course updated!"
+                    );
+                    setEditingCourseId(null);
+                  } else {
+                    await runAdminAction("CREATE_COURSE", courseForm, "Course created!");
+                  }
+                  setCourseForm((prev) => ({
+                    ...prev,
+                    title: "",
+                    shortDescription: "",
+                    description: "",
+                  }));
                 }}
                 className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft space-y-3"
               >
-                <h2 className="font-heading text-base font-bold">Add New Course / Internship</h2>
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="font-heading text-base font-bold">
+                    {editingCourseId ? "Edit Course / Internship" : "Add New Course / Internship"}
+                  </h2>
+                  {editingCourseId && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEditingCourseId(null);
+                        setCourseForm((prev) => ({
+                          ...prev,
+                          title: "",
+                          shortDescription: "",
+                          description: "",
+                        }));
+                      }}
+                      className="text-xs font-semibold text-slate-600 hover:underline"
+                    >
+                      Cancel Edit
+                    </button>
+                  )}
+                </div>
                 <input
                   required
                   placeholder="Course Title"
@@ -391,6 +485,13 @@ export default function AdminPanelPage() {
                   placeholder="Short Description"
                   value={courseForm.shortDescription}
                   onChange={(e) => setCourseForm({ ...courseForm, shortDescription: e.target.value })}
+                  className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                />
+                <textarea
+                  rows={2}
+                  placeholder="Detailed Description (optional)"
+                  value={courseForm.description}
+                  onChange={(e) => setCourseForm({ ...courseForm, description: e.target.value })}
                   className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
                 />
                 <div className="grid grid-cols-2 gap-3">
@@ -412,8 +513,18 @@ export default function AdminPanelPage() {
                       <option key={i.id} value={i.id}>{i.name}</option>
                     ))}
                   </select>
+                  <select
+                    value={courseForm.level}
+                    onChange={(e) => setCourseForm({ ...courseForm, level: e.target.value })}
+                    className="rounded-xl border border-slate-200 px-3 py-2 text-sm bg-white"
+                  >
+                    <option value="BEGINNER">Beginner</option>
+                    <option value="INTERMEDIATE">Intermediate</option>
+                    <option value="ADVANCED">Advanced</option>
+                  </select>
                   <input
                     type="number"
+                    min={1}
                     placeholder="Duration (Months)"
                     value={courseForm.durationMonths}
                     onChange={(e) => setCourseForm({ ...courseForm, durationMonths: e.target.value })}
@@ -421,47 +532,150 @@ export default function AdminPanelPage() {
                   />
                   <input
                     type="number"
-                    placeholder="Discount Price (INR)"
+                    min={1}
+                    placeholder="Total Hours"
+                    value={courseForm.totalHours}
+                    onChange={(e) => setCourseForm({ ...courseForm, totalHours: e.target.value })}
+                    className="rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                  />
+                  <input
+                    type="number"
+                    min={0}
+                    placeholder="Original Fee (INR)"
+                    value={courseForm.strikePrice}
+                    onChange={(e) => setCourseForm({ ...courseForm, strikePrice: e.target.value })}
+                    className="rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                  />
+                  <input
+                    type="number"
+                    min={0}
+                    placeholder="Offer / Trial Fee (INR)"
                     value={courseForm.discountPrice}
                     onChange={(e) => setCourseForm({ ...courseForm, discountPrice: e.target.value })}
                     className="rounded-xl border border-slate-200 px-3 py-2 text-sm"
                   />
+                  <label className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 px-2">
+                    <input
+                      type="checkbox"
+                      checked={courseForm.isFeatured}
+                      onChange={(e) => setCourseForm({ ...courseForm, isFeatured: e.target.checked })}
+                    />
+                    Featured on Homepage
+                  </label>
                 </div>
                 <button type="submit" className="rounded-xl bg-brand-600 px-5 py-2 text-xs font-semibold text-white">
-                  Create Course
+                  {editingCourseId ? "Update Course" : "Create Course"}
                 </button>
               </form>
 
               <div className="space-y-4">
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    runAdminAction("CREATE_CATEGORY", { name: categoryName }, "Category added!");
-                    setCategoryName("");
-                  }}
-                  className="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft flex gap-2"
-                >
-                  <input
-                    required
-                    placeholder="New Category Name"
-                    value={categoryName}
-                    onChange={(e) => setCategoryName(e.target.value)}
-                    className="flex-1 rounded-xl border border-slate-200 px-3 py-2 text-sm"
-                  />
-                  <button type="submit" className="rounded-xl bg-brand-700 border border-brand-600 px-4 py-2 text-xs font-semibold text-white">
-                    Add Category
-                  </button>
-                </form>
+                <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft space-y-3">
+                  <form
+                    onSubmit={async (e) => {
+                      e.preventDefault();
+                      if (editingCategoryId) {
+                        await runAdminAction(
+                          "UPDATE_CATEGORY",
+                          { id: editingCategoryId, name: categoryName },
+                          "Category updated!"
+                        );
+                        setEditingCategoryId(null);
+                      } else {
+                        await runAdminAction("CREATE_CATEGORY", { name: categoryName }, "Category added!");
+                      }
+                      setCategoryName("");
+                    }}
+                    className="flex gap-2"
+                  >
+                    <input
+                      required
+                      placeholder={editingCategoryId ? "Edit Category Name" : "New Category Name"}
+                      value={categoryName}
+                      onChange={(e) => setCategoryName(e.target.value)}
+                      className="flex-1 rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                    />
+                    <button type="submit" className="rounded-xl bg-brand-700 border border-brand-600 px-4 py-2 text-xs font-semibold text-white">
+                      {editingCategoryId ? "Update" : "Add Category"}
+                    </button>
+                    {editingCategoryId && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEditingCategoryId(null);
+                          setCategoryName("");
+                        }}
+                        className="rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600"
+                      >
+                        Cancel
+                      </button>
+                    )}
+                  </form>
+                  <div className="flex flex-wrap gap-1.5">
+                    {data.categories.map((cat) => (
+                      <button
+                        key={cat.id}
+                        type="button"
+                        onClick={() => {
+                          setEditingCategoryId(cat.id);
+                          setCategoryName(cat.name);
+                        }}
+                        title="Click to edit category"
+                        className="rounded-lg border border-slate-200 bg-[#F8FAFC] hover:border-blue-300 hover:text-brand-600 px-2.5 py-1 text-[11px] font-medium text-slate-700"
+                      >
+                        {cat.name} ✎
+                      </button>
+                    ))}
+                  </div>
+                </div>
 
                 <form
-                  onSubmit={(e) => {
+                  onSubmit={async (e) => {
                     e.preventDefault();
-                    runAdminAction("CREATE_INSTRUCTOR", instructorForm, "Instructor added!");
-                    setInstructorForm({ name: "", title: "", bio: "", expertise: "" });
+                    if (editingInstructorId) {
+                      await runAdminAction(
+                        "UPDATE_INSTRUCTOR",
+                        { id: editingInstructorId, ...instructorForm },
+                        "Instructor updated!"
+                      );
+                      setEditingInstructorId(null);
+                    } else {
+                      await runAdminAction("CREATE_INSTRUCTOR", instructorForm, "Instructor added!");
+                    }
+                    setInstructorForm({
+                      name: "",
+                      title: "",
+                      bio: "",
+                      expertise: "",
+                      experienceYears: "5",
+                      linkedinUrl: "",
+                    });
                   }}
                   className="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft space-y-2.5"
                 >
-                  <h3 className="font-heading text-sm font-bold">Add Instructor</h3>
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-heading text-sm font-bold">
+                      {editingInstructorId ? "Edit Instructor" : "Add Instructor"}
+                    </h3>
+                    {editingInstructorId && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEditingInstructorId(null);
+                          setInstructorForm({
+                            name: "",
+                            title: "",
+                            bio: "",
+                            expertise: "",
+                            experienceYears: "5",
+                            linkedinUrl: "",
+                          });
+                        }}
+                        className="text-xs font-semibold text-slate-600 hover:underline"
+                      >
+                        Cancel Edit
+                      </button>
+                    )}
+                  </div>
                   <div className="grid grid-cols-2 gap-2">
                     <input
                       required
@@ -477,7 +691,28 @@ export default function AdminPanelPage() {
                       onChange={(e) => setInstructorForm({ ...instructorForm, title: e.target.value })}
                       className="rounded-xl border border-slate-200 px-3 py-2 text-xs"
                     />
+                    <input
+                      placeholder="Expertise (comma separated)"
+                      value={instructorForm.expertise}
+                      onChange={(e) => setInstructorForm({ ...instructorForm, expertise: e.target.value })}
+                      className="rounded-xl border border-slate-200 px-3 py-2 text-xs"
+                    />
+                    <input
+                      type="number"
+                      min={1}
+                      placeholder="Experience (Years)"
+                      value={instructorForm.experienceYears}
+                      onChange={(e) => setInstructorForm({ ...instructorForm, experienceYears: e.target.value })}
+                      className="rounded-xl border border-slate-200 px-3 py-2 text-xs"
+                    />
                   </div>
+                  <input
+                    type="url"
+                    placeholder="LinkedIn Profile URL (only LinkedIn, e.g. https://linkedin.com/in/...)"
+                    value={instructorForm.linkedinUrl}
+                    onChange={(e) => setInstructorForm({ ...instructorForm, linkedinUrl: e.target.value })}
+                    className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs"
+                  />
                   <input
                     required
                     placeholder="Bio"
@@ -486,7 +721,7 @@ export default function AdminPanelPage() {
                     className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs"
                   />
                   <button type="submit" className="rounded-xl bg-brand-700 border border-brand-600 px-4 py-2 text-xs font-semibold text-white">
-                    Add Instructor
+                    {editingInstructorId ? "Update Instructor" : "Add Instructor"}
                   </button>
                 </form>
               </div>
@@ -500,7 +735,7 @@ export default function AdminPanelPage() {
                     <th className="py-2">Title</th>
                     <th className="py-2">Category</th>
                     <th className="py-2">Duration</th>
-                    <th className="py-2">Price</th>
+                    <th className="py-2">Program Fee</th>
                     <th className="py-2">Enrolled</th>
                     <th className="py-2">Action</th>
                   </tr>
@@ -511,12 +746,102 @@ export default function AdminPanelPage() {
                       <td className="py-2.5 font-semibold">{c.title}</td>
                       <td className="py-2.5">{c.category.name}</td>
                       <td className="py-2.5">{c.durationMonths}m</td>
-                      <td className="py-2.5">{formatINR(c.discountPrice)}</td>
+                      <td className="py-2.5">{formatINR(c.strikePrice > 0 ? c.strikePrice : c.discountPrice)}</td>
                       <td className="py-2.5">{c.enrolledCount}</td>
-                      <td className="py-2.5">
+                      <td className="py-2.5 space-x-3 whitespace-nowrap">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setEditingCourseId(c.id);
+                            setCourseForm({
+                              title: c.title,
+                              shortDescription: c.shortDescription,
+                              description: c.description || "",
+                              categoryId: c.categoryId,
+                              instructorId: c.instructorId,
+                              level: c.level,
+                              durationMonths: String(c.durationMonths),
+                              totalHours: String(c.totalHours),
+                              strikePrice: String(c.strikePrice),
+                              discountPrice: String(c.discountPrice),
+                              isFeatured: Boolean(c.isFeatured),
+                            });
+                            window.scrollTo({ top: 0, behavior: "smooth" });
+                          }}
+                          className="text-brand-600 hover:underline font-semibold"
+                        >
+                          Edit
+                        </button>
                         <button
                           type="button"
                           onClick={() => runAdminAction("DELETE_COURSE", { id: c.id }, "Course removed")}
+                          className="text-red-600 hover:underline font-semibold"
+                        >
+                          Delete
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft overflow-x-auto">
+              <h3 className="font-heading text-base font-bold mb-3">All Instructors ({data.instructors.length})</h3>
+              <table className="w-full text-left text-xs">
+                <thead className="border-b border-slate-200 text-slate-600">
+                  <tr>
+                    <th className="py-2">Name</th>
+                    <th className="py-2">Title</th>
+                    <th className="py-2">Exp</th>
+                    <th className="py-2">LinkedIn</th>
+                    <th className="py-2">Action</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200">
+                  {data.instructors.map((inst) => (
+                    <tr key={inst.id}>
+                      <td className="py-2.5 font-semibold">{inst.name}</td>
+                      <td className="py-2.5">{inst.title}</td>
+                      <td className="py-2.5">{inst.experienceYears} yrs</td>
+                      <td className="py-2.5">
+                        {inst.linkedinUrl ? (
+                          <a
+                            href={inst.linkedinUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-brand-600 hover:underline font-medium"
+                          >
+                            LinkedIn ↗
+                          </a>
+                        ) : (
+                          <span className="text-slate-400">Not added</span>
+                        )}
+                      </td>
+                      <td className="py-2.5 space-x-3 whitespace-nowrap">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setEditingInstructorId(inst.id);
+                            setInstructorForm({
+                              name: inst.name,
+                              title: inst.title,
+                              bio: inst.bio,
+                              expertise: inst.expertise.join(", "),
+                              experienceYears: String(inst.experienceYears),
+                              linkedinUrl: inst.linkedinUrl || "",
+                            });
+                            window.scrollTo({ top: 0, behavior: "smooth" });
+                          }}
+                          className="text-brand-600 hover:underline font-semibold"
+                        >
+                          Edit
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            runAdminAction("DELETE_INSTRUCTOR", { id: inst.id }, "Instructor removed")
+                          }
                           className="text-red-600 hover:underline font-semibold"
                         >
                           Delete
@@ -580,13 +905,35 @@ export default function AdminPanelPage() {
           <div className="space-y-6">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
               <form
-                onSubmit={(e) => {
+                onSubmit={async (e) => {
                   e.preventDefault();
-                  runAdminAction("CREATE_COUPON", couponForm, "Coupon created!");
+                  if (editingCouponId) {
+                    await runAdminAction("UPDATE_COUPON", { id: editingCouponId, ...couponForm }, "Coupon updated!");
+                    setEditingCouponId(null);
+                  } else {
+                    await runAdminAction("CREATE_COUPON", couponForm, "Coupon created!");
+                  }
+                  setCouponForm({ code: "", discountType: "PERCENT", discountValue: "15", minOrderAmount: "499" });
                 }}
                 className="lg:col-span-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-soft space-y-3"
               >
-                <h2 className="font-heading text-base font-bold">Create Coupon</h2>
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="font-heading text-base font-bold">
+                    {editingCouponId ? "Edit Coupon" : "Create Coupon"}
+                  </h2>
+                  {editingCouponId && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEditingCouponId(null);
+                        setCouponForm({ code: "", discountType: "PERCENT", discountValue: "15", minOrderAmount: "499" });
+                      }}
+                      className="text-xs font-semibold text-slate-600 hover:underline"
+                    >
+                      Cancel Edit
+                    </button>
+                  )}
+                </div>
                 <input
                   required
                   placeholder="Code (e.g. FEST25)"
@@ -594,7 +941,7 @@ export default function AdminPanelPage() {
                   onChange={(e) => setCouponForm({ ...couponForm, code: e.target.value })}
                   className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm uppercase"
                 />
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-3 gap-2">
                   <select
                     value={couponForm.discountType}
                     onChange={(e) => setCouponForm({ ...couponForm, discountType: e.target.value })}
@@ -606,30 +953,62 @@ export default function AdminPanelPage() {
                   <input
                     type="number"
                     required
+                    placeholder="Value"
                     value={couponForm.discountValue}
                     onChange={(e) => setCouponForm({ ...couponForm, discountValue: e.target.value })}
                     className="rounded-xl border border-slate-200 px-3 py-2 text-sm"
                   />
+                  <input
+                    type="number"
+                    placeholder="Min Order"
+                    value={couponForm.minOrderAmount}
+                    onChange={(e) => setCouponForm({ ...couponForm, minOrderAmount: e.target.value })}
+                    className="rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                  />
                 </div>
                 <button type="submit" className="rounded-xl bg-brand-600 px-4 py-2 text-xs font-semibold text-white">
-                  Save Coupon
+                  {editingCouponId ? "Update Coupon" : "Save Coupon"}
                 </button>
               </form>
 
               <div className="lg:col-span-7 rounded-2xl border border-slate-200 bg-white p-5 shadow-soft space-y-2">
                 <h2 className="font-heading text-base font-bold">Active Coupons</h2>
                 {data.coupons.map((cp) => (
-                  <div key={cp.id} className="flex items-center justify-between rounded-xl bg-[#F8FAFC] p-3 text-xs">
+                  <div key={cp.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#F8FAFC] p-3 text-xs">
                     <div>
-                      <strong className="font-mono">{cp.code}</strong> ({cp.discountType} {cp.discountValue}) • Used: {cp.usedCount}
+                      <strong className="font-mono">{cp.code}</strong> ({cp.discountType} {cp.discountValue}) • Min: ₹{cp.minOrderAmount} • Used: {cp.usedCount}
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => runAdminAction("TOGGLE_COUPON", { id: cp.id, isActive: !cp.isActive })}
-                      className={`rounded-lg px-3 py-1 font-semibold ${cp.isActive ? "bg-emerald-100 text-emerald-700" : "bg-slate-200 text-slate-600"}`}
-                    >
-                      {cp.isActive ? "Active" : "Paused"}
-                    </button>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEditingCouponId(cp.id);
+                          setCouponForm({
+                            code: cp.code,
+                            discountType: cp.discountType,
+                            discountValue: String(cp.discountValue),
+                            minOrderAmount: String(cp.minOrderAmount || 0),
+                          });
+                        }}
+                        className="text-brand-600 hover:underline font-semibold"
+                      >
+                        Edit
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => runAdminAction("TOGGLE_COUPON", { id: cp.id, isActive: !cp.isActive })}
+                        className={`rounded-lg px-3 py-1 font-semibold ${cp.isActive ? "bg-emerald-100 text-emerald-700" : "bg-slate-200 text-slate-600"}`}
+                      >
+                        {cp.isActive ? "Active" : "Paused"}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => runAdminAction("DELETE_COUPON", { id: cp.id }, "Coupon deleted")}
+                        className="text-red-600 hover:underline font-semibold"
+                      >
+                        Delete
+                      </button>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -1045,77 +1424,254 @@ export default function AdminPanelPage() {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  runAdminAction("CREATE_BLOG", blogForm, "Blog post published!");
-                  setBlogForm({ title: "", category: "Career Advice", excerpt: "", content: "" });
-                }}
-                className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft space-y-3"
-              >
-                <h3 className="font-heading text-base font-bold">Publish Blog Article</h3>
-                <input
-                  required
-                  placeholder="Article Title"
-                  value={blogForm.title}
-                  onChange={(e) => setBlogForm({ ...blogForm, title: e.target.value })}
-                  className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
-                />
-                <input
-                  required
-                  placeholder="Excerpt"
-                  value={blogForm.excerpt}
-                  onChange={(e) => setBlogForm({ ...blogForm, excerpt: e.target.value })}
-                  className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
-                />
-                <textarea
-                  required
-                  rows={3}
-                  placeholder="Full Article Content"
-                  value={blogForm.content}
-                  onChange={(e) => setBlogForm({ ...blogForm, content: e.target.value })}
-                  className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
-                />
-                <button type="submit" className="rounded-xl bg-brand-600 px-4 py-2 text-xs font-semibold text-white">
-                  Publish Post
-                </button>
-              </form>
+              <div className="space-y-4">
+                <form
+                  onSubmit={async (e) => {
+                    e.preventDefault();
+                    if (editingBlogId) {
+                      await runAdminAction("UPDATE_BLOG", { id: editingBlogId, ...blogForm }, "Blog post updated!");
+                      setEditingBlogId(null);
+                    } else {
+                      await runAdminAction("CREATE_BLOG", blogForm, "Blog post published!");
+                    }
+                    setBlogForm({ title: "", category: "Career Advice", excerpt: "", content: "" });
+                  }}
+                  className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft space-y-3"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-heading text-base font-bold">
+                      {editingBlogId ? "Edit Blog Article" : "Publish Blog Article"}
+                    </h3>
+                    {editingBlogId && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEditingBlogId(null);
+                          setBlogForm({ title: "", category: "Career Advice", excerpt: "", content: "" });
+                        }}
+                        className="text-xs font-semibold text-slate-600 hover:underline"
+                      >
+                        Cancel Edit
+                      </button>
+                    )}
+                  </div>
+                  <input
+                    required
+                    placeholder="Article Title"
+                    value={blogForm.title}
+                    onChange={(e) => setBlogForm({ ...blogForm, title: e.target.value })}
+                    className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                  />
+                  <input
+                    placeholder="Category (e.g. Placements, Career Advice)"
+                    value={blogForm.category}
+                    onChange={(e) => setBlogForm({ ...blogForm, category: e.target.value })}
+                    className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                  />
+                  <input
+                    required
+                    placeholder="Excerpt"
+                    value={blogForm.excerpt}
+                    onChange={(e) => setBlogForm({ ...blogForm, excerpt: e.target.value })}
+                    className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                  />
+                  <textarea
+                    required
+                    rows={3}
+                    placeholder="Full Article Content"
+                    value={blogForm.content}
+                    onChange={(e) => setBlogForm({ ...blogForm, content: e.target.value })}
+                    className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                  />
+                  <button type="submit" className="rounded-xl bg-brand-600 px-4 py-2 text-xs font-semibold text-white">
+                    {editingBlogId ? "Update Post" : "Publish Post"}
+                  </button>
+                </form>
 
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  runAdminAction("CREATE_TESTIMONIAL", testimonialForm, "Testimonial added!");
-                  setTestimonialForm({ name: "", role: "Student", collegeOrCompany: "", quote: "" });
-                }}
-                className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft space-y-3"
-              >
-                <h3 className="font-heading text-base font-bold">Add Student Testimonial</h3>
-                <input
-                  required
-                  placeholder="Student Name"
-                  value={testimonialForm.name}
-                  onChange={(e) => setTestimonialForm({ ...testimonialForm, name: e.target.value })}
-                  className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
-                />
-                <input
-                  required
-                  placeholder="College / Company"
-                  value={testimonialForm.collegeOrCompany}
-                  onChange={(e) => setTestimonialForm({ ...testimonialForm, collegeOrCompany: e.target.value })}
-                  className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
-                />
-                <textarea
-                  required
-                  rows={3}
-                  placeholder="Quote"
-                  value={testimonialForm.quote}
-                  onChange={(e) => setTestimonialForm({ ...testimonialForm, quote: e.target.value })}
-                  className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
-                />
-                <button type="submit" className="rounded-xl bg-brand-700 border border-brand-600 px-4 py-2 text-xs font-semibold text-white">
-                  Save Testimonial
-                </button>
-              </form>
+                <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft space-y-2">
+                  <h4 className="font-heading text-sm font-bold">All Blog Articles ({data.blogs.length})</h4>
+                  {data.blogs.map((b) => (
+                    <div key={b.id} className="flex items-center justify-between gap-2 rounded-xl bg-[#F8FAFC] p-3 text-xs">
+                      <div className="min-w-0">
+                        <p className="font-semibold truncate">{b.title}</p>
+                        <p className="text-slate-500">{b.category}</p>
+                      </div>
+                      <div className="flex items-center gap-3 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setEditingBlogId(b.id);
+                            setBlogForm({
+                              title: b.title,
+                              category: b.category,
+                              excerpt: b.excerpt,
+                              content: b.content,
+                            });
+                          }}
+                          className="text-brand-600 hover:underline font-semibold"
+                        >
+                          Edit
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => runAdminAction("DELETE_BLOG", { id: b.id }, "Blog deleted")}
+                          className="text-red-600 hover:underline font-semibold"
+                        >
+                          Delete
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="space-y-4">
+                <form
+                  onSubmit={async (e) => {
+                    e.preventDefault();
+                    if (editingTestimonialId) {
+                      await runAdminAction(
+                        "UPDATE_TESTIMONIAL",
+                        { id: editingTestimonialId, ...testimonialForm },
+                        "Testimonial updated!"
+                      );
+                      setEditingTestimonialId(null);
+                    } else {
+                      await runAdminAction("CREATE_TESTIMONIAL", testimonialForm, "Testimonial added!");
+                    }
+                    setTestimonialForm({
+                      name: "",
+                      role: "Student",
+                      collegeOrCompany: "",
+                      quote: "",
+                      isApproved: true,
+                      isFeatured: true,
+                    });
+                  }}
+                  className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft space-y-3"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-heading text-base font-bold">
+                      {editingTestimonialId ? "Edit Student Testimonial" : "Add Student Testimonial"}
+                    </h3>
+                    {editingTestimonialId && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEditingTestimonialId(null);
+                          setTestimonialForm({
+                            name: "",
+                            role: "Student",
+                            collegeOrCompany: "",
+                            quote: "",
+                            isApproved: true,
+                            isFeatured: true,
+                          });
+                        }}
+                        className="text-xs font-semibold text-slate-600 hover:underline"
+                      >
+                        Cancel Edit
+                      </button>
+                    )}
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <input
+                      required
+                      placeholder="Student Name"
+                      value={testimonialForm.name}
+                      onChange={(e) => setTestimonialForm({ ...testimonialForm, name: e.target.value })}
+                      className="rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                    />
+                    <input
+                      required
+                      placeholder="Role (e.g. Web Dev Intern)"
+                      value={testimonialForm.role}
+                      onChange={(e) => setTestimonialForm({ ...testimonialForm, role: e.target.value })}
+                      className="rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                    />
+                  </div>
+                  <input
+                    required
+                    placeholder="College / Company"
+                    value={testimonialForm.collegeOrCompany}
+                    onChange={(e) => setTestimonialForm({ ...testimonialForm, collegeOrCompany: e.target.value })}
+                    className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                  />
+                  <textarea
+                    required
+                    rows={3}
+                    placeholder="Quote"
+                    value={testimonialForm.quote}
+                    onChange={(e) => setTestimonialForm({ ...testimonialForm, quote: e.target.value })}
+                    className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                  />
+                  <div className="flex flex-wrap gap-4 text-xs font-semibold text-slate-700">
+                    <label className="inline-flex items-center gap-1.5">
+                      <input
+                        type="checkbox"
+                        checked={testimonialForm.isApproved}
+                        onChange={(e) => setTestimonialForm({ ...testimonialForm, isApproved: e.target.checked })}
+                      />
+                      Approved
+                    </label>
+                    <label className="inline-flex items-center gap-1.5">
+                      <input
+                        type="checkbox"
+                        checked={testimonialForm.isFeatured}
+                        onChange={(e) => setTestimonialForm({ ...testimonialForm, isFeatured: e.target.checked })}
+                      />
+                      Featured on Homepage
+                    </label>
+                  </div>
+                  <button type="submit" className="rounded-xl bg-brand-700 border border-brand-600 px-4 py-2 text-xs font-semibold text-white">
+                    {editingTestimonialId ? "Update Testimonial" : "Save Testimonial"}
+                  </button>
+                </form>
+
+                <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft space-y-2">
+                  <h4 className="font-heading text-sm font-bold">Testimonials ({data.testimonials.length})</h4>
+                  {data.testimonials.length === 0 ? (
+                    <p className="text-xs text-slate-500">No testimonials added yet.</p>
+                  ) : (
+                    data.testimonials.map((t) => (
+                      <div key={t.id} className="flex items-center justify-between gap-2 rounded-xl bg-[#F8FAFC] p-3 text-xs">
+                        <div className="min-w-0">
+                          <p className="font-semibold truncate">{t.name} ({t.collegeOrCompany})</p>
+                          <p className="text-slate-500 truncate">{t.quote}</p>
+                        </div>
+                        <div className="flex items-center gap-3 shrink-0">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setEditingTestimonialId(t.id);
+                              setTestimonialForm({
+                                name: t.name,
+                                role: t.role,
+                                collegeOrCompany: t.collegeOrCompany,
+                                quote: t.quote,
+                                isApproved: Boolean(t.isApproved),
+                                isFeatured: Boolean(t.isFeatured),
+                              });
+                            }}
+                            className="text-brand-600 hover:underline font-semibold"
+                          >
+                            Edit
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              runAdminAction("DELETE_TESTIMONIAL", { id: t.id }, "Testimonial deleted")
+                            }
+                            className="text-red-600 hover:underline font-semibold"
+                          >
+                            Delete
+                          </button>
+                        </div>
+                      </div>
+                    ))
+                  )}
+                </div>
+              </div>
             </div>
           </div>
         )}

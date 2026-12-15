@@ -9,6 +9,7 @@ import {
   Clock,
   Cloud,
   Code2,
+  ExternalLink,
   FileDown,
   FileText,
   FolderGit2,
@@ -180,6 +181,7 @@ async function getHomepageData() {
           title: true,
           expertise: true,
           experienceYears: true,
+          linkedinUrl: true,
           rating: true,
           totalStudents: true,
           _count: { select: { courses: true } },
@@ -556,23 +558,22 @@ export default async function HomePage() {
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {instructors.map((inst) => (
-                <Link
+                <div
                   key={inst.id}
-                  href={`/instructors/${inst.slug}`}
                   className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 shadow-soft saas-card-hover flex flex-col justify-between space-y-4"
                 >
                   <div className="space-y-3">
-                    <div className="flex items-center gap-3.5">
+                    <Link href={`/instructors/${inst.slug}`} className="flex items-center gap-3.5 group">
                       <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#2563EB] text-white font-heading text-base font-bold shrink-0">
                         {inst.name.slice(0, 2).toUpperCase()}
                       </div>
                       <div className="min-w-0">
-                        <h3 className="font-heading text-base font-bold text-[#0F172A] truncate">
+                        <h3 className="font-heading text-base font-bold text-[#0F172A] group-hover:text-[#2563EB] truncate">
                           {inst.name}
                         </h3>
                         <p className="text-xs font-medium text-[#2563EB] truncate">{inst.title}</p>
                       </div>
-                    </div>
+                    </Link>
                     <div className="flex flex-wrap gap-1.5">
                       {inst.expertise.slice(0, 3).map((skill) => (
                         <span
@@ -585,18 +586,30 @@ export default async function HomePage() {
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between pt-3 border-t border-slate-200 text-xs text-[#475569]">
+                  <div className="flex items-center justify-between gap-2 pt-3 border-t border-slate-200 text-xs text-[#475569]">
                     <span className="inline-flex items-center gap-1">
                       <Briefcase className="h-3.5 w-3.5 text-[#2563EB]" />
                       {inst.experienceYears}+ yrs exp
                     </span>
-                    <span>
-                      {inst.totalStudents === 0
-                        ? "0 enrolled so far"
-                        : `${inst.totalStudents} enrolled`}
-                    </span>
+                    <div className="flex items-center gap-3">
+                      {inst.linkedinUrl && (
+                        <a
+                          href={inst.linkedinUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 font-semibold text-[#2563EB] hover:underline"
+                        >
+                          LinkedIn <ExternalLink className="h-3 w-3" />
+                        </a>
+                      )}
+                      <span>
+                        {inst.totalStudents === 0
+                          ? "0 enrolled so far"
+                          : `${inst.totalStudents} enrolled`}
+                      </span>
+                    </div>
                   </div>
-                </Link>
+                </div>
               ))}
             </div>
           )}

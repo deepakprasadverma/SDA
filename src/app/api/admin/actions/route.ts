@@ -49,6 +49,27 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ course }, { status: 201 });
       }
 
+      case "UPDATE_COURSE": {
+        const course = await prisma.course.update({
+          where: { id: payload.id },
+          data: {
+            title: payload.title,
+            shortDescription: payload.shortDescription,
+            description: payload.description || payload.shortDescription,
+            categoryId: payload.categoryId,
+            instructorId: payload.instructorId,
+            level: (payload.level || "BEGINNER") as CourseLevel,
+            durationMonths: Number(payload.durationMonths || 1),
+            totalHours: Number(payload.totalHours || 40),
+            strikePrice: Number(payload.strikePrice || 0),
+            discountPrice: Number(payload.discountPrice || 0),
+            isFeatured: Boolean(payload.isFeatured),
+            ...(payload.status ? { status: payload.status as CourseStatus } : {}),
+          },
+        });
+        return NextResponse.json({ course });
+      }
+
       case "DELETE_COURSE": {
         await prisma.course.delete({ where: { id: payload.id } });
         return NextResponse.json({ ok: true });
@@ -65,7 +86,19 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ category }, { status: 201 });
       }
 
+      case "UPDATE_CATEGORY": {
+        const category = await prisma.category.update({
+          where: { id: payload.id },
+          data: {
+            name: payload.name,
+            description: payload.description ?? null,
+          },
+        });
+        return NextResponse.json({ category });
+      }
+
       case "CREATE_INSTRUCTOR": {
+        const linkedinUrl = String(payload.linkedinUrl || "").trim() || null;
         const instructor = await prisma.instructor.create({
           data: {
             name: payload.name,
@@ -77,9 +110,47 @@ export async function POST(req: NextRequest) {
               .map((s) => s.trim())
               .filter(Boolean),
             experienceYears: Number(payload.experienceYears || 5),
+            linkedinUrl,
+            githubUrl: null,
           },
         });
         return NextResponse.json({ instructor }, { status: 201 });
+      }
+
+      case "UPDATE_INSTRUCTOR": {
+        const linkedinUrl = String(payload.linkedinUrl || "").trim() || null;
+        const instructor = await prisma.instructor.update({
+          where: { id: payload.id },
+          data: {
+            name: payload.name,
+            title: payload.title,
+            bio: payload.bio,
+            expertise: String(payload.expertise || "")
+              .split(",")
+              .map((s) => s.trim())
+              .filter(Boolean),
+            experienceYears: Number(payload.experienceYears || 5),
+            linkedinUrl,
+            githubUrl: null,
+          },
+        });
+        return NextResponse.json({ instructor });
+      }
+
+      case "DELETE_INSTRUCTOR": {
+        const courseCount = await prisma.course.count({
+          where: { instructorId: payload.id },
+        });
+        if (courseCount > 0) {
+          return NextResponse.json(
+            {
+              error: `Cannot delete instructor assigned to ${courseCount} course(s). Reassign those courses first.`,
+            },
+            { status: 400 }
+          );
+        }
+        await prisma.instructor.delete({ where: { id: payload.id } });
+        return NextResponse.json({ ok: true });
       }
 
       case "CREATE_COUPON": {
@@ -94,6 +165,25 @@ export async function POST(req: NextRequest) {
           },
         });
         return NextResponse.json({ coupon }, { status: 201 });
+      }
+
+      case "UPDATE_COUPON": {
+        const coupon = await prisma.coupon.update({
+          where: { id: payload.id },
+          data: {
+            code: String(payload.code).trim().toUpperCase(),
+            description: payload.description ?? null,
+            discountType: payload.discountType as DiscountType,
+            discountValue: Number(payload.discountValue),
+            minOrderAmount: Number(payload.minOrderAmount || 0),
+          },
+        });
+        return NextResponse.json({ coupon });
+      }
+
+      case "DELETE_COUPON": {
+        await prisma.coupon.delete({ where: { id: payload.id } });
+        return NextResponse.json({ ok: true });
       }
 
       case "TOGGLE_COUPON": {
@@ -249,6 +339,26 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ post }, { status: 201 });
       }
 
+      case "UPDATE_BLOG": {
+        const post = await prisma.blogPost.update({
+          where: { id: payload.id },
+          data: {
+            title: payload.title,
+            excerpt: payload.excerpt,
+            content: payload.content,
+            category: payload.category || "Career Advice",
+            isPublished:
+              payload.isPublished !== undefined ? Boolean(payload.isPublished) : undefined,
+          },
+        });
+        return NextResponse.json({ post });
+      }
+
+      case "DELETE_BLOG": {
+        await prisma.blogPost.delete({ where: { id: payload.id } });
+        return NextResponse.json({ ok: true });
+      }
+
       case "CREATE_TESTIMONIAL": {
         const testimonial = await prisma.testimonial.create({
           data: {
@@ -258,9 +368,34 @@ export async function POST(req: NextRequest) {
             quote: payload.quote,
             rating: Number(payload.rating || 5),
             courseTitle: payload.courseTitle || null,
+            isApproved: payload.isApproved !== undefined ? Boolean(payload.isApproved) : true,
+            isFeatured: payload.isFeatured !== undefined ? Boolean(payload.isFeatured) : true,
           },
         });
         return NextResponse.json({ testimonial }, { status: 201 });
+      }
+
+      case "UPDATE_TESTIMONIAL": {
+        const testimonial = await prisma.testimonial.update({
+          where: { id: payload.id },
+          data: {
+            name: payload.name,
+            role: payload.role,
+            collegeOrCompany: payload.collegeOrCompany,
+            quote: payload.quote,
+            rating: Number(payload.rating || 5),
+            isApproved:
+              payload.isApproved !== undefined ? Boolean(payload.isApproved) : undefined,
+            isFeatured:
+              payload.isFeatured !== undefined ? Boolean(payload.isFeatured) : undefined,
+          },
+        });
+        return NextResponse.json({ testimonial });
+      }
+
+      case "DELETE_TESTIMONIAL": {
+        await prisma.testimonial.delete({ where: { id: payload.id } });
+        return NextResponse.json({ ok: true });
       }
 
       case "UPDATE_TEMPLATE": {
