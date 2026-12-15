@@ -28,6 +28,7 @@ type AdminTab =
   | "refunds"
   | "certificates"
   | "leads"
+  | "careers"
   | "content"
   | "templates"
   | "security";
@@ -216,6 +217,39 @@ interface AdminOverviewData {
     status: string;
     createdAt: string;
   }[];
+  careerOpenings?: {
+    id: string;
+    openingType: string;
+    title: string;
+    department: string;
+    location: string;
+    employmentType: string;
+    experience: string;
+    stipendOrSalary: string | null;
+    description: string;
+    requirements: string[];
+    isActive: boolean;
+    _count: { applications: number };
+  }[];
+  careerApplications?: {
+    id: string;
+    openingId: string;
+    name: string;
+    email: string;
+    phone: string;
+    city: string | null;
+    collegeOrCompany: string | null;
+    qualification: string | null;
+    experienceText: string | null;
+    skills: string | null;
+    portfolioUrl: string | null;
+    resumeUrl: string;
+    resumeFileName: string | null;
+    coverLetter: string | null;
+    status: string;
+    createdAt: string;
+    opening: { title: string; openingType: string };
+  }[];
 }
 
 export default function AdminPanelPage() {
@@ -265,6 +299,19 @@ export default function AdminPanelPage() {
     quote: "",
     isApproved: true,
     isFeatured: true,
+  });
+  const [editingCareerId, setEditingCareerId] = useState<string | null>(null);
+  const [careerForm, setCareerForm] = useState({
+    openingType: "JOB",
+    title: "",
+    department: "Engineering",
+    location: "Hazaribagh, Jharkhand / Remote",
+    employmentType: "Full-Time",
+    experience: "0–2 Years",
+    stipendOrSalary: "",
+    description: "",
+    requirements: "",
+    isActive: true,
   });
   const [selectedTaskId, setSelectedTaskId] = useState("");
   const [taskVideoForm, setTaskVideoForm] = useState({
@@ -378,6 +425,7 @@ export default function AdminPanelPage() {
             { id: "refunds" as const, label: "Refunds & Payouts", icon: Wallet },
             { id: "certificates" as const, label: "Certificates & Submissions", icon: Award },
             { id: "leads" as const, label: "Leads & Placements", icon: Briefcase },
+            { id: "careers" as const, label: "Careers & Resumes", icon: Briefcase },
             { id: "content" as const, label: "Metrics, Blog & Testimonials", icon: FileText },
             { id: "templates" as const, label: "Email / WhatsApp Templates", icon: Mail },
             { id: "security" as const, label: "Security & Password", icon: KeyRound },
@@ -1390,6 +1438,310 @@ export default function AdminPanelPage() {
                   </button>
                 </div>
               ))}
+            </div>
+          </div>
+        )}
+
+        {/* CAREERS & APPLICANTS */}
+        {tab === "careers" && (
+          <div className="space-y-6">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <form
+                onSubmit={async (e) => {
+                  e.preventDefault();
+                  if (editingCareerId) {
+                    await runAdminAction(
+                      "UPDATE_CAREER_OPENING",
+                      { id: editingCareerId, ...careerForm },
+                      "Career post updated!"
+                    );
+                    setEditingCareerId(null);
+                  } else {
+                    await runAdminAction(
+                      "CREATE_CAREER_OPENING",
+                      careerForm,
+                      "Job / Internship post published!"
+                    );
+                  }
+                  setCareerForm({
+                    openingType: "JOB",
+                    title: "",
+                    department: "Engineering",
+                    location: "Hazaribagh, Jharkhand / Remote",
+                    employmentType: "Full-Time",
+                    experience: "0–2 Years",
+                    stipendOrSalary: "",
+                    description: "",
+                    requirements: "",
+                    isActive: true,
+                  });
+                }}
+                className="lg:col-span-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-soft space-y-3"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="font-heading text-base font-bold">
+                    {editingCareerId ? "Edit Job / Internship Post" : "Post Job or Internship"}
+                  </h2>
+                  {editingCareerId && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEditingCareerId(null);
+                        setCareerForm({
+                          openingType: "JOB",
+                          title: "",
+                          department: "Engineering",
+                          location: "Hazaribagh, Jharkhand / Remote",
+                          employmentType: "Full-Time",
+                          experience: "0–2 Years",
+                          stipendOrSalary: "",
+                          description: "",
+                          requirements: "",
+                          isActive: true,
+                        });
+                      }}
+                      className="text-xs font-semibold text-slate-600 hover:underline"
+                    >
+                      Cancel Edit
+                    </button>
+                  )}
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <select
+                    value={careerForm.openingType}
+                    onChange={(e) => setCareerForm({ ...careerForm, openingType: e.target.value })}
+                    className="rounded-xl border border-slate-200 px-3 py-2 text-sm bg-white"
+                  >
+                    <option value="JOB">Job Post</option>
+                    <option value="INTERNSHIP">Internship Post</option>
+                  </select>
+                  <input
+                    required
+                    placeholder="Department (e.g. Tech)"
+                    value={careerForm.department}
+                    onChange={(e) => setCareerForm({ ...careerForm, department: e.target.value })}
+                    className="rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                  />
+                </div>
+
+                <input
+                  required
+                  placeholder="Role Title (e.g. Junior Full Stack Developer)"
+                  value={careerForm.title}
+                  onChange={(e) => setCareerForm({ ...careerForm, title: e.target.value })}
+                  className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                />
+
+                <div className="grid grid-cols-2 gap-3">
+                  <input
+                    required
+                    placeholder="Location"
+                    value={careerForm.location}
+                    onChange={(e) => setCareerForm({ ...careerForm, location: e.target.value })}
+                    className="rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                  />
+                  <input
+                    required
+                    placeholder="Type (Full-Time / Part-Time)"
+                    value={careerForm.employmentType}
+                    onChange={(e) => setCareerForm({ ...careerForm, employmentType: e.target.value })}
+                    className="rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                  />
+                  <input
+                    required
+                    placeholder="Experience (e.g. Fresher)"
+                    value={careerForm.experience}
+                    onChange={(e) => setCareerForm({ ...careerForm, experience: e.target.value })}
+                    className="rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                  />
+                  <input
+                    placeholder="Stipend / Salary (optional)"
+                    value={careerForm.stipendOrSalary}
+                    onChange={(e) => setCareerForm({ ...careerForm, stipendOrSalary: e.target.value })}
+                    className="rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                  />
+                </div>
+
+                <textarea
+                  required
+                  rows={2}
+                  placeholder="Role Description & Responsibilities"
+                  value={careerForm.description}
+                  onChange={(e) => setCareerForm({ ...careerForm, description: e.target.value })}
+                  className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                />
+
+                <textarea
+                  rows={2}
+                  placeholder="Requirements (comma or line separated)"
+                  value={careerForm.requirements}
+                  onChange={(e) => setCareerForm({ ...careerForm, requirements: e.target.value })}
+                  className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                />
+
+                <label className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700">
+                  <input
+                    type="checkbox"
+                    checked={careerForm.isActive}
+                    onChange={(e) => setCareerForm({ ...careerForm, isActive: e.target.checked })}
+                  />
+                  Active (Visible on /careers)
+                </label>
+
+                <button type="submit" className="w-full rounded-xl bg-brand-600 px-4 py-2.5 text-xs font-semibold text-white">
+                  {editingCareerId ? "Update Career Post" : "Publish Career Post"}
+                </button>
+              </form>
+
+              <div className="lg:col-span-7 rounded-2xl border border-slate-200 bg-white p-6 shadow-soft space-y-3">
+                <h2 className="font-heading text-base font-bold">
+                  Posted Jobs &amp; Internships ({data.careerOpenings?.length || 0})
+                </h2>
+                <div className="space-y-3 max-h-[520px] overflow-y-auto pr-1">
+                  {(data.careerOpenings || []).length === 0 ? (
+                    <p className="text-xs text-slate-500">No job or internship posts yet.</p>
+                  ) : (
+                    (data.careerOpenings || []).map((op) => (
+                      <div key={op.id} className="rounded-xl border border-slate-200 bg-[#F8FAFC] p-4 text-xs space-y-1.5">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex items-center gap-2">
+                            <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase ${
+                              op.openingType === "INTERNSHIP"
+                                ? "bg-emerald-100 text-emerald-700"
+                                : "bg-blue-100 text-blue-700"
+                            }`}>
+                              {op.openingType}
+                            </span>
+                            <strong className="text-sm text-slate-900">{op.title}</strong>
+                          </div>
+                          <span className={op.isActive ? "text-emerald-600 font-semibold" : "text-slate-400 font-semibold"}>
+                            {op.isActive ? "Active" : "Paused"} • {op._count.applications} applicants
+                          </span>
+                        </div>
+                        <p className="text-slate-600">
+                          {op.department} • {op.location} • {op.employmentType} • {op.experience}
+                          {op.stipendOrSalary ? ` • ${op.stipendOrSalary}` : ""}
+                        </p>
+                        <div className="flex items-center gap-3 pt-1">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setEditingCareerId(op.id);
+                              setCareerForm({
+                                openingType: op.openingType,
+                                title: op.title,
+                                department: op.department,
+                                location: op.location,
+                                employmentType: op.employmentType,
+                                experience: op.experience,
+                                stipendOrSalary: op.stipendOrSalary || "",
+                                description: op.description,
+                                requirements: op.requirements.join(", "),
+                                isActive: Boolean(op.isActive),
+                              });
+                            }}
+                            className="text-brand-600 hover:underline font-semibold"
+                          >
+                            Edit
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              runAdminAction("DELETE_CAREER_OPENING", { id: op.id }, "Career post removed")
+                            }
+                            className="text-red-600 hover:underline font-semibold"
+                          >
+                            Delete
+                          </button>
+                        </div>
+                      </div>
+                    ))
+                  )}
+                </div>
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft space-y-3">
+              <h2 className="font-heading text-lg font-bold">
+                Applicant Submissions &amp; Resumes ({data.careerApplications?.length || 0})
+              </h2>
+              {(data.careerApplications || []).length === 0 ? (
+                <p className="text-xs text-slate-500">No applications received yet.</p>
+              ) : (
+                <div className="space-y-3">
+                  {(data.careerApplications || []).map((app) => (
+                    <div key={app.id} className="rounded-xl border border-slate-200 bg-[#F8FAFC] p-4 text-xs space-y-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                          <strong className="text-sm text-slate-900">{app.name}</strong>
+                          <span className="ml-2 rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-bold text-blue-700">
+                            [{app.opening.openingType}] {app.opening.title}
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <select
+                            value={app.status}
+                            onChange={(e) =>
+                              runAdminAction(
+                                "UPDATE_CAREER_APPLICATION",
+                                { id: app.id, status: e.target.value },
+                                "Application status updated"
+                              )
+                            }
+                            className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold"
+                          >
+                            <option value="RECEIVED">RECEIVED</option>
+                            <option value="SHORTLISTED">SHORTLISTED</option>
+                            <option value="INTERVIEWING">INTERVIEWING</option>
+                            <option value="HIRED">HIRED</option>
+                            <option value="REJECTED">REJECTED</option>
+                          </select>
+                        </div>
+                      </div>
+                      <p className="text-slate-700">
+                        Email: <strong>{app.email}</strong> • Phone: <strong>{app.phone}</strong> • City: {app.city || "—"}
+                      </p>
+                      <p className="text-slate-600">
+                        Org/College: {app.collegeOrCompany || "—"} • Qualification: {app.qualification || "—"} • Exp: {app.experienceText || "—"}
+                      </p>
+                      {app.skills && <p className="text-slate-600">Skills: {app.skills}</p>}
+                      {app.coverLetter && <p className="text-slate-600 italic">&ldquo;{app.coverLetter}&rdquo;</p>}
+                      <div className="flex flex-wrap items-center gap-4 pt-1">
+                        {app.resumeFileName && (
+                          <a
+                            href={`/api/careers/resume/${app.id}`}
+                            className="inline-flex items-center gap-1 rounded-lg bg-brand-600 px-3 py-1 font-semibold text-white hover:bg-brand-700"
+                          >
+                            Download Resume ({app.resumeFileName})
+                          </a>
+                        )}
+                        {app.resumeUrl && !app.resumeUrl.startsWith("UPLOADED:") && (
+                          <a
+                            href={app.resumeUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-brand-600 hover:underline font-semibold"
+                          >
+                            Open Resume Link ↗
+                          </a>
+                        )}
+                        {app.portfolioUrl && (
+                          <a
+                            href={app.portfolioUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-brand-600 hover:underline font-semibold"
+                          >
+                            Portfolio / LinkedIn ↗
+                          </a>
+                        )}
+                        <span className="text-slate-400 ml-auto">{formatDate(app.createdAt)}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         )}

@@ -25,13 +25,14 @@ const PRIMARY_NAV = [
 ];
 
 const MORE_LINKS = [
+  { label: "Student Registration", href: "/register" },
+  { label: "Careers", href: "/careers" },
+  { label: "Placements & Drives", href: "/placements" },
   { label: "Verify Certificate", href: "/verify-certificate" },
   { label: "Demo Certificates", href: "/demo-certificates" },
   { label: "Free Internship Kit", href: "/free-internship-kit" },
-  { label: "Placements & Drives", href: "/placements" },
-  { label: "Refer & Earn", href: "/refer-and-earn" },
   { label: "One Click Refund", href: "/refund" },
-  { label: "Student Registration", href: "/register" },
+  { label: "Refer & Earn", href: "/refer-and-earn" },
 ];
 
 export function Header() {

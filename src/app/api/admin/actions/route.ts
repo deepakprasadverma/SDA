@@ -446,6 +446,64 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ task });
       }
 
+      case "CREATE_CAREER_OPENING": {
+        const reqList = String(payload.requirements || "")
+          .split(/\r?\n|,/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+        const opening = await prisma.careerOpening.create({
+          data: {
+            openingType: payload.openingType === "INTERNSHIP" ? "INTERNSHIP" : "JOB",
+            title: payload.title,
+            department: payload.department,
+            location: payload.location,
+            employmentType: payload.employmentType,
+            experience: payload.experience,
+            stipendOrSalary: payload.stipendOrSalary?.trim() || null,
+            description: payload.description,
+            requirements: reqList,
+            isActive: payload.isActive !== undefined ? Boolean(payload.isActive) : true,
+          },
+        });
+        return NextResponse.json({ opening }, { status: 201 });
+      }
+
+      case "UPDATE_CAREER_OPENING": {
+        const reqList = String(payload.requirements || "")
+          .split(/\r?\n|,/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+        const opening = await prisma.careerOpening.update({
+          where: { id: payload.id },
+          data: {
+            openingType: payload.openingType === "INTERNSHIP" ? "INTERNSHIP" : "JOB",
+            title: payload.title,
+            department: payload.department,
+            location: payload.location,
+            employmentType: payload.employmentType,
+            experience: payload.experience,
+            stipendOrSalary: payload.stipendOrSalary?.trim() || null,
+            description: payload.description,
+            requirements: reqList,
+            isActive: payload.isActive !== undefined ? Boolean(payload.isActive) : true,
+          },
+        });
+        return NextResponse.json({ opening });
+      }
+
+      case "DELETE_CAREER_OPENING": {
+        await prisma.careerOpening.delete({ where: { id: payload.id } });
+        return NextResponse.json({ ok: true });
+      }
+
+      case "UPDATE_CAREER_APPLICATION": {
+        const application = await prisma.careerApplication.update({
+          where: { id: payload.id },
+          data: { status: payload.status },
+        });
+        return NextResponse.json({ application });
+      }
+
       default:
         return NextResponse.json({ error: "Unsupported admin action" }, { status: 400 });
     }

@@ -526,30 +526,40 @@ model PlacementRegistration {
 }
 
 model CareerOpening {
-  id             String              @id @default(cuid())
-  title          String
-  department     String
-  location       String
-  employmentType String
-  experience     String
-  description    String
-  requirements   String[]
-  isActive       Boolean             @default(true)
-  createdAt      DateTime            @default(now())
-  applications   CareerApplication[]
+  id              String              @id @default(cuid())
+  openingType     String              @default("JOB")
+  title           String
+  department      String
+  location        String
+  employmentType  String
+  experience      String
+  stipendOrSalary String?
+  description     String
+  requirements    String[]
+  isActive        Boolean             @default(true)
+  createdAt       DateTime            @default(now())
+  applications    CareerApplication[]
 }
 
 model CareerApplication {
-  id          String        @id @default(cuid())
-  openingId   String
-  opening     CareerOpening @relation(fields: [openingId], references: [id], onDelete: Cascade)
-  name        String
-  email       String
-  phone       String
-  resumeUrl   String
-  coverLetter String?
-  status      String        @default("RECEIVED")
-  createdAt   DateTime      @default(now())
+  id               String        @id @default(cuid())
+  openingId        String
+  opening          CareerOpening @relation(fields: [openingId], references: [id], onDelete: Cascade)
+  name             String
+  email            String
+  phone            String
+  city             String?
+  collegeOrCompany String?
+  qualification    String?
+  experienceText   String?
+  skills           String?
+  portfolioUrl     String?
+  resumeUrl        String
+  resumeFileName   String?
+  resumeFileData   String?
+  coverLetter      String?
+  status           String        @default("RECEIVED")
+  createdAt        DateTime      @default(now())
 }
 
 model Lead {

@@ -241,31 +241,13 @@ export default function PlacementsPage() {
               </p>
             </div>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {[
-              {
-                title: "Technical Mentor — Full Stack & Cloud",
-                meta: "Academics • Remote / Bengaluru • Part-Time / Full-Time",
-                desc: "Review student capstone projects, run doubt sessions, and improve practical lab guides.",
-              },
-              {
-                title: "Student Success & Placement Coordinator",
-                meta: "Placements • Hazaribagh, Jharkhand / Remote • Full-Time",
-                desc: "Coordinate hiring drives, mock interview panels, and college T&P partnerships.",
-              },
-            ].map((job) => (
-              <div key={job.title} className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-5 space-y-2">
-                <h3 className="font-heading text-base font-bold text-slate-900">{job.title}</h3>
-                <p className="text-xs font-semibold text-brand-600">{job.meta}</p>
-                <p className="text-xs text-slate-600">{job.desc}</p>
-                <a
-                  href="/contact"
-                  className="inline-block pt-1 text-xs font-semibold text-brand-600 hover:underline"
-                >
-                  Apply via Contact / Resume Desk →
-                </a>
-              </div>
-            ))}
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <a
+              href="/careers"
+              className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-brand-700"
+            >
+              View Live Job &amp; Internship Openings + Apply with Resume →
+            </a>
           </div>
         </section>
       </div>

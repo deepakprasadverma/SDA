@@ -7,6 +7,7 @@ import { BrandLogo } from "@/components/BrandLogo";
 const QUICK_LINKS = [
   { label: "Internships", href: "/internships" },
   { label: "Digital Services", href: "/services" },
+  { label: "Careers & Openings", href: "/careers" },
   { label: "Success Stories", href: "/#success-stories" },
   { label: "FAQs", href: "/#faq" },
   { label: "Free Internship Kit", href: "/free-internship-kit" },

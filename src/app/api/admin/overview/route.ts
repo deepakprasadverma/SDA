@@ -29,6 +29,8 @@ export async function GET() {
     notificationLogs,
     taskSubmissions,
     internshipTasks,
+    careerOpenings,
+    careerApplications,
     revenueAgg,
   ] = await Promise.all([
     prisma.course.findMany({
@@ -97,6 +99,32 @@ export async function GET() {
       take: 80,
       include: { course: { select: { title: true } } },
     }),
+    prisma.careerOpening.findMany({
+      orderBy: { createdAt: "desc" },
+      include: { _count: { select: { applications: true } } },
+    }),
+    prisma.careerApplication.findMany({
+      orderBy: { createdAt: "desc" },
+      select: {
+        id: true,
+        openingId: true,
+        name: true,
+        email: true,
+        phone: true,
+        city: true,
+        collegeOrCompany: true,
+        qualification: true,
+        experienceText: true,
+        skills: true,
+        portfolioUrl: true,
+        resumeUrl: true,
+        resumeFileName: true,
+        coverLetter: true,
+        status: true,
+        createdAt: true,
+        opening: { select: { title: true, openingType: true } },
+      },
+    }),
     prisma.order.aggregate({
       where: { status: "PAID" },
       _sum: { totalAmount: true },
@@ -135,5 +163,7 @@ export async function GET() {
     notificationLogs,
     taskSubmissions,
     internshipTasks,
+    careerOpenings,
+    careerApplications,
   });
 }
