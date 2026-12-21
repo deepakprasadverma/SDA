@@ -52,12 +52,12 @@ export function CatalogExplorer({
       if (category !== "all" && c.category.slug !== category) return false;
       if (level !== "all" && c.level !== level) return false;
       if (duration !== "all" && String(c.durationMonths) !== duration) return false;
-      const originalFee = c.strikePrice > 0 ? c.strikePrice : c.discountPrice;
-      if (maxPrice !== "all" && originalFee > Number(maxPrice)) return false;
+      const sellingPrice = c.discountPrice > 0 ? c.discountPrice : c.strikePrice;
+      if (maxPrice !== "all" && sellingPrice > Number(maxPrice)) return false;
       return true;
     });
 
-    const getFee = (c: CourseCardData) => (c.strikePrice > 0 ? c.strikePrice : c.discountPrice);
+    const getFee = (c: CourseCardData) => (c.discountPrice > 0 ? c.discountPrice : c.strikePrice);
     if (sort === "price-asc") list.sort((a, b) => getFee(a) - getFee(b));
     else if (sort === "price-desc") list.sort((a, b) => getFee(b) - getFee(a));
     else if (sort === "rating") list.sort((a, b) => b.rating - a.rating);
@@ -183,7 +183,7 @@ export function CatalogExplorer({
             </div>
 
             <div className="space-y-2">
-              <label className="block text-xs font-bold text-slate-700">Original Program Fee</label>
+              <label className="block text-xs font-bold text-slate-700">Course Fee (INR)</label>
               <select
                 aria-label="Filter by program fee"
                 value={maxPrice}
@@ -194,9 +194,9 @@ export function CatalogExplorer({
                 className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs"
               >
                 <option value="all">Any Program Fee</option>
-                <option value="3500">Under ₹3,500</option>
-                <option value="5500">Under ₹5,500</option>
-                <option value="8000">Under ₹8,000</option>
+                <option value="500">₹500 &amp; Under</option>
+                <option value="2500">Under ₹2,500</option>
+                <option value="5000">Under ₹5,000</option>
               </select>
             </div>
 

@@ -42,7 +42,7 @@ export async function GET() {
     `- Industry Mentors: ${metrics.ecosystem.instructors}`,
     `- Enrolled Learners: ${metrics.stats.totalInterns}`,
     `- Certificates Issued: ${metrics.stats.certificatesIssued}`,
-    `- Pricing & Trial: ${SITE_CONFIG.trial.badgeText} (original program fee shown on each program page)`,
+    `- Pricing: Flat ₹499 per internship track (7-day 100% money-back guarantee)`,
     `- Refund Policy: ${SITE_CONFIG.trial.refundPolicySummary} (${SITE_CONFIG.trial.refundProcessingNote})`,
     ``,
     `## Primary Pages`,

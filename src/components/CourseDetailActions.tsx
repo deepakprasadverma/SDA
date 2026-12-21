@@ -86,7 +86,7 @@ export function EnrollButton({
             ? "Start Free Trial & Unlock Offer Letter"
             : "Sign In to Start Free Trial"
           : inCart
-          ? "Go to Trial Checkout"
+          ? "Go to Checkout"
           : "Enroll Now"}
       </button>
       <button

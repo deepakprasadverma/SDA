@@ -18,7 +18,7 @@ export const HOME_FAQS: FaqEntry[] = [
   },
   {
     q: "How does the 7-day 100% money-back guarantee work?",
-    a: "All courses are currently free during our limited trial period. For any paid enrollment, we offer a 100% money-back guarantee within 7 days of purchase. Submit your Order ID and UPI or bank details on the One Click Refund page — approved refunds take 5–7 business days.",
+    a: "Every paid enrollment (flat ₹499 per internship track) is covered by a 100% money-back guarantee within 7 days of purchase. Submit your Order ID and UPI or bank details on the One Click Refund page — approved refunds take 5–7 business days.",
   },
   {
     q: "How do I earn rewards with Refer & Earn?",

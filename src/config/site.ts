@@ -46,7 +46,7 @@ export const SITE_CONFIG = {
   },
 
   trial: {
-    isActive: true,
+    isActive: false,
     badgeText: "Free during trial",
     // TODO: Owner to set the exact trial end date before launch (e.g. "2026-12-31"). Leave null until set.
     endDate: (process.env.NEXT_PUBLIC_TRIAL_END_DATE || null) as string | null,

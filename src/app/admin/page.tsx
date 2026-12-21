@@ -271,8 +271,8 @@ export default function AdminPanelPage() {
     level: "BEGINNER",
     durationMonths: "1",
     totalHours: "40",
-    strikePrice: "2999",
-    discountPrice: "999",
+    strikePrice: "499",
+    discountPrice: "499",
     isFeatured: true,
   });
   const [editingCategoryId, setEditingCategoryId] = useState<string | null>(null);

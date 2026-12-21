@@ -35,6 +35,7 @@ export async function generateMetadata({
       shortDescription: true,
       durationMonths: true,
       totalHours: true,
+      discountPrice: true,
       category: { select: { name: true } },
     },
   });
@@ -42,7 +43,8 @@ export async function generateMetadata({
   if (!course) return { title: "Internship Program" };
 
   const title = `${course.title} (${course.durationMonths}-Month Internship)`;
-  const description = `${course.shortDescription} ${course.totalHours} hours in ${course.category.name} — ${SITE_CONFIG.trial.badgeText}.`;
+  const feeText = course.discountPrice > 0 ? `₹${course.discountPrice}` : SITE_CONFIG.trial.badgeText;
+  const description = `${course.shortDescription} ${course.totalHours} hours in ${course.category.name} — ${feeText}.`;
 
   return {
     title,
@@ -191,9 +193,11 @@ export default async function CourseDetailPage({
                   {SITE_CONFIG.trial.refundPolicySummary}
                 </span>
               </div>
-              <p className="text-sm font-semibold text-slate-800">
-                Original fee: {formatINR(course.strikePrice)}
-              </p>
+              {course.strikePrice > course.discountPrice && (
+                <p className="text-sm font-semibold text-slate-800">
+                  Original fee: {formatINR(course.strikePrice)}
+                </p>
+              )}
               <p className="text-xs text-slate-600">
                 {course.discountPrice === 0
                   ? SITE_CONFIG.trial.endDate

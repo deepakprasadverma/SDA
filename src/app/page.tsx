@@ -232,8 +232,8 @@ export default async function HomePage() {
             </h1>
 
             <p className="text-base sm:text-lg text-[#475569] max-w-xl leading-relaxed">
-              Free during our limited trial across 16+ domains. Complete sequential tasks with
-              roadmap videos and mentor feedback, backed by a 100% money-back guarantee within 7 days.
+              Enroll in any hands-on internship across 16+ domains at flat ₹499. Complete sequential
+              tasks with roadmap videos and mentor feedback, backed by a 100% money-back guarantee within 7 days.
             </p>
 
             {/* Primary CTA Royal Blue (#2563EB) + Digital Services CTA */}
@@ -243,7 +243,7 @@ export default async function HomePage() {
                 className="group inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-7 py-3.5 min-h-[48px] text-sm font-semibold text-white shadow-md hover:bg-[#1D4ED8] hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200"
               >
                 <GraduationCap className="h-4 w-4" />
-                Start Free Trial
+                Explore Internships (₹499)
                 <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
               </Link>
 
@@ -258,8 +258,7 @@ export default async function HomePage() {
 
             <div className="flex flex-wrap items-center gap-5 pt-2 text-xs font-medium text-[#475569]">
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4 text-[#10B981]" /> {SITE_CONFIG.trial.badgeText}
-                {SITE_CONFIG.trial.endDate ? ` (ends ${SITE_CONFIG.trial.endDate})` : ""}
+                <CheckCircle2 className="h-4 w-4 text-[#10B981]" /> Flat ₹499 Per Internship
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <CheckCircle2 className="h-4 w-4 text-[#10B981]" /> {SITE_CONFIG.trial.refundPolicySummary}
@@ -697,14 +696,14 @@ export default async function HomePage() {
                 Success stories coming soon
               </p>
               <p className="text-sm text-[#475569]">
-                No approved student testimonials have been published yet. Start your free trial
-                track today and be among the first to share your verified experience!
+                No approved student testimonials have been published yet. Join an internship track
+                today and be among the first to share your verified experience!
               </p>
               <Link
                 href="/internships"
                 className="inline-flex items-center gap-2 rounded-xl bg-[#2563EB] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#1D4ED8] transition-colors"
               >
-                Start Free Trial <ArrowRight className="h-3.5 w-3.5" />
+                Explore Internships <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
           ) : (

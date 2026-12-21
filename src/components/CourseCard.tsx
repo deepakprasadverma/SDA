@@ -162,17 +162,29 @@ export function CourseCard({ course }: { course: CourseCardData }) {
 
       <div className="px-5 sm:px-6 pb-5 pt-3.5 border-t border-slate-100 flex items-center justify-between gap-3">
         <div>
-          <span className="text-xs font-medium text-slate-600 block">
-            Program fee: <strong className="text-[#0F172A]">{formatINR(originalFee)}</strong>
-          </span>
           {isTrialFree ? (
-            <span className="font-heading text-sm font-extrabold text-[#10B981] block mt-0.5">
-              {SITE_CONFIG.trial.badgeText}
-            </span>
+            <>
+              <span className="text-xs font-medium text-slate-600 block">
+                Program fee: <strong className="text-[#0F172A]">{formatINR(originalFee)}</strong>
+              </span>
+              <span className="font-heading text-sm font-extrabold text-[#10B981] block mt-0.5">
+                {SITE_CONFIG.trial.badgeText}
+              </span>
+            </>
           ) : (
-            <span className="font-heading text-lg font-bold text-[#0F172A]">
-              {formatINR(course.discountPrice)}
-            </span>
+            <div>
+              {course.strikePrice > course.discountPrice && (
+                <span className="text-xs font-medium text-slate-600 block">
+                  Program fee: <strong className="text-[#0F172A]">{formatINR(course.strikePrice)}</strong>
+                </span>
+              )}
+              <span className="font-heading text-xl font-extrabold text-[#0F172A] block leading-tight">
+                {formatINR(course.discountPrice)}
+              </span>
+              <span className="text-[11px] font-semibold text-[#10B981] block mt-0.5">
+                7-day 100% money-back
+              </span>
+            </div>
           )}
         </div>
 

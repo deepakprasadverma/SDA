@@ -56,7 +56,7 @@ export async function GET() {
     `Headquarters: Hazaribagh, Jharkhand, India (Near Vinoba Bhave University, Hazaribag - 825301)`,
     ``,
     `## How Internships Work`,
-    `1. Register & enroll in any internship (${SITE_CONFIG.trial.badgeText}).`,
+    `1. Register & enroll in any internship program (₹499 with 7-day 100% money-back guarantee).`,
     `2. Instant Offer Letter PDF unlocks in the Student Dashboard.`,
     `3. Complete sequential domain tasks (Task 1 -> Task 2 -> Task 3 -> Task 4) with domain roadmap videos and mentor feedback.`,
     `4. Download your QR-verifiable Completion Certificate & Letter of Recommendation (LoR).`,
@@ -65,8 +65,8 @@ export async function GET() {
     ...HOME_FAQS.flatMap((f) => [`### ${f.q}`, f.a, ``]),
     `## All Published Programs (${courses.length})`,
     ...courses.map((c) => {
-      const fee = c.strikePrice > 0 ? `₹${c.strikePrice.toLocaleString("en-IN")}` : "Free";
-      return `- **${c.title}** | URL: ${baseUrl}/courses/${c.slug} | Domain: ${c.category.name} | Duration: ${c.durationMonths}M (${c.totalHours}h) | Level: ${c.level} | Mentor: ${c.instructor.name} | Status: ${SITE_CONFIG.trial.badgeText} (Program fee: ${fee}) — ${c.shortDescription}`;
+      const fee = `₹${(c.strikePrice > 0 ? c.strikePrice : 499).toLocaleString("en-IN")}`;
+      return `- **${c.title}** | URL: ${baseUrl}/courses/${c.slug} | Domain: ${c.category.name} | Duration: ${c.durationMonths}M (${c.totalHours}h) | Level: ${c.level} | Mentor: ${c.instructor.name} | Fee: ${fee} — ${c.shortDescription}`;
     }),
     ``,
     `## Blog & Career Guides (${posts.length})`,

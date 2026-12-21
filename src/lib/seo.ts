@@ -96,6 +96,7 @@ export function buildCourseSchema(course: {
   durationMonths: number;
   totalHours: number;
   strikePrice: number;
+  discountPrice: number;
   rating: number;
   reviewCount: number;
   level: string;
@@ -103,7 +104,8 @@ export function buildCourseSchema(course: {
   instructor: { name: string; title: string };
 }) {
   const url = absoluteUrl(`/courses/${course.slug}`);
-  const originalFee = course.strikePrice > 0 ? course.strikePrice : 0;
+  const effectiveFee = course.discountPrice > 0 ? course.discountPrice : 0;
+  const originalFee = course.strikePrice > 0 ? course.strikePrice : effectiveFee;
 
   return {
     "@context": "https://schema.org",
@@ -131,14 +133,15 @@ export function buildCourseSchema(course: {
     },
     offers: {
       "@type": "Offer",
-      category: SITE_CONFIG.trial.badgeText,
-      price: "0",
+      category: effectiveFee === 0 ? SITE_CONFIG.trial.badgeText : "Internship Program",
+      price: String(effectiveFee),
       priceCurrency: "INR",
       availability: "https://schema.org/InStock",
       url,
-      description: originalFee
-        ? `${SITE_CONFIG.trial.badgeText} (Original program fee: ₹${originalFee.toLocaleString("en-IN")}). ${SITE_CONFIG.trial.refundPolicySummary}.`
-        : SITE_CONFIG.trial.badgeText,
+      description:
+        effectiveFee === 0
+          ? `${SITE_CONFIG.trial.badgeText} (Original program fee: ₹${originalFee.toLocaleString("en-IN")}). ${SITE_CONFIG.trial.refundPolicySummary}.`
+          : `₹${effectiveFee.toLocaleString("en-IN")} enrollment fee. ${SITE_CONFIG.trial.refundPolicySummary}.`,
     },
     ...(course.reviewCount > 0 && course.rating > 0
       ? {
