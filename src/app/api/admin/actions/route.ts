@@ -504,6 +504,38 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ application });
       }
 
+      case "TEST_SMTP_EMAIL": {
+        const recipient = String(payload.email || "").trim().toLowerCase();
+        if (!recipient) {
+          return NextResponse.json({ error: "Valid email is required." }, { status: 400 });
+        }
+        const result = await sendTemplatedNotification({
+          templateKey: "SMTP_TEST_EMAIL",
+          channel: "EMAIL",
+          recipient,
+          variables: {},
+          fallbackSubject: "Spark Digital Architecture — SMTP Test Email",
+          fallbackBody:
+            "Your SMTP configuration is working correctly! Password resets, course confirmations, and certificate alerts can now deliver straight to student inboxes.",
+        });
+        if (result.status === "FAILED") {
+          return NextResponse.json(
+            { error: `SMTP failed: ${result.errorDetail || "Check SMTP credentials"}` },
+            { status: 400 }
+          );
+        }
+        if (result.status === "LOGGED") {
+          return NextResponse.json(
+            {
+              error:
+                "SMTP env variables (SMTP_HOST, SMTP_USER, SMTP_PASS) are not configured yet on the server.",
+            },
+            { status: 400 }
+          );
+        }
+        return NextResponse.json({ ok: true, status: result.status });
+      }
+
       default:
         return NextResponse.json({ error: "Unsupported admin action" }, { status: 400 });
     }

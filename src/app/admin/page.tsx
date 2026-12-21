@@ -250,6 +250,12 @@ interface AdminOverviewData {
     createdAt: string;
     opening: { title: string; openingType: string };
   }[];
+  smtpStatus?: {
+    configured: boolean;
+    host: string | null;
+    port: string;
+    from: string | null;
+  };
 }
 
 export default function AdminPanelPage() {
@@ -313,6 +319,7 @@ export default function AdminPanelPage() {
     requirements: "",
     isActive: true,
   });
+  const [testEmailAddress, setTestEmailAddress] = useState("syntrixad@gmail.com");
   const [selectedTaskId, setSelectedTaskId] = useState("");
   const [taskVideoForm, setTaskVideoForm] = useState({
     title: "",
@@ -2030,7 +2037,58 @@ export default function AdminPanelPage() {
 
         {/* NOTIFICATION TEMPLATES */}
         {tab === "templates" && (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="space-y-6">
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <span className="font-heading text-sm font-bold text-slate-900">
+                    SMTP Email Status:
+                  </span>
+                  <span
+                    className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+                      data.smtpStatus?.configured
+                        ? "bg-emerald-100 text-emerald-700"
+                        : "bg-amber-100 text-amber-800"
+                    }`}
+                  >
+                    {data.smtpStatus?.configured
+                      ? `Connected (${data.smtpStatus.host}:${data.smtpStatus.port})`
+                      : "Not Configured (Emails Logged Only)"}
+                  </span>
+                </div>
+                <p className="text-xs text-slate-600">
+                  Set SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, SMTP_FROM in Vercel Environment Variables and redeploy, then test below.
+                </p>
+              </div>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  runAdminAction(
+                    "TEST_SMTP_EMAIL",
+                    { email: testEmailAddress },
+                    `Test email sent to ${testEmailAddress}!`
+                  );
+                }}
+                className="flex flex-wrap sm:flex-nowrap gap-2"
+              >
+                <input
+                  type="email"
+                  required
+                  value={testEmailAddress}
+                  onChange={(e) => setTestEmailAddress(e.target.value)}
+                  placeholder="Recipient email for test"
+                  className="rounded-xl border border-slate-200 px-3 py-2 text-xs min-w-[220px]"
+                />
+                <button
+                  type="submit"
+                  className="rounded-xl bg-brand-600 hover:bg-brand-700 px-4 py-2 text-xs font-semibold text-white whitespace-nowrap"
+                >
+                  Send Test Email
+                </button>
+              </form>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div className="space-y-4">
               {data.templates.map((tpl) => (
                 <div key={tpl.id} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft space-y-2 text-xs">
@@ -2071,6 +2129,7 @@ export default function AdminPanelPage() {
                   </div>
                 ))}
               </div>
+            </div>
             </div>
           </div>
         )}

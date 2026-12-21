@@ -165,5 +165,13 @@ export async function GET() {
     internshipTasks,
     careerOpenings,
     careerApplications,
+    smtpStatus: {
+      configured: Boolean(
+        process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS
+      ),
+      host: process.env.SMTP_HOST || null,
+      port: process.env.SMTP_PORT || "587",
+      from: process.env.SMTP_FROM || null,
+    },
   });
 }

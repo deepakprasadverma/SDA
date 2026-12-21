@@ -34,8 +34,14 @@ export async function sendTemplatedNotification(params: {
     : fallbackBody || "";
 
   let status = "LOGGED";
+  let errorDetail: string | null = null;
 
-  if (channel === "EMAIL" && process.env.SMTP_HOST && process.env.SMTP_USER) {
+  if (
+    channel === "EMAIL" &&
+    process.env.SMTP_HOST &&
+    process.env.SMTP_USER &&
+    process.env.SMTP_PASS
+  ) {
     try {
       const transporter = nodemailer.createTransport({
         host: process.env.SMTP_HOST,
@@ -61,6 +67,7 @@ export async function sendTemplatedNotification(params: {
       status = "SENT";
     } catch (err) {
       console.error("SMTP dispatch failed:", err);
+      errorDetail = err instanceof Error ? err.message : "SMTP send error";
       status = "FAILED";
     }
   } else if (
@@ -95,5 +102,5 @@ export async function sendTemplatedNotification(params: {
     },
   });
 
-  return { status, subject, body };
+  return { status, subject, body, errorDetail };
 }
