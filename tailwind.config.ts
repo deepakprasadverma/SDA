@@ -13,14 +13,6 @@ const config: Config = {
         heading: ["var(--font-poppins)", "system-ui", "sans-serif"],
       },
       colors: {
-        matte: {
-          950: "#F8FAFC",
-          900: "#FFFFFF",
-          850: "#EEF4FF",
-          800: "#F1F5F9",
-          700: "#E2E8F0",
-          600: "#CBD5E1",
-        },
         brand: {
           50: "#eff6ff",
           100: "#dbeafe",
@@ -33,14 +25,6 @@ const config: Config = {
           800: "#1e40af",
           900: "#1e3a8a",
           950: "#172554",
-        },
-        emeraldBrand: {
-          DEFAULT: "#10B981",
-          light: "#D1FAE5",
-        },
-        orangeAccent: {
-          DEFAULT: "#F97316",
-          light: "#FFEDD5",
         },
       },
       boxShadow: {
